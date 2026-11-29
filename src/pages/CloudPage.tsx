@@ -20,12 +20,7 @@ import {
   Square,
 } from 'lucide-react';
 import { FormEvent, ReactNode, useCallback, useEffect, useState } from 'react';
-import botHostingImg from '../assets/images/cloud_bot_hosting_1795952759038.jpg';
-import gameHostingImg from '../assets/images/cloud_game_hosting_1795952757162.jpg';
 import managedServicesImg from '../assets/images/cloud_managed_services_1795952760500.jpg';
-import storageBackupsImg from '../assets/images/cloud_storage_backups_1795952758797.jpg';
-import vpsVdsImg from '../assets/images/cloud_vps_vds_1795952758424.jpg';
-import webHostingImg from '../assets/images/cloud_web_hosting_1795952758623.jpg';
 import { DivisionBanner3D } from '../components/DivisionBanner3D';
 import { Surface3D } from '../components/Surface3D';
 import { useAppContext } from '../context/AppContext';
@@ -107,8 +102,8 @@ const CLOUD_SERVICE_CATEGORIES: CloudServiceCategoryCard[] = [
     description:
       'High-clock Ryzen EPYC compute nodes with instant setup, Java & Bedrock support, DDoS filtering, and Pterodactyl control.',
     specLine: 'NVMe Gen4 · 20.0 TPS',
-    imageSrc: gameHostingImg,
-    imageAlt: 'HelzerX Game Server Hosting high-density datacenter cluster',
+    imageSrc: '/assets/aistudio/images__8__c06d2807.jpeg',
+    imageAlt: 'HelzerX Game Server Hosting multi-game artwork',
     icon: <Gamepad2 className="w-5 h-5" />,
     matchesPlan: (p) => GAME_SERVER_CATEGORIES.has(p.category) || p.category === 'Launch 2027',
   },
@@ -119,8 +114,8 @@ const CLOUD_SERVICE_CATEGORIES: CloudServiceCategoryCard[] = [
     description:
       'Root SSH virtual private and dedicated compute slices engineered on Proxmox VE with zero CPU overselling and BGP Anycast.',
     specLine: 'Dedicated vCPU · IPv4/IPv6',
-    imageSrc: vpsVdsImg,
-    imageAlt: 'HelzerX VPS and VDS modular bare-metal compute blades',
+    imageSrc: '/assets/aistudio/a65152c7-a65e-4eb1-a2bc-35c165206d66_570b5e14.jpeg',
+    imageAlt: 'HelzerX VPS and VDS isometric cloud server cluster',
     icon: <Server className="w-5 h-5" />,
     matchesPlan: (p) => p.category === 'VPS Hosting' || p.category === 'VPS and VDS Hosting',
   },
@@ -131,8 +126,8 @@ const CLOUD_SERVICE_CATEGORIES: CloudServiceCategoryCard[] = [
     description:
       'Low-latency HTTP/3 web runtimes for Node.js, PHP 8.3, and static edge deployments backed by automated TLS and WAF rules.',
     specLine: 'Brotli Cache · Auto SSL',
-    imageSrc: webHostingImg,
-    imageAlt: 'HelzerX Web Hosting fiber-optic edge switch hardware',
+    imageSrc: '/assets/aistudio/Which_Web_Hosting_Type_Is_Right_for_Your_Website__e127abf5.jpeg',
+    imageAlt: 'HelzerX Web Hosting cloud server and web architecture illustration',
     icon: <Globe className="w-5 h-5" />,
     matchesPlan: (p) => p.category === 'Web Hosting',
   },
@@ -143,8 +138,8 @@ const CLOUD_SERVICE_CATEGORIES: CloudServiceCategoryCard[] = [
     description:
       'Persistent 24/7 micro-compute containers with supervisor auto-restart, Git deploy hooks, and real-time console log streaming.',
     specLine: 'Always Online · Low-Jitter',
-    imageSrc: botHostingImg,
-    imageAlt: 'HelzerX Bot Hosting compact micro-compute worker nodes',
+    imageSrc: '/assets/aistudio/Blog_-_Baytech_Consulting_5b2290d2.jpeg',
+    imageAlt: 'HelzerX Bot Hosting automated worker bot interface',
     icon: <Bot className="w-5 h-5" />,
     matchesPlan: (p) => p.category === 'Bot Hosting',
   },
@@ -155,8 +150,8 @@ const CLOUD_SERVICE_CATEGORIES: CloudServiceCategoryCard[] = [
     description:
       'S3-compatible object buckets and automated Restic/Borg snapshot vaults running on RAID-Z2 NVMe arrays with AES-256 encryption.',
     specLine: 'RAID-Z2 Parity · 25 Gbps',
-    imageSrc: storageBackupsImg,
-    imageAlt: 'HelzerX Cloud Storage and Backups NVMe drive bays',
+    imageSrc: '/assets/aistudio/ee07a911-3840-4bf4-adc3-27ea93c1c12d_e4678a3b.jpeg',
+    imageAlt: 'HelzerX Cloud Storage and Backups distributed cloud replication',
     icon: <HardDrive className="w-5 h-5" />,
     matchesPlan: (p) => p.category === 'Cloud Storage & Backups',
   },
@@ -586,7 +581,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#08080A]/95 via-[#09090C]/60 to-[#09090C]/25 transition-opacity duration-500 group-hover:opacity-95"
+                        className="absolute inset-0 bg-gradient-to-t from-[#08080A]/95 via-[#09090C]/65 to-[#09090C]/55 transition-opacity duration-500 group-hover:opacity-95"
                       />
                       <div
                         aria-hidden="true"
@@ -598,7 +593,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           <div className="w-10 h-10 rounded-xl bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center text-white shadow-sm">
                             {category.icon}
                           </div>
-                          <div className="text-xs font-medium text-neutral-200 tabular-nums text-right">
+                          <div className="text-xs font-medium text-neutral-100 tabular-nums text-right drop-shadow-sm">
                             {matching.length > 0 ? (
                               <>
                                 <span>
