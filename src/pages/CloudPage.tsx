@@ -1,20 +1,31 @@
 import {
   Activity,
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
+  Bot,
   Check,
   Cloud,
   Cpu,
+  Gamepad2,
   Globe,
+  HardDrive,
   Loader2,
   Power,
   RefreshCw,
   RotateCw,
   Server,
+  Settings2,
   Shield,
   Square,
 } from 'lucide-react';
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, ReactNode, useCallback, useEffect, useState } from 'react';
+import botHostingImg from '../assets/images/cloud_bot_hosting_1795952759038.jpg';
+import gameHostingImg from '../assets/images/cloud_game_hosting_1795952757162.jpg';
+import managedServicesImg from '../assets/images/cloud_managed_services_1795952760500.jpg';
+import storageBackupsImg from '../assets/images/cloud_storage_backups_1795952758797.jpg';
+import vpsVdsImg from '../assets/images/cloud_vps_vds_1795952758424.jpg';
+import webHostingImg from '../assets/images/cloud_web_hosting_1795952758623.jpg';
 import { DivisionBanner3D } from '../components/DivisionBanner3D';
 import { Surface3D } from '../components/Surface3D';
 import { useAppContext } from '../context/AppContext';
@@ -74,10 +85,99 @@ const GLOBAL_LOCATIONS = [
 
 const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Game Servers']);
 
+type CloudCategoryKey = 'game' | 'vps' | 'web' | 'bot' | 'storage' | 'managed';
+
+interface CloudServiceCategoryCard {
+  key: CloudCategoryKey;
+  title: string;
+  subtitle: string;
+  description: string;
+  specLine: string;
+  imageSrc: string;
+  imageAlt: string;
+  icon: ReactNode;
+  matchesPlan: (plan: CloudPlan) => boolean;
+}
+
+const CLOUD_SERVICE_CATEGORIES: CloudServiceCategoryCard[] = [
+  {
+    key: 'game',
+    title: 'Game Server Hosting',
+    subtitle: 'Minecraft · Multi-Engine',
+    description:
+      'High-clock Ryzen EPYC compute nodes with instant setup, Java & Bedrock support, DDoS filtering, and Pterodactyl control.',
+    specLine: 'NVMe Gen4 · 20.0 TPS',
+    imageSrc: gameHostingImg,
+    imageAlt: 'HelzerX Game Server Hosting high-density datacenter cluster',
+    icon: <Gamepad2 className="w-5 h-5" />,
+    matchesPlan: (p) => GAME_SERVER_CATEGORIES.has(p.category) || p.category === 'Launch 2027',
+  },
+  {
+    key: 'vps',
+    title: 'VPS and VDS Hosting',
+    subtitle: 'KVM · Bare-Metal',
+    description:
+      'Root SSH virtual private and dedicated compute slices engineered on Proxmox VE with zero CPU overselling and BGP Anycast.',
+    specLine: 'Dedicated vCPU · IPv4/IPv6',
+    imageSrc: vpsVdsImg,
+    imageAlt: 'HelzerX VPS and VDS modular bare-metal compute blades',
+    icon: <Server className="w-5 h-5" />,
+    matchesPlan: (p) => p.category === 'VPS Hosting' || p.category === 'VPS and VDS Hosting',
+  },
+  {
+    key: 'web',
+    title: 'Web Hosting',
+    subtitle: 'Anycast Edge · NVMe',
+    description:
+      'Low-latency HTTP/3 web runtimes for Node.js, PHP 8.3, and static edge deployments backed by automated TLS and WAF rules.',
+    specLine: 'Brotli Cache · Auto SSL',
+    imageSrc: webHostingImg,
+    imageAlt: 'HelzerX Web Hosting fiber-optic edge switch hardware',
+    icon: <Globe className="w-5 h-5" />,
+    matchesPlan: (p) => p.category === 'Web Hosting',
+  },
+  {
+    key: 'bot',
+    title: 'Bot Hosting',
+    subtitle: 'Node.js · Python · Discord',
+    description:
+      'Persistent 24/7 micro-compute containers with supervisor auto-restart, Git deploy hooks, and real-time console log streaming.',
+    specLine: 'Always Online · Low-Jitter',
+    imageSrc: botHostingImg,
+    imageAlt: 'HelzerX Bot Hosting compact micro-compute worker nodes',
+    icon: <Bot className="w-5 h-5" />,
+    matchesPlan: (p) => p.category === 'Bot Hosting',
+  },
+  {
+    key: 'storage',
+    title: 'Cloud Storage & Backups',
+    subtitle: 'ZFS Mirrors · Immutable',
+    description:
+      'S3-compatible object buckets and automated Restic/Borg snapshot vaults running on RAID-Z2 NVMe arrays with AES-256 encryption.',
+    specLine: 'RAID-Z2 Parity · 25 Gbps',
+    imageSrc: storageBackupsImg,
+    imageAlt: 'HelzerX Cloud Storage and Backups NVMe drive bays',
+    icon: <HardDrive className="w-5 h-5" />,
+    matchesPlan: (p) => p.category === 'Cloud Storage & Backups',
+  },
+  {
+    key: 'managed',
+    title: 'Managed Cloud Services',
+    subtitle: 'Proxmox · 24/7 Ops',
+    description:
+      'Hands-free infrastructure management covering kernel hardening, Proxmox LXC orchestration, security telemetry, and 24/7 SLA response.',
+    specLine: 'Dedicated Ops · 99.98% SLA',
+    imageSrc: managedServicesImg,
+    imageAlt: 'HelzerX Managed Cloud Services architectural control bay',
+    icon: <Settings2 className="w-5 h-5" />,
+    matchesPlan: (p) => p.category === 'Server Management' || p.category === 'Managed Cloud Services',
+  },
+];
+
 export function CloudPage({ onNavigate }: CloudPageProps) {
   const { user } = useAppContext();
   const [plans, setPlans] = useState<CloudPlan[]>([]);
-  const [categoryFilter, setCategoryFilter] = useState<string>('Game Servers');
+  const [activeServiceCategory, setActiveServiceCategory] = useState<CloudCategoryKey | 'all' | null>(null);
   const [gameSubFilter, setGameSubFilter] = useState<'Minecraft' | 'Multi-Engine' | 'All'>('Minecraft');
   const [pteroStatus, setPteroStatus] = useState<PterodactylStatus | null>(null);
   const [servers, setServers] = useState<CloudServerRecord[]>([]);
@@ -143,25 +243,43 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
     void loadServers();
   }, [loadServers]);
 
-  const otherCategories = Array.from(
-    new Set(plans.map((p) => p.category).filter((cat) => !GAME_SERVER_CATEGORIES.has(cat))),
-  );
-  const categories = ['All', 'Game Servers', ...otherCategories];
+  const activeCategoryMeta =
+    activeServiceCategory && activeServiceCategory !== 'all'
+      ? CLOUD_SERVICE_CATEGORIES.find((c) => c.key === activeServiceCategory) ?? null
+      : null;
+
+  const selectServiceCategory = (next: CloudCategoryKey | 'all' | null) => {
+    setActiveServiceCategory(next);
+    if (next === 'game') {
+      setGameSubFilter('Minecraft');
+      const firstMc = plans.find((p) => p.category === 'Minecraft') || plans[0];
+      if (firstMc) setSelectedPlanId(firstMc.id);
+    } else if (next && next !== 'all') {
+      const cardMeta = CLOUD_SERVICE_CATEGORIES.find((c) => c.key === next);
+      const firstMatch = cardMeta ? plans.find((p) => cardMeta.matchesPlan(p)) : undefined;
+      if (firstMatch) setSelectedPlanId(firstMatch.id);
+    }
+    if (next !== null) {
+      window.requestAnimationFrame(() => {
+        document.getElementById('cloud-plans')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  };
 
   const visiblePlans = plans.filter((p) => {
-    if (categoryFilter === 'All') return true;
-    if (categoryFilter === 'Game Servers') {
+    if (!activeServiceCategory || activeServiceCategory === 'all') return true;
+    if (activeServiceCategory === 'game') {
       if (gameSubFilter === 'Minecraft') return p.category === 'Minecraft';
       if (gameSubFilter === 'Multi-Engine') return p.category === 'Game Servers';
-      return GAME_SERVER_CATEGORIES.has(p.category);
+      return GAME_SERVER_CATEGORIES.has(p.category) || p.category === 'Launch 2027';
     }
-    return p.category === categoryFilter;
+    return activeCategoryMeta ? activeCategoryMeta.matchesPlan(p) : true;
   });
 
   const selectedPlanObj = plans.find((p) => p.id === selectedPlanId);
   const showMinecraftSpecs =
-    categoryFilter === 'All' ||
-    (categoryFilter === 'Game Servers' && gameSubFilter !== 'Multi-Engine');
+    activeServiceCategory === 'all' ||
+    (activeServiceCategory === 'game' && gameSubFilter !== 'Multi-Engine');
 
   const handleRequestServer = async (e: FormEvent) => {
     e.preventDefault();
@@ -414,198 +532,337 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
         </div>
       </section>
 
-      {/* Live Plans + Provisioning Form */}
+      {/* Cloud Service Category Cards + Drill-Down Live Plans */}
       <section id="cloud-plans" className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          {activeServiceCategory === null ? (
             <div>
-              <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                <span>HelzerX Cloud</span>
-                {categoryFilter === 'Game Servers' && (
-                  <>
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+                <div>
+                  <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                    HelzerX Cloud Services
+                  </div>
+                  <h2 className="mt-1 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]">
+                    Choose a Cloud Platform
+                  </h2>
+                  <p className="mt-2 max-w-[60ch] text-sm text-neutral-600 dark:text-neutral-400">
+                    Select a hosting category below to inspect dedicated hardware specifications, transparent pricing, and instant provisioning tiers.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => selectServiceCategory('all')}
+                  className="inline-flex items-center gap-2 self-start lg:self-auto px-4 py-2.5 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#141418] border border-black/[0.1] dark:border-white/[0.12] rounded-xl hover:border-black/30 dark:hover:border-white/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>View Full Plan Catalog</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {CLOUD_SERVICE_CATEGORIES.map((category) => {
+                  const matching = plans.filter((p) => category.matchesPlan(p));
+                  const paidPlans = matching.filter((p) => p.price_monthly_usd > 0);
+                  const lowestPrice =
+                    paidPlans.length > 0
+                      ? Math.min(...paidPlans.map((p) => p.price_monthly_usd))
+                      : null;
+
+                  return (
+                    <button
+                      key={category.key}
+                      type="button"
+                      onClick={() => selectServiceCategory(category.key)}
+                      className="group relative aspect-[4/3] min-h-[290px] w-full rounded-[22px] overflow-hidden text-left bg-[#111114] border border-black/[0.1] dark:border-white/[0.12] shadow-[0_20px_48px_-18px_rgba(10,10,14,0.34)] dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.8)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-black/30 dark:hover:border-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white cursor-pointer"
+                    >
+                      <img
+                        src={category.imageSrc}
+                        alt={category.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] will-change-transform"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#08080A]/95 via-[#09090C]/60 to-[#09090C]/25 transition-opacity duration-500 group-hover:opacity-95"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/15"
+                      />
+
+                      <div className="relative z-10 h-full p-6 md:p-7 flex flex-col justify-between">
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center text-white shadow-sm">
+                            {category.icon}
+                          </div>
+                          <div className="text-xs font-medium text-neutral-200 tabular-nums text-right">
+                            {matching.length > 0 ? (
+                              <>
+                                <span>
+                                  {matching.length} {matching.length === 1 ? 'Plan' : 'Plans'}
+                                </span>
+                                {lowestPrice !== null && (
+                                  <>
+                                    <span aria-hidden="true" className="mx-1.5 text-neutral-400">
+                                      ·
+                                    </span>
+                                    <span className="text-white font-semibold">
+                                      From ${lowestPrice.toFixed(2)}/mo
+                                    </span>
+                                  </>
+                                )}
+                              </>
+                            ) : (
+                              <span>{category.specLine}</span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div>
+                          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-300">
+                            {category.subtitle}
+                          </div>
+                          <h3 className="mt-1 text-xl md:text-2xl font-extrabold tracking-tight text-white">
+                            {category.title}
+                          </h3>
+                          <p className="mt-2 text-xs md:text-[13px] text-neutral-200/90 leading-relaxed line-clamp-2">
+                            {category.description}
+                          </p>
+
+                          <div className="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3 text-xs font-semibold text-white">
+                            <span className="text-neutral-300 font-medium truncate">
+                              {category.specLine}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                              <span>Explore Plans</span>
+                              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => selectServiceCategory(null)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-[#0A0A0B] dark:hover:text-white mb-3 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>All Cloud Categories</span>
+                  </button>
+
+                  <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                    <span>HelzerX Cloud</span>
                     <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">/</span>
-                    <span>Game Servers</span>
-                    {gameSubFilter !== 'All' && (
+                    <span className="font-semibold text-[#0A0A0B] dark:text-white">
+                      {activeCategoryMeta ? activeCategoryMeta.title : 'All Hosting Plans'}
+                    </span>
+                    {activeServiceCategory === 'game' && gameSubFilter !== 'All' && (
                       <>
                         <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">/</span>
                         <span className="font-semibold text-[#0A0A0B] dark:text-white">{gameSubFilter}</span>
                       </>
                     )}
-                  </>
-                )}
-              </div>
-              <h2 className="mt-1 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]">
-                {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
-                  ? 'Minecraft Server Hosting Plans'
-                  : 'Hosting Plans & Provisioning'}
-              </h2>
-              <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-                {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
-                  ? 'Transparent RAM, dedicated CPU power, NVMe storage, and global locations with instant setup.'
-                  : 'Select a tier from the live catalog to submit a server provisioning request.'}
-              </p>
-            </div>
+                  </div>
 
-            <div className="flex flex-col sm:items-end gap-2.5">
-              <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-sm">
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setCategoryFilter(cat)}
-                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      categoryFilter === cat
-                        ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
-                        : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
+                  <h2 className="mt-1 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]">
+                    {activeServiceCategory === 'game' && gameSubFilter === 'Minecraft'
+                      ? 'Minecraft Server Hosting Plans'
+                      : activeCategoryMeta
+                        ? `${activeCategoryMeta.title} Plans`
+                        : 'Hosting Plans & Provisioning'}
+                  </h2>
+                  <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 max-w-[60ch]">
+                    {activeServiceCategory === 'game' && gameSubFilter === 'Minecraft'
+                      ? 'Transparent RAM, dedicated CPU power, NVMe storage, and global locations with instant setup.'
+                      : activeCategoryMeta?.description ||
+                        'Select a tier from the live catalog to submit a server provisioning request.'}
+                  </p>
+                </div>
 
-              {categoryFilter === 'Game Servers' && (
-                <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/90 dark:bg-[#141418]/90 border border-black/[0.08] dark:border-white/[0.1]">
-                  {(
-                    [
-                      ['Minecraft', 'Minecraft'],
-                      ['Multi-Engine', 'Multi-Engine'],
-                      ['All', 'All Game Servers'],
-                    ] as const
-                  ).map(([subKey, label]) => (
+                <div className="flex flex-col sm:items-end gap-2.5">
+                  <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-sm">
                     <button
-                      key={subKey}
                       type="button"
-                      onClick={() => setGameSubFilter(subKey)}
-                      className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        gameSubFilter === subKey
+                      onClick={() => selectServiceCategory('all')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        activeServiceCategory === 'all'
                           ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
                           : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
                       }`}
                     >
-                      {label}
+                      All Plans
                     </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {loading ? (
-            <div className="py-12 flex items-center justify-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
-              <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
-              <span>Loading compute tiers...</span>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {visiblePlans.map((plan, idx) => {
-                let features: string[] = [];
-                try {
-                  features = JSON.parse(plan.features_json || '[]');
-                } catch {
-                  features = [];
-                }
-                const isSelected = selectedPlanId === plan.id;
-                const displayCategory =
-                  plan.category === 'Minecraft' ? 'Game Servers · Minecraft' : plan.category;
-                return (
-                  <Surface3D
-                    key={plan.id}
-                    intensity={14}
-                    delay={Math.min(idx, 6) * 0.04}
-                    variant={isSelected ? 'dark' : 'light'}
-                  >
-                    <article className="h-full flex flex-col justify-between p-7">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span
-                            className={`font-semibold ${
-                              isSelected ? 'text-neutral-300 dark:text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'
-                            }`}
-                          >
-                            {displayCategory}
-                          </span>
-                          <span className={isSelected ? 'text-neutral-400' : 'text-neutral-500 dark:text-neutral-400'}>
-                            {plan.location}
-                          </span>
-                        </div>
-                        <h3
-                          className={`mt-2 text-xl font-bold ${
-                            isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-[#F4F4F5]'
-                          }`}
-                        >
-                          {plan.name}
-                        </h3>
-                        <div className="mt-3 flex items-baseline gap-2">
-                          <span
-                            className={`text-3xl font-extrabold tabular-nums tracking-tight ${
-                              isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-white'
-                            }`}
-                          >
-                            ${plan.price_monthly_usd.toFixed(2)}
-                          </span>
-                          <span
-                            className={`text-xs ${
-                              isSelected ? 'text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'
-                            }`}
-                          >
-                            / month · {plan.hzl_cost} HZL
-                          </span>
-                        </div>
-
-                        <div
-                          className={`mt-4 pt-4 border-t grid grid-cols-2 gap-2 text-xs tabular-nums font-medium ${
-                            isSelected
-                              ? 'border-white/10 text-neutral-200'
-                              : 'border-black/[0.08] dark:border-white/[0.1] text-neutral-700 dark:text-neutral-300'
-                          }`}
-                        >
-                          <div>{plan.ram_gb} GB RAM</div>
-                          <div>{plan.cpu}</div>
-                          <div>{plan.storage_gb} GB NVMe</div>
-                          <div>{plan.network}</div>
-                        </div>
-
-                        <ul className="mt-4 space-y-2">
-                          {features.map((f) => (
-                            <li
-                              key={f}
-                              className={`flex items-center gap-2 text-xs ${
-                                isSelected ? 'text-neutral-200' : 'text-neutral-700 dark:text-neutral-300'
-                              }`}
-                            >
-                              <Check
-                                className={`w-3.5 h-3.5 shrink-0 ${
-                                  isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-white'
-                                }`}
-                              />
-                              <span>{f}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
+                    {CLOUD_SERVICE_CATEGORIES.map((cat) => (
                       <button
+                        key={cat.key}
                         type="button"
-                        onClick={() => {
-                          setSelectedPlanId(plan.id);
-                          document.getElementById('request-server-form')?.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'center',
-                          });
-                        }}
-                        className={`mt-6 w-full py-2.5 px-4 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'bg-white text-[#0A0A0B] hover:bg-neutral-200 shadow-lg'
-                            : 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] hover:bg-neutral-800 dark:hover:bg-neutral-200'
+                        onClick={() => selectServiceCategory(cat.key)}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          activeServiceCategory === cat.key
+                            ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                            : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
                         }`}
                       >
-                        {isSelected ? 'Selected · Click Request Below' : `Buy ${plan.name}`}
+                        {cat.title}
                       </button>
-                    </article>
-                  </Surface3D>
-                );
-              })}
+                    ))}
+                  </div>
+
+                  {activeServiceCategory === 'game' && (
+                    <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/90 dark:bg-[#141418]/90 border border-black/[0.08] dark:border-white/[0.1]">
+                      {(
+                        [
+                          ['Minecraft', 'Minecraft'],
+                          ['Multi-Engine', 'Multi-Engine'],
+                          ['All', 'All Game Servers'],
+                        ] as const
+                      ).map(([subKey, label]) => (
+                        <button
+                          key={subKey}
+                          type="button"
+                          onClick={() => setGameSubFilter(subKey)}
+                          className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            gameSubFilter === subKey
+                              ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                              : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {loading ? (
+                <div className="py-12 flex items-center justify-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
+                  <span>Loading compute tiers...</span>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {visiblePlans.map((plan, idx) => {
+                    let features: string[] = [];
+                    try {
+                      features = JSON.parse(plan.features_json || '[]');
+                    } catch {
+                      features = [];
+                    }
+                    const isSelected = selectedPlanId === plan.id;
+                    const displayCategory =
+                      plan.category === 'Minecraft' ? 'Game Servers · Minecraft' : plan.category;
+                    return (
+                      <Surface3D
+                        key={plan.id}
+                        intensity={14}
+                        delay={Math.min(idx, 6) * 0.04}
+                        variant={isSelected ? 'dark' : 'light'}
+                      >
+                        <article className="h-full flex flex-col justify-between p-7">
+                          <div>
+                            <div className="flex items-center justify-between gap-2 text-xs">
+                              <span
+                                className={`font-semibold ${
+                                  isSelected ? 'text-neutral-300 dark:text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'
+                                }`}
+                              >
+                                {displayCategory}
+                              </span>
+                              <span className={isSelected ? 'text-neutral-400' : 'text-neutral-500 dark:text-neutral-400'}>
+                                {plan.location}
+                              </span>
+                            </div>
+                            <h3
+                              className={`mt-2 text-xl font-bold ${
+                                isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-[#F4F4F5]'
+                              }`}
+                            >
+                              {plan.name}
+                            </h3>
+                            <div className="mt-3 flex items-baseline gap-2">
+                              <span
+                                className={`text-3xl font-extrabold tabular-nums tracking-tight ${
+                                  isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-white'
+                                }`}
+                              >
+                                ${plan.price_monthly_usd.toFixed(2)}
+                              </span>
+                              <span
+                                className={`text-xs ${
+                                  isSelected ? 'text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'
+                                }`}
+                              >
+                                / month · {plan.hzl_cost} HZL
+                              </span>
+                            </div>
+
+                            <div
+                              className={`mt-4 pt-4 border-t grid grid-cols-2 gap-2 text-xs tabular-nums font-medium ${
+                                isSelected
+                                  ? 'border-white/10 text-neutral-200'
+                                  : 'border-black/[0.08] dark:border-white/[0.1] text-neutral-700 dark:text-neutral-300'
+                              }`}
+                            >
+                              <div>{plan.ram_gb} GB RAM</div>
+                              <div>{plan.cpu}</div>
+                              <div>{plan.storage_gb} GB NVMe</div>
+                              <div>{plan.network}</div>
+                            </div>
+
+                            <ul className="mt-4 space-y-2">
+                              {features.map((f) => (
+                                <li
+                                  key={f}
+                                  className={`flex items-center gap-2 text-xs ${
+                                    isSelected ? 'text-neutral-200' : 'text-neutral-700 dark:text-neutral-300'
+                                  }`}
+                                >
+                                  <Check
+                                    className={`w-3.5 h-3.5 shrink-0 ${
+                                      isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-white'
+                                    }`}
+                                  />
+                                  <span>{f}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedPlanId(plan.id);
+                              document.getElementById('request-server-form')?.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center',
+                              });
+                            }}
+                            className={`mt-6 w-full py-2.5 px-4 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-white text-[#0A0A0B] hover:bg-neutral-200 shadow-lg'
+                                : 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] hover:bg-neutral-800 dark:hover:bg-neutral-200'
+                            }`}
+                          >
+                            {isSelected ? 'Selected · Click Request Below' : `Buy ${plan.name}`}
+                          </button>
+                        </article>
+                      </Surface3D>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 
