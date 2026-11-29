@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Surface3D } from '../components/Surface3D';
+import { useAppContext } from '../context/AppContext';
 import { apiRequest } from '../lib/api';
 import { PageRoute } from '../types/navigation';
 
@@ -25,6 +26,7 @@ interface PricingPageProps {
 const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Game Servers']);
 
 export function PricingPage({ onNavigate }: PricingPageProps) {
+  const { formatPrice } = useAppContext();
   const [plans, setPlans] = useState<HostingPlan[]>([]);
   const [loading, setLoading] = useState(true);
   const [billing, setBilling] = useState<'monthly' | 'annual'>('monthly');
@@ -64,14 +66,14 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   const studioPackages = [
     {
       name: 'Brand & UI/UX Sprint',
-      price: '$2,400',
+      price: formatPrice(2400, { decimals: 0 }),
       cadence: 'Fixed Scope',
       summary: 'Complete visual identity, Figma design tokens, interactive prototype, and brand book.',
       features: ['Custom Visual Language', 'Figma Component Library', 'Responsive Desktop & Mobile', '2 Revision Cycles'],
     },
     {
       name: 'Full-Stack Web Platform',
-      price: '$5,800',
+      price: formatPrice(5800, { decimals: 0 }),
       cadence: '4–6 Weeks',
       summary: 'Production website or SaaS platform with Express/PostgreSQL-grade backend, auth, and CMS.',
       features: ['Custom React + TypeScript Frontend', 'REST API & Database Schema', 'RBAC Admin Dashboard', 'SEO & Security Hardening'],
@@ -234,7 +236,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                         <h3 className="mt-3 text-xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">{plan.name}</h3>
                         <div className="mt-4 flex items-baseline gap-2">
                           <span className="text-3xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
-                            ${price.toFixed(2)}
+                            {formatPrice(price)}
                           </span>
                           <span className="text-xs text-neutral-600 dark:text-neutral-400">/ month</span>
                         </div>

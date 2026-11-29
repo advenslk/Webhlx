@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import { initDatabase } from './server/db.ts';
-import { apiRouter } from './server/routes.ts';
+import { apiRouter, startExchangeRateScheduler } from './server/routes.ts';
 import {
   antiAbuseMiddleware,
   createRateLimiter,
@@ -16,6 +16,7 @@ import {
 
 async function startServer(): Promise<void> {
   initDatabase();
+  startExchangeRateScheduler();
 
   const app = express();
   app.disable('x-powered-by');

@@ -45,7 +45,7 @@ interface ShopPageProps {
 }
 
 export function ShopPage({ onNavigate }: ShopPageProps) {
-  const { user, cart, wishlist, addToCart, updateCartQty, clearCart, toggleWishlist } =
+  const { user, cart, wishlist, addToCart, updateCartQty, clearCart, toggleWishlist, formatPrice } =
     useAppContext();
 
   const [products, setProducts] = useState<ProductRecord[]>([]);
@@ -388,7 +388,7 @@ export function ShopPage({ onNavigate }: ShopPageProps) {
 
                           <div className="mt-3 flex items-center justify-between gap-3">
                             <span className="text-3xl font-extrabold text-[#0A0A0B] dark:text-white tabular-nums tracking-tight">
-                              ${product.price_usd.toLocaleString()}
+                              {formatPrice(product.price_usd)}
                             </span>
                             {avgRating && (
                               <span className="inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 font-semibold tabular-nums">
@@ -469,8 +469,8 @@ export function ShopPage({ onNavigate }: ShopPageProps) {
                     <span>Order {orderConfirmation.orderId}</span>
                   </div>
                   <div className="font-semibold text-[#0A0A0B] dark:text-white">
-                    Invoice: {orderConfirmation.invoiceNumber} · $
-                    {orderConfirmation.totalUsd.toLocaleString()}
+                    Invoice: {orderConfirmation.invoiceNumber} ·{' '}
+                    {formatPrice(orderConfirmation.totalUsd)}
                   </div>
                   <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     {orderConfirmation.paymentNotice}
@@ -517,7 +517,7 @@ export function ShopPage({ onNavigate }: ShopPageProps) {
                             >
                               +
                             </button>
-                            <span>× ${item.priceUsd.toLocaleString()}</span>
+                            <span>× {formatPrice(item.priceUsd)}</span>
                           </div>
                         </div>
                         <button
@@ -573,17 +573,17 @@ export function ShopPage({ onNavigate }: ShopPageProps) {
                   <div className="space-y-1.5 pt-2 border-t border-black/[0.08] dark:border-white/[0.1] text-xs">
                     <div className="flex justify-between text-neutral-600 dark:text-neutral-400">
                       <span>Subtotal</span>
-                      <span className="tabular-nums">${subtotal.toLocaleString()}</span>
+                      <span className="tabular-nums">{formatPrice(subtotal)}</span>
                     </div>
                     {discountUsd > 0 && (
                       <div className="flex justify-between text-[#0A0A0B] dark:text-white font-semibold">
                         <span>Discount ({appliedCoupon?.code})</span>
-                        <span className="tabular-nums">-${discountUsd.toLocaleString()}</span>
+                        <span className="tabular-nums">-{formatPrice(discountUsd)}</span>
                       </div>
                     )}
                     <div className="flex justify-between text-sm font-extrabold text-[#0A0A0B] dark:text-white pt-1">
                       <span>Total</span>
-                      <span className="tabular-nums">${totalUsd.toLocaleString()}</span>
+                      <span className="tabular-nums">{formatPrice(totalUsd)}</span>
                     </div>
                   </div>
 
@@ -629,7 +629,7 @@ export function ShopPage({ onNavigate }: ShopPageProps) {
                 </div>
                 <h3 className="mt-1 text-2xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">{selectedProduct.name}</h3>
                 <div className="mt-2 text-xl font-extrabold text-[#0A0A0B] dark:text-white tabular-nums">
-                  ${selectedProduct.price_usd.toLocaleString()} · {selectedProduct.stock} units
+                  {formatPrice(selectedProduct.price_usd)} · {selectedProduct.stock} units
                   available
                 </div>
               </div>

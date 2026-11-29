@@ -34,7 +34,7 @@ interface HomePageProps {
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const { siteData, addToCart } = useAppContext();
+  const { siteData, addToCart, formatPrice } = useAppContext();
   const [activeDivision, setActiveDivision] = useState<DivisionId>('cloud');
   const [openFaqId, setOpenFaqId] = useState<string | null>('faq_1');
   const shouldReduceMotion = useReducedMotion();
@@ -469,7 +469,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </div>
 
                     <div className="mt-3 text-3xl font-extrabold text-[#0A0A0B] dark:text-[#F4F4F5] tabular-nums tracking-tight">
-                      ${product.price_usd.toLocaleString()}
+                      {formatPrice(product.price_usd)}
                     </div>
 
                     <div className="mt-4 pt-4 border-t border-black/[0.07] dark:border-white/[0.08]">

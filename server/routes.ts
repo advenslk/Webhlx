@@ -384,6 +384,7 @@ apiRouter.use((req, res, next) => {
     const allowedInLockdown =
       pathStr === '/health' ||
       pathStr === '/public/site-data' ||
+      pathStr === '/public/exchange-rates' ||
       pathStr.startsWith('/auth/config') ||
       pathStr.startsWith('/auth/bootstrap-status') ||
       pathStr.startsWith('/auth/login/start') ||
@@ -1623,6 +1624,7 @@ apiRouter.get('/public/site-data', (_req, res) => {
   }[];
   const settings: Record<string, unknown> = {};
   for (const row of settingsRows) {
+    if (row.key === 'fx_rates_cache') continue;
     try {
       settings[row.key] = JSON.parse(row.value_json);
     } catch {
@@ -1677,6 +1679,245 @@ apiRouter.get('/public/site-data', (_req, res) => {
       earlyAccessRegistrations: earlyAccessTotalRow.c,
       announcementText: campaign?.announcement_text ?? '',
     },
+  });
+});
+
+const FX_FALLBACK_RATES: Record<string, number> = {
+  USD: 1,
+  LKR: 332.5,
+  EUR: 0.9136,
+  GBP: 0.7631,
+  INR: 92.94,
+  SGD: 1.2907,
+  AUD: 1.503,
+  CAD: 1.4243,
+  AED: 3.6725,
+  JPY: 159.52,
+  CHF: 0.8359,
+  CNY: 6.675,
+  HKD: 7.8288,
+  MYR: 4.1206,
+  THB: 33.96,
+  KRW: 1335.52,
+  NZD: 1.8281,
+  SAR: 3.75,
+  QAR: 3.64,
+  BRL: 5.5869,
+  PKR: 276.53,
+  BDT: 125.34,
+  IDR: 18323.39,
+  PHP: 63.76,
+  VND: 25831.46,
+};
+
+interface CachedFxPayload {
+  rates: Record<string, number>;
+  updatedAt: string;
+  fetchedAtMs: number;
+  source: 'live' | 'fallback';
+  provider: string;
+}
+
+const FX_CACHE_TTL_MS = 15 * 60 * 1000;
+let cachedFxRates: CachedFxPayload | null = null;
+let fxSyncInFlight: Promise<CachedFxPayload> | null = null;
+
+function readPersistedFxCache(): CachedFxPayload | null {
+  try {
+    const row = db
+      .prepare('SELECT value_json FROM site_settings WHERE key = ?')
+      .get('fx_rates_cache') as { value_json: string } | undefined;
+    if (!row) return null;
+    const parsed = JSON.parse(row.value_json) as Partial<CachedFxPayload>;
+    if (!parsed.rates || typeof parsed.fetchedAtMs !== 'number') return null;
+    const merged: Record<string, number> = { ...FX_FALLBACK_RATES };
+    for (const code of Object.keys(FX_FALLBACK_RATES)) {
+      const val = parsed.rates[code];
+      if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+        merged[code] = val;
+      }
+    }
+    return {
+      rates: merged,
+      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
+      fetchedAtMs: parsed.fetchedAtMs,
+      source: parsed.source === 'live' ? 'live' : 'fallback',
+      provider: typeof parsed.provider === 'string' ? parsed.provider : 'cache',
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writePersistedFxCache(payload: CachedFxPayload): void {
+  try {
+    db.prepare(`
+      INSERT INTO site_settings (key, value_json, updated_at)
+      VALUES (?, ?, ?)
+      ON CONFLICT(key) DO UPDATE SET
+        value_json = excluded.value_json,
+        updated_at = excluded.updated_at
+    `).run('fx_rates_cache', JSON.stringify(payload), new Date().toISOString());
+  } catch {
+    // ignore cache write failure
+  }
+}
+
+function sanitizeRateRecord(
+  rawRates: Record<string, unknown>,
+  baseRates: Record<string, number>,
+  lowercaseKeys = false,
+): { rates: Record<string, number>; matched: number } {
+  const next: Record<string, number> = { ...baseRates, USD: 1 };
+  let matched = 0;
+  for (const code of Object.keys(FX_FALLBACK_RATES)) {
+    if (code === 'USD') continue;
+    const rawKey = lowercaseKeys ? code.toLowerCase() : code;
+    const val = rawRates[rawKey];
+    if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+      next[code] = val;
+      matched += 1;
+    }
+  }
+  return { rates: next, matched };
+}
+
+async function fetchJsonWithTimeout(url: string, timeoutMs = 4500): Promise<unknown> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function syncLiveExchangeRates(force = false): Promise<CachedFxPayload> {
+  if (!cachedFxRates) {
+    cachedFxRates = readPersistedFxCache();
+  }
+
+  const nowMs = Date.now();
+  if (!force && cachedFxRates && nowMs - cachedFxRates.fetchedAtMs < FX_CACHE_TTL_MS) {
+    return cachedFxRates;
+  }
+
+  if (fxSyncInFlight) {
+    return fxSyncInFlight;
+  }
+
+  fxSyncInFlight = (async (): Promise<CachedFxPayload> => {
+    const baseline = cachedFxRates?.rates ?? FX_FALLBACK_RATES;
+
+    // 1. Primary provider: ExchangeRate-API Open Access (supports LKR & all 25 currencies)
+    const erPayload = (await fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD')) as {
+      result?: string;
+      time_last_update_utc?: string;
+      rates?: Record<string, unknown>;
+    } | null;
+    if (erPayload?.result === 'success' && erPayload.rates) {
+      const { rates, matched } = sanitizeRateRecord(erPayload.rates, baseline);
+      if (matched >= 15) {
+        const snapshot: CachedFxPayload = {
+          rates,
+          updatedAt: erPayload.time_last_update_utc || new Date().toISOString(),
+          fetchedAtMs: Date.now(),
+          source: 'live',
+          provider: 'open.er-api.com',
+        };
+        cachedFxRates = snapshot;
+        writePersistedFxCache(snapshot);
+        return snapshot;
+      }
+    }
+
+    // 2. Secondary provider: Fawaz Ahmed CDN Daily Currency API (150+ currencies including LKR)
+    const cdnPayload = (await fetchJsonWithTimeout(
+      'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',
+    )) as {
+      date?: string;
+      usd?: Record<string, unknown>;
+    } | null;
+    if (cdnPayload?.usd) {
+      const { rates, matched } = sanitizeRateRecord(cdnPayload.usd, baseline, true);
+      if (matched >= 15) {
+        const snapshot: CachedFxPayload = {
+          rates,
+          updatedAt: cdnPayload.date ? `${cdnPayload.date}T00:00:00Z` : new Date().toISOString(),
+          fetchedAtMs: Date.now(),
+          source: 'live',
+          provider: 'currency-api-cdn',
+        };
+        cachedFxRates = snapshot;
+        writePersistedFxCache(snapshot);
+        return snapshot;
+      }
+    }
+
+    // 3. Tertiary provider: Frankfurter (European Central Bank daily reference rates)
+    const ecbPayload = (await fetchJsonWithTimeout('https://api.frankfurter.app/latest?from=USD')) as {
+      date?: string;
+      rates?: Record<string, unknown>;
+    } | null;
+    if (ecbPayload?.rates) {
+      const { rates, matched } = sanitizeRateRecord(ecbPayload.rates, baseline);
+      if (matched >= 10) {
+        const snapshot: CachedFxPayload = {
+          rates,
+          updatedAt: ecbPayload.date ? `${ecbPayload.date}T00:00:00Z` : new Date().toISOString(),
+          fetchedAtMs: Date.now(),
+          source: 'live',
+          provider: 'frankfurter-ecb',
+        };
+        cachedFxRates = snapshot;
+        writePersistedFxCache(snapshot);
+        return snapshot;
+      }
+    }
+
+    if (cachedFxRates) {
+      return cachedFxRates;
+    }
+
+    return {
+      rates: { ...FX_FALLBACK_RATES },
+      updatedAt: new Date().toISOString(),
+      fetchedAtMs: Date.now(),
+      source: 'fallback',
+      provider: 'baseline',
+    };
+  })().finally(() => {
+    fxSyncInFlight = null;
+  });
+
+  return fxSyncInFlight;
+}
+
+export function startExchangeRateScheduler(): void {
+  void syncLiveExchangeRates(false);
+  const timer = setInterval(() => {
+    void syncLiveExchangeRates(true);
+  }, FX_CACHE_TTL_MS);
+  timer.unref();
+}
+
+apiRouter.get('/public/exchange-rates', async (req, res) => {
+  const force = req.query.force === '1' || req.query.force === 'true';
+  const payload = await syncLiveExchangeRates(force);
+  res.json({
+    base: 'USD',
+    source: payload.source,
+    provider: payload.provider,
+    updatedAt: payload.updatedAt,
+    fetchedAtMs: payload.fetchedAtMs,
+    rates: payload.rates,
   });
 });
 

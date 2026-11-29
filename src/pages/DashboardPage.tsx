@@ -125,7 +125,7 @@ interface DashboardPageProps {
 }
 
 export function DashboardPage({ onNavigate }: DashboardPageProps) {
-  const { user, refreshUser, logout, logoutAll, isAdminRole } = useAppContext();
+  const { user, refreshUser, logout, logoutAll, isAdminRole, formatPrice } = useAppContext();
   const [tab, setTab] = useState<DashTab>('overview');
   const [data, setData] = useState<DashboardOverview | null>(null);
   const [loading, setLoading] = useState(true);
@@ -730,7 +730,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                       {inv.order_id}
                                     </td>
                                     <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B] dark:text-white">
-                                      ${inv.amount_usd.toFixed(2)}
+                                      {formatPrice(inv.amount_usd)}
                                     </td>
                                     <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B] dark:text-white capitalize">
                                       {inv.status}

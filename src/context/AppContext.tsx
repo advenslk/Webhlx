@@ -1,5 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { apiRequest, getAuthToken, setAuthToken } from '../lib/api';
+import {
+  formatCurrencyFromUsd,
+  isValidCurrencyCode,
+  type CurrencyCode,
+} from '../lib/currency';
 
 export type UserRole =
   | 'super_admin'
@@ -134,6 +139,11 @@ interface AppContextValue {
   theme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
+  currency: CurrencyCode;
+  setCurrency: (currency: CurrencyCode) => void;
+  exchangeRates: Partial<Record<CurrencyCode, number>>;
+  fxMeta: { source: 'live' | 'fallback'; updatedAt: string | null };
+  formatPrice: (amountUsd: number, options?: { decimals?: number }) => string;
   cart: CartItem[];
   wishlist: string[];
   addToCart: (item: Omit<CartItem, 'quantity'>) => void;
@@ -147,6 +157,43 @@ const AppContext = createContext<AppContextValue | null>(null);
 const CART_KEY = 'helzerx.cart';
 const WISHLIST_KEY = 'helzerx.wishlist';
 const THEME_KEY = 'helzerx.theme';
+const CURRENCY_KEY = 'helzerx.currency';
+const FX_CACHE_KEY = 'helzerx.fxCache';
+
+interface StoredFxCache {
+  rates: Partial<Record<CurrencyCode, number>>;
+  source: 'live' | 'fallback';
+  updatedAt: string | null;
+  syncedAtMs: number;
+}
+
+function readStoredFxCache(): StoredFxCache | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(FX_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredFxCache>;
+    if (!parsed.rates || typeof parsed.rates !== 'object') return null;
+    return {
+      rates: parsed.rates,
+      source: parsed.source === 'live' ? 'live' : 'fallback',
+      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : null,
+      syncedAtMs: typeof parsed.syncedAtMs === 'number' ? parsed.syncedAtMs : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function readStoredCurrency(): CurrencyCode {
+  if (typeof window === 'undefined') return 'USD';
+  try {
+    const raw = window.localStorage.getItem(CURRENCY_KEY);
+    return isValidCurrencyCode(raw) ? raw : 'USD';
+  } catch {
+    return 'USD';
+  }
+}
 
 function readStoredTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
@@ -191,9 +238,44 @@ export function AppProvider({ children }: { children: ReactNode }) {
     applyThemeToDom(initial);
     return initial;
   });
+  const [currency, setCurrencyState] = useState<CurrencyCode>(() => readStoredCurrency());
+  const [exchangeRates, setExchangeRates] = useState<Partial<Record<CurrencyCode, number>>>(
+    () => readStoredFxCache()?.rates ?? {},
+  );
+  const [fxMeta, setFxMeta] = useState<{ source: 'live' | 'fallback'; updatedAt: string | null }>(() => {
+    const cached = readStoredFxCache();
+    return {
+      source: cached?.source ?? 'fallback',
+      updatedAt: cached?.updatedAt ?? null,
+    };
+  });
   const [cart, setCart] = useState<CartItem[]>(() => readStored<CartItem[]>(CART_KEY, []));
   const [wishlist, setWishlist] = useState<string[]>(() => readStored<string[]>(WISHLIST_KEY, []));
   const [sessionReady, setSessionReady] = useState(false);
+
+  const refreshExchangeRates = useCallback(async () => {
+    try {
+      const fxData = await apiRequest<{
+        source?: 'live' | 'fallback';
+        updatedAt?: string;
+        rates?: Partial<Record<CurrencyCode, number>>;
+      }>('/api/public/exchange-rates');
+      if (fxData?.rates) {
+        const nextSource = fxData.source === 'live' ? 'live' : 'fallback';
+        const nextUpdatedAt = fxData.updatedAt ?? null;
+        setExchangeRates(fxData.rates);
+        setFxMeta({ source: nextSource, updatedAt: nextUpdatedAt });
+        persist(FX_CACHE_KEY, {
+          rates: fxData.rates,
+          source: nextSource,
+          updatedAt: nextUpdatedAt,
+          syncedAtMs: Date.now(),
+        });
+      }
+    } catch {
+      // keep existing live/cached FX rates silently
+    }
+  }, []);
 
   const refreshSiteData = useCallback(async () => {
     try {
@@ -206,7 +288,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void refreshSiteData();
-  }, [refreshSiteData]);
+    void refreshExchangeRates();
+  }, [refreshSiteData, refreshExchangeRates]);
+
+  // Keep daily fluctuating FX rates synced automatically every 15 minutes and on tab refocus
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      void refreshExchangeRates();
+    }, 15 * 60 * 1000);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        const cached = readStoredFxCache();
+        if (!cached || Date.now() - cached.syncedAtMs > 15 * 60 * 1000) {
+          void refreshExchangeRates();
+        }
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [refreshExchangeRates]);
 
   const setSession = useCallback((token: string | null, nextUser: AuthUser | null) => {
     setAuthToken(token);
@@ -252,6 +357,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const toggleTheme = useCallback(() => {
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
+
+  const setCurrency = useCallback((next: CurrencyCode) => {
+    setCurrencyState(next);
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(CURRENCY_KEY, next);
+      } catch {
+        // Ignore storage failures
+      }
+    }
+  }, []);
+
+  const formatPrice = useCallback(
+    (amountUsd: number, options?: { decimals?: number }) =>
+      formatCurrencyFromUsd(amountUsd, currency, {
+        ...options,
+        rateOverrides: exchangeRates,
+      }),
+    [currency, exchangeRates],
+  );
 
   const logout = useCallback(() => {
     const currentToken = getAuthToken();
@@ -322,6 +447,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         theme,
         setTheme,
         toggleTheme,
+        currency,
+        setCurrency,
+        exchangeRates,
+        fxMeta,
+        formatPrice,
         cart,
         wishlist,
         addToCart,

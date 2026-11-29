@@ -1,6 +1,20 @@
-import { ChevronDown, LayoutDashboard, LogOut, Menu, Moon, ShieldCheck, ShoppingBag, Sun, X } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  Globe,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Moon,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Sun,
+  X,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../context/AppContext';
+import { CURRENCIES, CURRENCY_MAP, type CurrencyCode } from '../lib/currency';
 import { PageRoute, ROUTE_PATHS } from '../types/navigation';
 
 interface NavbarProps {
@@ -9,10 +23,34 @@ interface NavbarProps {
 }
 
 export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
-  const { user, sessionReady, isAdminRole, logout, cart, theme, toggleTheme } = useAppContext();
+  const {
+    user,
+    sessionReady,
+    isAdminRole,
+    logout,
+    cart,
+    theme,
+    toggleTheme,
+    currency,
+    setCurrency,
+    exchangeRates,
+    fxMeta,
+  } = useAppContext();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<'products' | 'community' | null>(null);
+  const [openMenu, setOpenMenu] = useState<'products' | 'community' | 'currency' | null>(null);
+  const [currencySearch, setCurrencySearch] = useState('');
   const navRef = useRef<HTMLElement>(null);
+
+  const activeCurrency = CURRENCY_MAP[currency] ?? CURRENCY_MAP.USD;
+  const filteredCurrencies = CURRENCIES.filter((c) => {
+    const q = currencySearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      c.code.toLowerCase().includes(q) ||
+      c.name.toLowerCase().includes(q) ||
+      c.symbol.toLowerCase().includes(q)
+    );
+  });
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -286,7 +324,105 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         </nav>
 
         {/* Right Side Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Currency Selector */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setCurrencySearch('');
+                setOpenMenu(openMenu === 'currency' ? null : 'currency');
+              }}
+              aria-expanded={openMenu === 'currency'}
+              aria-label={`Select currency (current: ${activeCurrency.code})`}
+              className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-white dark:bg-[#16161C] border border-black/[0.12] dark:border-white/[0.14] text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] hover:border-black/30 dark:hover:border-white/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Globe className="w-3.5 h-3.5 opacity-75 shrink-0" />
+              <span className="tabular-nums">{activeCurrency.code}</span>
+              <ChevronDown className="w-3 h-3 opacity-70 shrink-0" />
+            </button>
+
+            {openMenu === 'currency' && (
+              <div className="absolute right-0 top-full mt-3 w-72 rounded-2xl bg-white dark:bg-[#141419] border border-black/[0.08] dark:border-white/[0.12] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.72)] z-50">
+                <div className="relative mb-2">
+                  <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={currencySearch}
+                    onChange={(e) => setCurrencySearch(e.target.value)}
+                    placeholder="Search LKR, USD, EUR, GBP..."
+                    aria-label="Search currency"
+                    className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#F4F4F5] dark:bg-[#1B1B22] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 focus:outline-none focus:border-black dark:focus:border-white"
+                  />
+                </div>
+                <div className="max-h-64 overflow-y-auto space-y-0.5 pr-0.5">
+                  {filteredCurrencies.length === 0 ? (
+                    <div className="py-4 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                      No matching currency
+                    </div>
+                  ) : (
+                    filteredCurrencies.map((item) => {
+                      const active = item.code === currency;
+                      return (
+                        <button
+                          key={item.code}
+                          type="button"
+                          onClick={() => {
+                            setCurrency(item.code);
+                            setOpenMenu(null);
+                          }}
+                          className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                              : 'hover:bg-neutral-100 dark:hover:bg-white/[0.07] text-[#0A0A0B] dark:text-[#F4F4F5]'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 text-xs font-semibold">
+                              <span className="tabular-nums">{item.code}</span>
+                              <span
+                                className={`truncate font-normal ${
+                                  active
+                                    ? 'text-neutral-300 dark:text-neutral-600'
+                                    : 'text-neutral-500 dark:text-neutral-400'
+                                }`}
+                              >
+                                {item.name}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <span
+                              className={`text-xs font-medium tabular-nums ${
+                                active
+                                  ? 'text-neutral-200 dark:text-neutral-700'
+                                  : 'text-neutral-500 dark:text-neutral-400'
+                              }`}
+                            >
+                              {item.symbol.trim()}
+                            </span>
+                            {active && <Check className="w-3.5 h-3.5" />}
+                          </div>
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+                <div className="mt-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.08] px-2 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums">
+                  <span>
+                    1 USD ={' '}
+                    {(exchangeRates[activeCurrency.code] ?? activeCurrency.rateFromUsd).toLocaleString(
+                      'en-US',
+                      { maximumFractionDigits: activeCurrency.code === 'USD' ? 2 : 2 },
+                    )}{' '}
+                    {activeCurrency.code}
+                  </span>
+                  <span>{fxMeta.source === 'live' ? 'Live Auto-Sync' : 'Market Sync'}</span>
+                </div>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -427,6 +563,18 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           </div>
 
           <div className="mt-5 pt-4 border-t border-black/[0.08] dark:border-white/[0.1] flex flex-wrap gap-3">
+            <select
+              aria-label="Select currency"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+              className="py-2.5 px-3 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-[#F4F4F5] dark:bg-[#1B1B22] border border-black/15 dark:border-white/15 rounded-lg cursor-pointer"
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.code} ({c.symbol.trim()}) — {c.name}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
               onClick={toggleTheme}

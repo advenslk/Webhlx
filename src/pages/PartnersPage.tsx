@@ -31,7 +31,7 @@ interface PartnersPageProps {
 }
 
 export function PartnersPage({ onNavigate }: PartnersPageProps) {
-  const { user } = useAppContext();
+  const { user, formatPrice } = useAppContext();
   const [partner, setPartner] = useState<PartnerRecord | null>(null);
   const [referrals, setReferrals] = useState<ReferralRecord[]>([]);
   const [loadingMe, setLoadingMe] = useState(false);
@@ -372,7 +372,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                             >
                               <span className="font-medium text-[#0A0A0B] dark:text-[#F4F4F5]">{ref.referred_email}</span>
                               <span className="font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                                +${ref.commission_usd.toFixed(2)} ({ref.status})
+                                +{formatPrice(ref.commission_usd)} ({ref.status})
                               </span>
                             </div>
                           ))}
