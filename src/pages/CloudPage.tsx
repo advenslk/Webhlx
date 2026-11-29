@@ -62,10 +62,23 @@ interface CloudPageProps {
   onNavigate: (route: PageRoute, division?: 'cloud') => void;
 }
 
+const GLOBAL_LOCATIONS = [
+  { code: 'SG', name: 'Singapore' },
+  { code: 'IN', name: 'India' },
+  { code: 'DE', name: 'Germany' },
+  { code: 'HK', name: 'Hong Kong' },
+  { code: 'US', name: 'United States' },
+  { code: 'VN', name: 'Vietnam' },
+  { code: 'AU', name: 'Australia' },
+] as const;
+
+const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Game Servers']);
+
 export function CloudPage({ onNavigate }: CloudPageProps) {
   const { user } = useAppContext();
   const [plans, setPlans] = useState<CloudPlan[]>([]);
-  const [categoryFilter, setCategoryFilter] = useState<string>('All');
+  const [categoryFilter, setCategoryFilter] = useState<string>('Game Servers');
+  const [gameSubFilter, setGameSubFilter] = useState<'Minecraft' | 'Multi-Engine' | 'All'>('Minecraft');
   const [pteroStatus, setPteroStatus] = useState<PterodactylStatus | null>(null);
   const [servers, setServers] = useState<CloudServerRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -74,6 +87,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
   // Server provisioning request form
   const [selectedPlanId, setSelectedPlanId] = useState('');
   const [serverName, setServerName] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState<string>('Singapore');
   const [requestNotice, setRequestNotice] = useState<string | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -92,7 +106,8 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
         if (!active) return;
         const list = plansRes.plans || [];
         setPlans(list);
-        if (list.length > 0) setSelectedPlanId(list[0].id);
+        const firstMc = list.find((p) => p.category === 'Minecraft') || list[0];
+        if (firstMc) setSelectedPlanId(firstMc.id);
         setPteroStatus(pteroRes);
       })
       .catch(() => {})
@@ -128,9 +143,25 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
     void loadServers();
   }, [loadServers]);
 
-  const categories = ['All', ...Array.from(new Set(plans.map((p) => p.category)))];
-  const visiblePlans =
-    categoryFilter === 'All' ? plans : plans.filter((p) => p.category === categoryFilter);
+  const otherCategories = Array.from(
+    new Set(plans.map((p) => p.category).filter((cat) => !GAME_SERVER_CATEGORIES.has(cat))),
+  );
+  const categories = ['All', 'Game Servers', ...otherCategories];
+
+  const visiblePlans = plans.filter((p) => {
+    if (categoryFilter === 'All') return true;
+    if (categoryFilter === 'Game Servers') {
+      if (gameSubFilter === 'Minecraft') return p.category === 'Minecraft';
+      if (gameSubFilter === 'Multi-Engine') return p.category === 'Game Servers';
+      return GAME_SERVER_CATEGORIES.has(p.category);
+    }
+    return p.category === categoryFilter;
+  });
+
+  const selectedPlanObj = plans.find((p) => p.id === selectedPlanId);
+  const showMinecraftSpecs =
+    categoryFilter === 'All' ||
+    (categoryFilter === 'Game Servers' && gameSubFilter !== 'Multi-Engine');
 
   const handleRequestServer = async (e: FormEvent) => {
     e.preventDefault();
@@ -150,11 +181,15 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
     try {
       const res = await apiRequest<{ server: CloudServerRecord }>('/api/cloud/servers/request', {
         method: 'POST',
-        body: JSON.stringify({ planId: selectedPlanId, name: serverName.trim() }),
+        body: JSON.stringify({
+          planId: selectedPlanId,
+          name: serverName.trim(),
+          location: selectedPlanObj?.category === 'Minecraft' ? selectedLocation : undefined,
+        }),
       });
       setServerName('');
       setRequestNotice(
-        `Server request "${res.server.name}" (${res.server.id}) queued as pending provisioning.`,
+        `Server request "${res.server.name}" (${res.server.id}) queued for ${res.server.location} as pending provisioning.`,
       );
       await loadServers();
     } catch (err) {
@@ -382,31 +417,77 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
       {/* Live Plans + Provisioning Form */}
       <section id="cloud-plans" className="bg-[#F4F4F5] py-16 md:py-24 border-t border-black/[0.06]">
         <div className="max-w-[1200px] mx-auto px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
             <div>
-              <h2 className="text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B]">
-                Hosting Plans &amp; Provisioning
+              <div className="text-xs font-medium text-neutral-500">
+                <span>HelzerX Cloud</span>
+                {categoryFilter === 'Game Servers' && (
+                  <>
+                    <span aria-hidden="true" className="mx-2 text-neutral-400">/</span>
+                    <span>Game Servers</span>
+                    {gameSubFilter !== 'All' && (
+                      <>
+                        <span aria-hidden="true" className="mx-2 text-neutral-400">/</span>
+                        <span className="font-semibold text-[#0A0A0B]">{gameSubFilter}</span>
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+              <h2 className="mt-1 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B]">
+                {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
+                  ? 'Minecraft Server Hosting Plans'
+                  : 'Hosting Plans & Provisioning'}
               </h2>
               <p className="mt-2 text-sm text-neutral-600">
-                Select a tier from the live catalog to submit a server provisioning request.
+                {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
+                  ? 'Transparent RAM, dedicated CPU power, NVMe storage, and global locations with instant setup.'
+                  : 'Select a tier from the live catalog to submit a server provisioning request.'}
               </p>
             </div>
 
-            <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-xl bg-white border border-black/[0.08] shadow-sm">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategoryFilter(cat)}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                    categoryFilter === cat
-                      ? 'bg-[#0A0A0B] text-white'
-                      : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="flex flex-col sm:items-end gap-2.5">
+              <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-xl bg-white border border-black/[0.08] shadow-sm">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategoryFilter(cat)}
+                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      categoryFilter === cat
+                        ? 'bg-[#0A0A0B] text-white'
+                        : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {categoryFilter === 'Game Servers' && (
+                <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/90 border border-black/[0.08]">
+                  {(
+                    [
+                      ['Minecraft', 'Minecraft'],
+                      ['Multi-Engine', 'Multi-Engine'],
+                      ['All', 'All Game Servers'],
+                    ] as const
+                  ).map(([subKey, label]) => (
+                    <button
+                      key={subKey}
+                      type="button"
+                      onClick={() => setGameSubFilter(subKey)}
+                      className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        gameSubFilter === subKey
+                          ? 'bg-[#0A0A0B] text-white'
+                          : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -425,22 +506,24 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                   features = [];
                 }
                 const isSelected = selectedPlanId === plan.id;
+                const displayCategory =
+                  plan.category === 'Minecraft' ? 'Game Servers · Minecraft' : plan.category;
                 return (
                   <Surface3D
                     key={plan.id}
                     intensity={14}
-                    delay={idx * 0.05}
+                    delay={Math.min(idx, 6) * 0.04}
                     variant={isSelected ? 'dark' : 'light'}
                   >
                     <article className="h-full flex flex-col justify-between p-7">
                       <div>
-                        <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center justify-between gap-2 text-xs">
                           <span
                             className={`font-semibold ${
                               isSelected ? 'text-neutral-300' : 'text-neutral-600'
                             }`}
                           >
-                            {plan.category}
+                            {displayCategory}
                           </span>
                           <span className={isSelected ? 'text-neutral-400' : 'text-neutral-500'}>
                             {plan.location}
@@ -477,8 +560,8 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                               : 'border-black/[0.08] text-neutral-700'
                           }`}
                         >
-                          <div>{plan.cpu}</div>
                           <div>{plan.ram_gb} GB RAM</div>
+                          <div>{plan.cpu}</div>
                           <div>{plan.storage_gb} GB NVMe</div>
                           <div>{plan.network}</div>
                         </div>
@@ -517,12 +600,218 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                             : 'bg-[#0A0A0B] text-white hover:bg-neutral-800'
                         }`}
                       >
-                        {isSelected ? 'Selected for Deployment' : `Select ${plan.name}`}
+                        {isSelected ? 'Selected · Click Request Below' : `Buy ${plan.name}`}
                       </button>
                     </article>
                   </Surface3D>
                 );
               })}
+            </div>
+          )}
+
+          {showMinecraftSpecs && (
+            <div className="mt-12 space-y-6">
+              <Surface3D intensity={6}>
+                <div className="p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold text-neutral-500">
+                      Included With Every Minecraft Plan
+                    </div>
+                    <p className="text-sm text-neutral-700 leading-relaxed">
+                      Instant setup, high-speed NVMe storage, DDoS protection, Java &amp; Bedrock
+                      support, plugin &amp; mod support, automated backups, full server control, and
+                      24/7 monitoring &amp; support.
+                    </p>
+                  </div>
+                  <div className="text-xs font-semibold text-[#0A0A0B] whitespace-nowrap shrink-0">
+                    © 2026 HelzerX Cloud (Pvt) Ltd.
+                  </div>
+                </div>
+              </Surface3D>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B]">
+                        Reliable Infrastructure
+                      </h3>
+                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                        Built on modern enterprise-grade infrastructure with high-performance NVMe
+                        storage and dedicated resource allocation.
+                      </p>
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-neutral-700">
+                        {[
+                          'High-Performance NVMe Storage',
+                          'Reliable CPU Resources',
+                          'Multiple Global Locations',
+                          'Network Monitoring',
+                          'Resource Isolation',
+                        ].map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B]">
+                        Global Server Locations
+                      </h3>
+                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                        Choose the location closest to your players for lower latency. Click a
+                        region below to set your preferred deployment node.
+                      </p>
+                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/[0.06] pt-4">
+                        {GLOBAL_LOCATIONS.map((loc) => {
+                          const active = selectedLocation === loc.name;
+                          return (
+                            <button
+                              key={loc.code}
+                              type="button"
+                              onClick={() => setSelectedLocation(loc.name)}
+                              className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-[#0A0A0B] text-white border-[#0A0A0B]'
+                                  : 'bg-[#F8F8FA] text-[#0A0A0B] border-black/[0.08] hover:border-black/25'
+                              }`}
+                            >
+                              <span className="truncate">{loc.name}</span>
+                              <span
+                                className={`tabular-nums font-semibold ml-2 ${
+                                  active ? 'text-neutral-300' : 'text-neutral-500'
+                                }`}
+                              >
+                                {loc.code}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B]">
+                        Transparent Resources
+                      </h3>
+                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                        Know exactly what you&apos;re getting before you purchase.
+                      </p>
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-neutral-700">
+                        {[
+                          'Clearly Listed RAM & CPU Resources',
+                          'Clearly Listed NVMe Storage',
+                          'Transparent Resource Allocation',
+                          'Processor-Based Pricing',
+                          'No Hidden Setup Fees',
+                          'Clear Pricing Before Purchase',
+                        ].map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B]">Customer Protection</h3>
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-neutral-700">
+                        {[
+                          'Secure Payment Processing',
+                          'Clear Pricing',
+                          'No Hidden Fees',
+                          'Easy Plan Upgrades',
+                          'Clearly Defined Refund Policy',
+                          'Transparent Renewal Pricing',
+                          'Dedicated Customer Support',
+                        ].map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8} className="lg:col-span-2">
+                  <article className="p-7 h-full flex flex-col justify-between gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h3 className="text-base font-bold text-[#0A0A0B]">
+                          Trusted by the Community
+                        </h3>
+                        <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                          HelzerX Cloud is built to provide affordable, reliable infrastructure for
+                          Minecraft communities, developers, and server owners.
+                        </p>
+                        <div className="mt-4 space-y-1.5 text-xs font-semibold text-[#0A0A0B]">
+                          <div>Trusted by 26+ Customers</div>
+                          <div>99.99% Network Uptime</div>
+                          <div className="text-neutral-600 font-medium">
+                            Real Customers. Real Infrastructure. Real Support.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border-t md:border-t-0 md:border-l border-black/[0.08] pt-4 md:pt-0 md:pl-6">
+                        <h3 className="text-base font-bold text-[#0A0A0B]">
+                          Important Information
+                        </h3>
+                        <p className="mt-2 text-xs text-neutral-600">
+                          Before purchasing, please review our published service policies:
+                        </p>
+                        <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs font-semibold">
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('terms')}
+                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                          >
+                            Terms of Service →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('privacy')}
+                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                          >
+                            Privacy Policy →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('sla')}
+                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                          >
+                            Refund Policy →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('terms')}
+                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                          >
+                            Service Agreement →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </Surface3D>
+              </div>
             </div>
           )}
 
@@ -555,11 +844,35 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                   >
                     {plans.map((p) => (
                       <option key={p.id} value={p.id}>
-                        {p.name} ({p.ram_gb}GB RAM · ${p.price_monthly_usd}/mo)
+                        {p.name} ({p.ram_gb}GB RAM · {p.storage_gb}GB NVMe · $
+                        {p.price_monthly_usd.toFixed(2)}/mo)
                       </option>
                     ))}
                   </select>
                 </div>
+
+                {selectedPlanObj?.category === 'Minecraft' && (
+                  <div>
+                    <label
+                      htmlFor="cloud-location-select"
+                      className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    >
+                      Server Location
+                    </label>
+                    <select
+                      id="cloud-location-select"
+                      value={selectedLocation}
+                      onChange={(e) => setSelectedLocation(e.target.value)}
+                      className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                    >
+                      {GLOBAL_LOCATIONS.map((loc) => (
+                        <option key={loc.code} value={loc.name}>
+                          {loc.name} ({loc.code})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
 
                 <div>
                   <label

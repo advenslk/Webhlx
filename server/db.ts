@@ -410,108 +410,134 @@ function ensureUserSecurityColumns(): void {
 function seedInitialData(): void {
   const now = new Date().toISOString();
 
-  const planCount = db.prepare('SELECT COUNT(*) as c FROM hosting_plans').get() as { c: number };
-  if (planCount.c === 0) {
-    const insertPlan = db.prepare(`
-      INSERT INTO hosting_plans (id, name, category, cpu, ram_gb, storage_gb, network, price_monthly_usd, hzl_cost, location, features_json, available, sort_order)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
+  const minecraftFeatures = JSON.stringify([
+    'Instant Server Setup',
+    'Java & Bedrock Support',
+    'Plugin & Mod Support',
+    'Automated Backups',
+    'DDoS Protection',
+    'Full Server Control Panel',
+    '24/7 Server Monitoring',
+  ]);
 
-    const plans = [
-      [
-        'plan_mc_core',
-        'MC Pterodactyl Core',
-        'Minecraft',
-        '4 vCPU AMD EPYC',
-        8,
-        45,
-        '10 Gbps DDoS Protected',
-        12.0,
-        400,
-        'Singapore · sn1.helzerx.cyou',
-        JSON.stringify(['Paper / Purpur / Fabric', 'Automated Off-Node Backups', 'SFTP & Subuser Controls', 'Instant Pterodactyl Panel']),
-        1,
-        1,
-      ],
-      [
-        'plan_mc_titan',
-        'MC Network Pro',
-        'Minecraft',
-        '8 vCPU Ryzen 9 7950X',
-        16,
-        120,
-        '10 Gbps Unmetered',
-        26.0,
-        900,
-        'Singapore · sn1.helzerx.cyou',
-        JSON.stringify(['Dedicated Proxy Port 25565', 'BungeeCord / Velocity Ready', 'Daily Snapshots', 'Priority Node hx-nd-01-10']),
-        1,
-        2,
-      ],
-      [
-        'plan_game_apex',
-        'Game Node Multi-Engine',
-        'Game Servers',
-        '6 vCPU High-Clock',
-        12,
-        80,
-        '10 Gbps Low-Jitter',
-        19.0,
-        650,
-        'Frankfurt · eu1.helzerx.cyou',
-        JSON.stringify(['Rust, CS2, Palworld, ARK', 'One-Click Mod Manager', 'Automated Crash Recovery', 'Realtime Resource Telemetry']),
-        1,
-        3,
-      ],
-      [
-        'plan_lxc_compute',
-        'Proxmox LXC Compute',
-        'Server Management',
-        '4 vCPU Dedicated',
-        16,
-        120,
-        '2.5 Gbps Private Bridge',
-        18.0,
-        600,
-        'Singapore · hx-nd-01-10',
-        JSON.stringify(['Debian 12 / Ubuntu 24.04', 'ZFS NVMe Mirroring', 'Automated TLS Rotation', 'Snapshot Rollback']),
-        1,
-        4,
-      ],
-      [
-        'plan_vps_dedicated',
-        'Enterprise KVM VPS',
-        'VPS Hosting',
-        '8 vCPU Dedicated',
-        32,
-        250,
-        '10 Gbps BGP Anycast',
-        44.0,
-        1500,
-        'Frankfurt · Singapore · US-East',
-        JSON.stringify(['Full Kernel Isolation', 'IPv4 + /64 IPv6 Block', 'Custom ISO Mounting', '99.98% Availability SLA']),
-        1,
-        5,
-      ],
-      [
-        'plan_early_access_8gb',
-        '2027 Launch 8GB RAM Early Access',
-        'Minecraft',
-        '4 vCPU Ryzen EPYC',
-        8,
-        50,
-        '10 Gbps DDoS Protected',
-        0.0,
-        0,
-        'Singapore · sn1.helzerx.cyou',
-        JSON.stringify(['Reserved for First 50 Eligible Users', 'Pre-Launch 01.01.2027 Allocation', 'Paper / Modded Ready', 'Verified Account Required']),
-        1,
-        6,
-      ],
-    ];
+  const canonicalPlans: [
+    string,
+    string,
+    string,
+    string,
+    number,
+    number,
+    string,
+    number,
+    number,
+    string,
+    string,
+    number,
+    number,
+  ][] = [
+    ['plan_hxc_m02', 'HXC-M02', 'Minecraft', '100% CPU POWER', 2, 20, 'DDoS Protected', 1.16, 41, '7 Global Locations', minecraftFeatures, 1, 1],
+    ['plan_hxc_s04', 'HXC-S04', 'Minecraft', '200% CPU POWER', 4, 40, 'DDoS Protected', 2.0, 70, '7 Global Locations', minecraftFeatures, 1, 2],
+    ['plan_hxc_s06', 'HXC-S06', 'Minecraft', '200% CPU POWER', 6, 50, 'DDoS Protected', 2.68, 94, '7 Global Locations', minecraftFeatures, 1, 3],
+    ['plan_hxc_s08', 'HXC-S08', 'Minecraft', '300% CPU POWER', 8, 80, 'DDoS Protected', 3.68, 129, '7 Global Locations', minecraftFeatures, 1, 4],
+    ['plan_hxc_s12', 'HXC-S12', 'Minecraft', '400% CPU POWER', 12, 120, 'DDoS Protected', 5.36, 188, '7 Global Locations', minecraftFeatures, 1, 5],
+    ['plan_hxc_s16', 'HXC-S16', 'Minecraft', '500% CPU POWER', 16, 160, 'DDoS Protected', 7.04, 246, '7 Global Locations', minecraftFeatures, 1, 6],
+    ['plan_hxc_s24', 'HXC-S24', 'Minecraft', '600% CPU POWER', 24, 240, 'DDoS Protected', 10.07, 352, '7 Global Locations', minecraftFeatures, 1, 7],
+    ['plan_hxc_s32', 'HXC-S32', 'Minecraft', '800% CPU POWER', 32, 320, 'DDoS Protected', 13.43, 470, '7 Global Locations', minecraftFeatures, 1, 8],
+    ['plan_hxc_s48', 'HXC-S48', 'Minecraft', '1000% CPU POWER', 48, 480, 'DDoS Protected', 20.15, 705, '7 Global Locations', minecraftFeatures, 1, 9],
+    ['plan_hxc_s64', 'HXC-S64', 'Minecraft', '1200% CPU POWER', 64, 640, 'DDoS Protected', 25.19, 882, '7 Global Locations', minecraftFeatures, 1, 10],
+    [
+      'plan_game_apex',
+      'Game Node Multi-Engine',
+      'Game Servers',
+      '6 vCPU High-Clock',
+      12,
+      80,
+      '10 Gbps Low-Jitter',
+      19.0,
+      650,
+      'Frankfurt · eu1.helzerx.cyou',
+      JSON.stringify(['Rust, CS2, Palworld, ARK', 'One-Click Mod Manager', 'Automated Crash Recovery', 'Realtime Resource Telemetry']),
+      1,
+      11,
+    ],
+    [
+      'plan_lxc_compute',
+      'Proxmox LXC Compute',
+      'Server Management',
+      '4 vCPU Dedicated',
+      16,
+      120,
+      '2.5 Gbps Private Bridge',
+      18.0,
+      600,
+      'Singapore · hx-nd-01-10',
+      JSON.stringify(['Debian 12 / Ubuntu 24.04', 'ZFS NVMe Mirroring', 'Automated TLS Rotation', 'Snapshot Rollback']),
+      1,
+      12,
+    ],
+    [
+      'plan_vps_dedicated',
+      'Enterprise KVM VPS',
+      'VPS Hosting',
+      '8 vCPU Dedicated',
+      32,
+      250,
+      '10 Gbps BGP Anycast',
+      44.0,
+      1500,
+      'Frankfurt · Singapore · US-East',
+      JSON.stringify(['Full Kernel Isolation', 'IPv4 + /64 IPv6 Block', 'Custom ISO Mounting', '99.98% Availability SLA']),
+      1,
+      13,
+    ],
+    [
+      'plan_early_access_8gb',
+      '2027 Launch 8GB RAM Early Access',
+      'Launch 2027',
+      '4 vCPU Ryzen EPYC',
+      8,
+      50,
+      '10 Gbps DDoS Protected',
+      0.0,
+      0,
+      'Singapore · sn1.helzerx.cyou',
+      JSON.stringify(['Reserved for First 50 Eligible Users', 'Pre-Launch 01.01.2027 Allocation', 'Paper / Modded Ready', 'Verified Account Required']),
+      1,
+      14,
+    ],
+  ];
 
-    for (const p of plans) {
-      insertPlan.run(...p);
+  const upsertPlan = db.prepare(`
+    INSERT INTO hosting_plans (id, name, category, cpu, ram_gb, storage_gb, network, price_monthly_usd, hzl_cost, location, features_json, available, sort_order)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      name = excluded.name,
+      category = excluded.category,
+      cpu = excluded.cpu,
+      ram_gb = excluded.ram_gb,
+      storage_gb = excluded.storage_gb,
+      network = excluded.network,
+      price_monthly_usd = excluded.price_monthly_usd,
+      hzl_cost = excluded.hzl_cost,
+      location = excluded.location,
+      features_json = excluded.features_json,
+      available = excluded.available,
+      sort_order = excluded.sort_order
+  `);
+
+  for (const p of canonicalPlans) {
+    upsertPlan.run(...p);
+  }
+
+  // Safely retire legacy sample Minecraft plans if unreferenced
+  for (const legacyId of ['plan_mc_core', 'plan_mc_titan']) {
+    const refCount = (
+      db.prepare('SELECT COUNT(*) as c FROM cloud_servers WHERE plan_id = ?').get(legacyId) as { c: number }
+    ).c;
+    if (refCount === 0) {
+      db.prepare('DELETE FROM hosting_plans WHERE id = ?').run(legacyId);
+    } else {
+      db.prepare('UPDATE hosting_plans SET available = 0 WHERE id = ?').run(legacyId);
     }
   }
 

@@ -1782,12 +1782,26 @@ apiRouter.post('/cloud/servers/request', requireAuth, formRateLimit, (req: Authe
     return;
   }
 
+  const allowedLocations = new Set([
+    'Singapore',
+    'India',
+    'Germany',
+    'Hong Kong',
+    'United States',
+    'Vietnam',
+    'Australia',
+  ]);
+  const requestedLocation = cleanText(req.body?.location, 40);
+  const effectiveLocation = allowedLocations.has(requestedLocation)
+    ? requestedLocation
+    : plan.location;
+
   const serverId = generateId('srv');
   const now = new Date().toISOString();
   db.prepare(`
     INSERT INTO cloud_servers (id, user_id, plan_id, name, node_name, status, location, created_at)
     VALUES (?, ?, ?, ?, 'hx-nd-01-10', 'pending_provisioning', ?, ?)
-  `).run(serverId, user.id, plan.id, serverName, plan.location, now);
+  `).run(serverId, user.id, plan.id, serverName, effectiveLocation, now);
 
   createNotification(
     user.id,
