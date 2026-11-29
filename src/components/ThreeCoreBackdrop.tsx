@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
+import { useAppContext } from '../context/AppContext';
 
 const HELZERX_LOGO_URL = '/assets/aistudio/IMG_20261011_201132-removebg-preview_9b5f47c8.png';
 const EXTRUSION_SLICES = 18;
@@ -15,6 +16,8 @@ const DEPTH_SPAN_PX = 24;
  */
 export function ThreeCoreBackdrop() {
   const shouldReduceMotion = useReducedMotion();
+  const { theme } = useAppContext();
+  const isDark = theme === 'dark';
 
   const sliceIndices = Array.from({ length: EXTRUSION_SLICES }, (_, idx) => idx);
 
@@ -27,8 +30,9 @@ export function ThreeCoreBackdrop() {
       <div
         className="absolute w-[320px] sm:w-[400px] h-[220px] sm:h-[260px] rounded-full opacity-75 blur-3xl"
         style={{
-          background:
-            'radial-gradient(circle at center, rgba(255,255,255,0.95) 0%, rgba(228,228,231,0.45) 55%, rgba(244,244,245,0) 80%)',
+          background: isDark
+            ? 'radial-gradient(circle at center, rgba(255,255,255,0.14) 0%, rgba(161,161,170,0.08) 55%, rgba(9,9,11,0) 80%)'
+            : 'radial-gradient(circle at center, rgba(255,255,255,0.95) 0%, rgba(228,228,231,0.45) 55%, rgba(244,244,245,0) 80%)',
         }}
       />
 
@@ -75,15 +79,25 @@ export function ThreeCoreBackdrop() {
 
           // Side extrusion walls get slightly lighter brushed-graphite / titanium edge values
           // so the 3D thickness reads unmistakably against the studio backdrop
-          const filterValue = isFront
-            ? 'contrast(1.06)'
-            : isBack
-              ? 'brightness(1.85) opacity(0.65)'
-              : progress < 0.35
-                ? 'brightness(2.35) contrast(0.9)'
-                : progress < 0.72
-                  ? 'brightness(2.85) contrast(0.88)'
-                  : 'brightness(1.6) contrast(0.95)';
+          const filterValue = isDark
+            ? isFront
+              ? 'invert(1) brightness(0.96) contrast(1.06)'
+              : isBack
+                ? 'invert(1) brightness(0.45) opacity(0.6)'
+                : progress < 0.35
+                  ? 'invert(1) brightness(0.55)'
+                  : progress < 0.72
+                    ? 'invert(1) brightness(0.68)'
+                    : 'invert(1) brightness(0.8)'
+            : isFront
+              ? 'contrast(1.06)'
+              : isBack
+                ? 'brightness(1.85) opacity(0.65)'
+                : progress < 0.35
+                  ? 'brightness(2.35) contrast(0.9)'
+                  : progress < 0.72
+                    ? 'brightness(2.85) contrast(0.88)'
+                    : 'brightness(1.6) contrast(0.95)';
 
           return (
             <img
@@ -147,8 +161,9 @@ export function ThreeCoreBackdrop() {
         }
         className="mt-7 sm:mt-8 w-[210px] sm:w-[270px] h-7 rounded-full blur-md"
         style={{
-          background:
-            'radial-gradient(ellipse at center, rgba(10,10,14,0.34) 0%, rgba(10,10,14,0.14) 48%, rgba(10,10,14,0) 76%)',
+          background: isDark
+            ? 'radial-gradient(ellipse at center, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 45%, rgba(9,9,11,0) 76%)'
+            : 'radial-gradient(ellipse at center, rgba(10,10,14,0.34) 0%, rgba(10,10,14,0.14) 48%, rgba(10,10,14,0) 76%)',
         }}
       />
     </div>

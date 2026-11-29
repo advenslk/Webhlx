@@ -128,18 +128,18 @@ export function WorkspaceShowcase({
   return (
     <section
       id="interface"
-      className="relative overflow-hidden bg-[#F4F4F5] pt-20 pb-28 md:pt-28 md:pb-36 border-t border-black/[0.06]"
+      className="relative overflow-hidden bg-[#F4F4F5] dark:bg-[#09090B] pt-20 pb-28 md:pt-28 md:pb-36 border-t border-black/[0.06] dark:border-white/[0.08]"
     >
       <div className="relative z-10 max-w-[1160px] mx-auto px-6">
         {/* Centered Header with Signature Dotted Title */}
         <div className="max-w-[740px] mx-auto text-center">
-          <div className="text-xs font-medium text-neutral-500 mb-3">
+          <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-3">
             Unified Control Plane
           </div>
           <h2 className="text-[clamp(2.5rem,5.5vw,4.25rem)] font-extrabold tracking-[-0.04em] leading-[1.02] helzerx-dotted-text pb-2">
             command center.
           </h2>
-          <p className="mt-4 text-sm md:text-base leading-[1.6] text-neutral-600 max-w-xl mx-auto">
+          <p className="mt-4 text-sm md:text-base leading-[1.6] text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto">
             Monitor Proxmox LXC and Pterodactyl servers in Cloud, coordinate Shop fulfillment, and
             track Studio client delivery from one cohesive 3D interface.
           </p>
@@ -148,7 +148,7 @@ export function WorkspaceShowcase({
           <div
             role="tablist"
             aria-label="HelzerX Workspace Views"
-            className="mt-8 inline-flex items-center gap-1 p-1.5 rounded-2xl bg-white border border-black/[0.09] shadow-[0_12px_30px_rgba(0,0,0,0.06)]"
+            className="mt-8 inline-flex items-center gap-1 p-1.5 rounded-2xl bg-white dark:bg-[#141418] border border-black/[0.09] dark:border-white/[0.12] shadow-[0_12px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
           >
             {DIVISION_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -160,15 +160,17 @@ export function WorkspaceShowcase({
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleTabSwitch(tab.id)}
-                  className={`relative inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
-                    active ? 'text-white' : 'text-neutral-600 hover:text-[#0A0A0B]'
+                  className={`relative inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white ${
+                    active
+                      ? 'text-white dark:text-[#0A0A0B]'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="workspace-tab-indicator"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[#0A0A0B] shadow-sm"
+                      className="absolute inset-0 rounded-xl bg-[#0A0A0B] dark:bg-white shadow-sm"
                     />
                   )}
                   <Icon className="relative z-10 w-3.5 h-3.5" />
@@ -190,11 +192,11 @@ export function WorkspaceShowcase({
           {/* Realistic Studio Ground Contact Shadow under the 3D frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-8 inset-x-10 h-14 rounded-full bg-black/25 blur-2xl"
+            className="pointer-events-none absolute -bottom-8 inset-x-10 h-14 rounded-full bg-black/25 dark:bg-black/60 blur-2xl"
           />
 
           <div className="relative helzerx-perspective-frame">
-            <div className="relative w-full h-[360px] sm:h-[460px] md:h-auto md:aspect-[16/9] rounded-2xl overflow-hidden border-[6px] border-[#141417] bg-[#060810] shadow-[0_42px_95px_-20px_rgba(10,10,14,0.48)]">
+            <div className="relative w-full h-[360px] sm:h-[460px] md:h-auto md:aspect-[16/9] rounded-2xl overflow-hidden border-[6px] border-[#141417] dark:border-[#24242C] ring-1 ring-black/10 dark:ring-white/[0.12] bg-[#060810] shadow-[0_42px_95px_-20px_rgba(10,10,14,0.48)] dark:shadow-[0_42px_95px_-20px_rgba(0,0,0,0.85)]">
               <AnimatePresence mode="wait">
                 {activeImageShowcase ? (
                   <motion.div

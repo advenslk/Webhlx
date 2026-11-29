@@ -104,37 +104,37 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
   const activePartner = partner || createdPartner;
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B]">
-      <section className="relative overflow-hidden helzerx-studio-hero pt-16 pb-20 md:pt-24 md:pb-24 border-b border-black/[0.06]">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5]">
+      <section className="relative overflow-hidden helzerx-studio-hero pt-16 pb-20 md:pt-24 md:pb-24 border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="relative z-10 max-w-[1040px] mx-auto px-6 text-center">
-          <div className="text-xs font-medium text-neutral-600 mb-6">
-            <span className="font-semibold text-[#0A0A0B]">HelzerX Partners</span>
-            <span aria-hidden="true" className="mx-2 text-neutral-400">·</span>
+          <div className="text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-6">
+            <span className="font-semibold text-[#0A0A0B] dark:text-white">HelzerX Partners</span>
+            <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">·</span>
             <span>Affiliates &amp; Resellers</span>
-            <span aria-hidden="true" className="mx-2 text-neutral-400">·</span>
+            <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">·</span>
             <span>15%+ Commission</span>
           </div>
 
           <h1 className="text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold tracking-[-0.04em] leading-[0.98] helzerx-dotted-text max-w-[16ch] mx-auto pb-2">
             partner network.
           </h1>
-          <p className="mt-6 max-w-[58ch] mx-auto text-base md:text-lg leading-[1.65] text-neutral-600">
+          <p className="mt-6 max-w-[58ch] mx-auto text-base md:text-lg leading-[1.65] text-neutral-600 dark:text-neutral-400">
             Partner with HelzerX Technologies to earn recurring revenue on Cloud clusters, Shop
             hardware procurement, and Studio engineering contracts.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#F4F4F5] py-16 md:py-24">
+      <section className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24">
         <div className="max-w-[1160px] mx-auto px-6 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Surface3D intensity={13} delay={0.04}>
               <div className="p-7 h-full">
-                <div className="w-11 h-11 rounded-2xl bg-[#111114] text-white flex items-center justify-center shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
+                <div className="w-11 h-11 rounded-2xl bg-[#111114] border border-black/10 dark:border-white/15 text-white flex items-center justify-center shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
                   <DollarSign className="w-5 h-5" />
                 </div>
-                <h2 className="mt-5 text-lg font-bold text-[#0A0A0B]">15% Recurring Share</h2>
-                <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                <h2 className="mt-5 text-lg font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">15% Recurring Share</h2>
+                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Tracked attribution across Cloud server renewals, Shop invoices, and Studio
                   retainers.
                 </p>
@@ -142,22 +142,22 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
             </Surface3D>
             <Surface3D intensity={13} delay={0.1}>
               <div className="p-7 h-full">
-                <div className="w-11 h-11 rounded-2xl bg-[#111114] text-white flex items-center justify-center shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
+                <div className="w-11 h-11 rounded-2xl bg-[#111114] border border-black/10 dark:border-white/15 text-white flex items-center justify-center shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
                   <Handshake className="w-5 h-5" />
                 </div>
-                <h2 className="mt-5 text-lg font-bold text-[#0A0A0B]">Co-Engineered Deals</h2>
-                <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                <h2 className="mt-5 text-lg font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Co-Engineered Deals</h2>
+                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Joint architectural proposals with HelzerX solution engineers for enterprise leads.
                 </p>
               </div>
             </Surface3D>
             <Surface3D intensity={13} delay={0.16}>
               <div className="p-7 h-full">
-                <div className="w-11 h-11 rounded-2xl bg-[#111114] text-white flex items-center justify-center shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
+                <div className="w-11 h-11 rounded-2xl bg-[#111114] border border-black/10 dark:border-white/15 text-white flex items-center justify-center shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
                   <Users className="w-5 h-5" />
                 </div>
-                <h2 className="mt-5 text-lg font-bold text-[#0A0A0B]">Dedicated Partner Portal</h2>
-                <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                <h2 className="mt-5 text-lg font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Dedicated Partner Portal</h2>
+                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Manage your unique referral code, commission rate, and live payout status online.
                 </p>
               </div>
@@ -168,27 +168,27 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
             {/* Partner Application Form */}
             <Surface3D intensity={6} delay={0.04}>
               <div className="p-7 md:p-8">
-                <div className="text-xs font-semibold text-neutral-500">Partner Application</div>
-                <h2 className="mt-1.5 text-2xl font-bold text-[#0A0A0B]">
+                <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Partner Application</div>
+                <h2 className="mt-1.5 text-2xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                   Apply to Join the Partner Network
                 </h2>
-                <p className="mt-2 text-xs text-neutral-600">
+                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                   Submitting creates a tracked application and issues your unique referral identifier.
                 </p>
 
                 {createdPartner ? (
-                  <div className="mt-6 rounded-xl bg-emerald-50 border border-emerald-200 p-5 space-y-3 text-xs">
-                    <div className="flex items-center gap-2 font-bold text-emerald-700 text-sm">
+                  <div className="mt-6 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 p-5 space-y-3 text-xs">
+                    <div className="flex items-center gap-2 font-bold text-emerald-700 dark:text-emerald-300 text-sm">
                       <CheckCircle2 className="w-5 h-5" />
                       <span>Partner Application Recorded</span>
                     </div>
-                    <p className="text-neutral-700">
+                    <p className="text-neutral-700 dark:text-neutral-300">
                       Company: <strong>{createdPartner.company_name}</strong> · Status:{' '}
-                      <span className="font-bold capitalize text-[#0A0A0B]">
+                      <span className="font-bold capitalize text-[#0A0A0B] dark:text-white">
                         {createdPartner.status}
                       </span>
                     </p>
-                    <p className="font-bold text-[#0A0A0B]">
+                    <p className="font-bold text-[#0A0A0B] dark:text-white">
                       Assigned Referral Code: {createdPartner.referral_code}
                     </p>
                   </div>
@@ -196,7 +196,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                   <form onSubmit={handleApply} className="mt-6 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                           Company / Brand Name
                         </label>
                         <input
@@ -205,11 +205,11 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
                           placeholder="HelzerX Agency Partner"
-                          className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                          className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                           Contact Name
                         </label>
                         <input
@@ -218,14 +218,14 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                           value={contactName}
                           onChange={(e) => setContactName(e.target.value)}
                           placeholder="Jordan Taylor"
-                          className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                          className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                           Business Email
                         </label>
                         <input
@@ -234,11 +234,11 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="partners@company.com"
-                          className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                          className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                           Website URL (optional)
                         </label>
                         <input
@@ -246,13 +246,13 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                           value={website}
                           onChange={(e) => setWebsite(e.target.value)}
                           placeholder="https://company.com"
-                          className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                          className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                         Audience &amp; Partnership Overview
                       </label>
                       <textarea
@@ -261,12 +261,12 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                         value={audienceSummary}
                         onChange={(e) => setAudienceSummary(e.target.value)}
                         placeholder="Describe your client base, hosting volume, or agency services..."
-                        className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black resize-y"
+                        className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white resize-y"
                       />
                     </div>
 
                     {error && (
-                      <p role="alert" className="text-xs text-rose-700 font-medium">
+                      <p role="alert" className="text-xs text-rose-700 dark:text-rose-400 font-medium">
                         {error}
                       </p>
                     )}
@@ -274,7 +274,7 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-60 transition-colors cursor-pointer"
                     >
                       {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                       <span>Submit Partner Application</span>
@@ -287,54 +287,54 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
             {/* Partner Dashboard */}
             <Surface3D intensity={6} delay={0.1}>
               <div className="p-7 md:p-8 space-y-5">
-                <div className="pb-4 border-b border-black/[0.08]">
-                  <div className="text-xs font-semibold text-neutral-500">Partner Portal</div>
-                  <h2 className="mt-1 text-xl font-bold text-[#0A0A0B]">Your Referral Telemetry</h2>
+                <div className="pb-4 border-b border-black/[0.08] dark:border-white/[0.1]">
+                  <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Partner Portal</div>
+                  <h2 className="mt-1 text-xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Your Referral Telemetry</h2>
                 </div>
 
                 {loadingMe ? (
-                  <div className="py-10 flex items-center justify-center gap-2 text-xs text-neutral-600">
+                  <div className="py-10 flex items-center justify-center gap-2 text-xs text-neutral-600 dark:text-neutral-400">
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span>Loading partner profile...</span>
                   </div>
                 ) : !user ? (
                   <div className="py-8 text-center space-y-3">
-                    <p className="text-xs text-neutral-600">
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
                       Sign in with your applicant email to inspect referral earnings and approval
                       status.
                     </p>
                     <button
                       type="button"
                       onClick={() => onNavigate('auth')}
-                      className="px-5 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                      className="px-5 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Sign In to Partner Portal
                     </button>
                   </div>
                 ) : !activePartner ? (
-                  <p className="py-8 text-center text-xs text-neutral-600">
+                  <p className="py-8 text-center text-xs text-neutral-600 dark:text-neutral-400">
                     No partner record found for{' '}
-                    <span className="font-semibold text-[#0A0A0B]">{user.email}</span>. Submit
+                    <span className="font-semibold text-[#0A0A0B] dark:text-white">{user.email}</span>. Submit
                     an application on the left to generate your referral code.
                   </p>
                 ) : (
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4">
-                        <div className="text-[11px] text-neutral-600">Approval Status</div>
-                        <div className="mt-1 text-sm font-bold text-[#0A0A0B] capitalize">
+                      <div className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4">
+                        <div className="text-[11px] text-neutral-600 dark:text-neutral-400">Approval Status</div>
+                        <div className="mt-1 text-sm font-bold text-[#0A0A0B] dark:text-[#F4F4F5] capitalize">
                           {activePartner.status}
                         </div>
                       </div>
-                      <div className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4">
-                        <div className="text-[11px] text-neutral-600">Commission Rate</div>
-                        <div className="mt-1 text-sm font-bold text-[#0A0A0B] tabular-nums">
+                      <div className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4">
+                        <div className="text-[11px] text-neutral-600 dark:text-neutral-400">Commission Rate</div>
+                        <div className="mt-1 text-sm font-bold text-[#0A0A0B] dark:text-[#F4F4F5] tabular-nums">
                           {activePartner.commission_rate}%
                         </div>
                       </div>
                     </div>
 
-                    <div className="rounded-xl bg-[#0A0A0C] text-white p-4 flex items-center justify-between shadow-md">
+                    <div className="rounded-xl bg-[#0A0A0C] text-white border border-transparent dark:border-white/[0.14] p-4 flex items-center justify-between shadow-md">
                       <div>
                         <div className="text-[11px] text-neutral-400">Referral Code</div>
                         <div className="mt-0.5 text-base font-bold tracking-tight text-white">
@@ -356,11 +356,11 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                     </div>
 
                     <div>
-                      <h3 className="text-xs font-semibold text-[#0A0A0B] mb-2">
+                      <h3 className="text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-2">
                         Attributed Referrals ({referrals.length})
                       </h3>
                       {referrals.length === 0 ? (
-                        <p className="text-xs text-neutral-600">
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400">
                           No completed referrals recorded yet.
                         </p>
                       ) : (
@@ -368,10 +368,10 @@ export function PartnersPage({ onNavigate }: PartnersPageProps) {
                           {referrals.map((ref) => (
                             <div
                               key={ref.id}
-                              className="flex items-center justify-between text-xs rounded-lg bg-[#F8F8FA] border border-black/[0.08] px-3 py-2"
+                              className="flex items-center justify-between text-xs rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] px-3 py-2"
                             >
-                              <span className="font-medium text-[#0A0A0B]">{ref.referred_email}</span>
-                              <span className="font-bold text-emerald-700 tabular-nums">
+                              <span className="font-medium text-[#0A0A0B] dark:text-[#F4F4F5]">{ref.referred_email}</span>
+                              <span className="font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                                 +${ref.commission_usd.toFixed(2)} ({ref.status})
                               </span>
                             </div>

@@ -1,5 +1,6 @@
 import { Check, Loader2 } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
+import { useAppContext } from '../context/AppContext';
 
 interface TurnstileWidgetProps {
   siteKey?: string;
@@ -34,6 +35,7 @@ export function TurnstileWidget({
   onExpire,
 }: TurnstileWidgetProps) {
   const effectiveSiteKey = siteKey?.trim() || import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() || '';
+  const { theme } = useAppContext();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
   const checkboxId = useId();
@@ -71,7 +73,7 @@ export function TurnstileWidget({
       }
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: effectiveSiteKey,
-        theme: 'light',
+        theme,
         callback: (token: string) => {
           setStatus('verified');
           onVerify(token);
@@ -121,7 +123,7 @@ export function TurnstileWidget({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [effectiveSiteKey]);
+  }, [effectiveSiteKey, theme]);
 
   const handleFallbackVerify = () => {
     if (status !== 'idle') return;
@@ -139,14 +141,14 @@ export function TurnstileWidget({
 
   if (effectiveSiteKey && !scriptFailed) {
     return (
-      <div className="rounded-lg border border-black/[0.1] bg-[#FAFAFA] p-2.5 flex items-center justify-center min-h-[72px]">
+      <div className="rounded-lg border border-black/[0.1] dark:border-white/[0.12] bg-[#FAFAFA] dark:bg-[#18181F] p-2.5 flex items-center justify-center min-h-[72px]">
         <div ref={containerRef} />
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-black/[0.14] bg-[#FAFAFA] px-3.5 py-3 flex items-center justify-between gap-3 select-none">
+    <div className="rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[#FAFAFA] dark:bg-[#18181F] px-3.5 py-3 flex items-center justify-between gap-3 select-none">
       <div className="flex items-center gap-3">
         <button
           id={checkboxId}
@@ -159,8 +161,8 @@ export function TurnstileWidget({
             status === 'verified'
               ? 'bg-emerald-600 border-emerald-600 text-white'
               : status === 'verifying'
-                ? 'bg-white border-amber-500 text-amber-600'
-                : 'bg-white border-neutral-400 hover:border-neutral-700'
+                ? 'bg-white dark:bg-[#121216] border-amber-500 text-amber-600 dark:text-amber-400'
+                : 'bg-white dark:bg-[#121216] border-neutral-400 dark:border-neutral-600 hover:border-neutral-700 dark:hover:border-neutral-400'
           }`}
         >
           {status === 'verifying' && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -170,7 +172,7 @@ export function TurnstileWidget({
         <label
           htmlFor={checkboxId}
           onClick={handleFallbackVerify}
-          className="text-xs font-medium text-[#0A0A0B] cursor-pointer"
+          className="text-xs font-medium text-[#0A0A0B] dark:text-[#F4F4F5] cursor-pointer"
         >
           {status === 'verified'
             ? 'Success!'
@@ -197,11 +199,11 @@ export function TurnstileWidget({
               fill="#FAAE40"
             />
           </svg>
-          <span className="text-[11px] font-bold tracking-tight text-neutral-800">
+          <span className="text-[11px] font-bold tracking-tight text-neutral-800 dark:text-neutral-200">
             CLOUDFLARE
           </span>
         </div>
-        <div className="text-[9px] text-neutral-500 leading-none mt-0.5">
+        <div className="text-[9px] text-neutral-500 dark:text-neutral-400 leading-none mt-0.5">
           Turnstile · Privacy · Terms
         </div>
       </div>

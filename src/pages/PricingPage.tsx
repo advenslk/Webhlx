@@ -86,34 +86,34 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   ];
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B]">
-      <section className="relative overflow-hidden helzerx-studio-hero pt-16 pb-20 md:pt-24 md:pb-24 border-b border-black/[0.06]">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5]">
+      <section className="relative overflow-hidden helzerx-studio-hero pt-16 pb-20 md:pt-24 md:pb-24 border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="relative z-10 max-w-[1040px] mx-auto px-6 text-center">
-          <div className="text-xs font-medium text-neutral-600 mb-6">
-            <span className="font-semibold text-[#0A0A0B]">Transparent Pricing</span>
-            <span aria-hidden="true" className="mx-2 text-neutral-400">·</span>
+          <div className="text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-6">
+            <span className="font-semibold text-[#0A0A0B] dark:text-white">Transparent Pricing</span>
+            <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">·</span>
             <span>HelzerX Cloud &amp; Studio</span>
-            <span aria-hidden="true" className="mx-2 text-neutral-400">·</span>
+            <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">·</span>
             <span>USD &amp; HZL Credits</span>
           </div>
 
           <h1 className="text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold tracking-[-0.04em] leading-[0.98] helzerx-dotted-text max-w-[15ch] mx-auto pb-2">
             predictable pricing.
           </h1>
-          <p className="mt-6 max-w-[58ch] mx-auto text-base md:text-lg leading-[1.65] text-neutral-600">
+          <p className="mt-6 max-w-[58ch] mx-auto text-base md:text-lg leading-[1.65] text-neutral-600 dark:text-neutral-400">
             Clear resource specifications with zero hidden bandwidth fees. Apply coupon{' '}
-            <span className="font-bold text-[#0A0A0B]">HELZERX2027</span> in HelzerX Shop for 15%
+            <span className="font-bold text-[#0A0A0B] dark:text-white">HELZERX2027</span> in HelzerX Shop for 15%
             launch savings.
           </p>
 
-          <div className="mt-8 inline-flex items-center p-1 rounded-xl bg-white border border-black/[0.08] shadow-sm">
+          <div className="mt-8 inline-flex items-center p-1 rounded-xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-sm">
             <button
               type="button"
               onClick={() => setBilling('monthly')}
               className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 billing === 'monthly'
-                  ? 'bg-[#0A0A0B] text-white'
-                  : 'text-neutral-600 hover:text-[#0A0A0B]'
+                  ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
               }`}
             >
               Monthly Billing
@@ -123,8 +123,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               onClick={() => setBilling('annual')}
               className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                 billing === 'annual'
-                  ? 'bg-[#0A0A0B] text-white'
-                  : 'text-neutral-600 hover:text-[#0A0A0B]'
+                  ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
               }`}
             >
               Annual (-15%)
@@ -134,24 +134,24 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
       </section>
 
       {/* Cloud Plans from SQLite */}
-      <section className="bg-[#F4F4F5] py-16 md:py-24 border-b border-black/[0.06]">
+      <section className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24 border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="text-xs font-semibold text-neutral-500">
+              <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 HelzerX Cloud
                 {categoryFilter === 'Game Servers' && gameSubFilter !== 'All'
                   ? ` · Game Servers / ${gameSubFilter}`
                   : ''}
               </div>
-              <h2 className="mt-1.5 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] tracking-tight">
+              <h2 className="mt-1.5 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] dark:text-[#F4F4F5] tracking-tight">
                 {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
                   ? 'Minecraft Server Hosting Plans'
                   : 'Infrastructure & Game Hosting Tiers'}
               </h2>
             </div>
             <div className="flex flex-col sm:items-end gap-2">
-              <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white border border-black/[0.08] shadow-sm">
+              <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-sm">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -159,8 +159,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     onClick={() => setCategoryFilter(cat)}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       categoryFilter === cat
-                        ? 'bg-[#0A0A0B] text-white'
-                        : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
+                        ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                        : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
                     }`}
                   >
                     {cat}
@@ -168,7 +168,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                 ))}
               </div>
               {categoryFilter === 'Game Servers' && (
-                <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white/90 border border-black/[0.08]">
+                <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white/90 dark:bg-[#141418]/90 border border-black/[0.08] dark:border-white/[0.1]">
                   {(
                     [
                       ['Minecraft', 'Minecraft'],
@@ -182,8 +182,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                       onClick={() => setGameSubFilter(subKey)}
                       className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         gameSubFilter === subKey
-                          ? 'bg-[#0A0A0B] text-white'
-                          : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
+                          ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                          : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
                       }`}
                     >
                       {label}
@@ -194,7 +194,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('cloud')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0B] hover:text-neutral-600 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0B] dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 cursor-pointer"
               >
                 <span>Deploy on Cloud Console</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -203,8 +203,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           </div>
 
           {loading ? (
-            <div className="py-12 flex items-center justify-center gap-2 text-sm text-neutral-600">
-              <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B]" />
+            <div className="py-12 flex items-center justify-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+              <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
               <span>Loading live hosting plans...</span>
             </div>
           ) : (
@@ -228,21 +228,21 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     <article className="h-full flex flex-col justify-between p-7">
                       <div>
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-semibold text-[#0A0A0B]">{displayCategory}</span>
-                          <span className="text-neutral-500">{plan.location}</span>
+                          <span className="font-semibold text-[#0A0A0B] dark:text-white">{displayCategory}</span>
+                          <span className="text-neutral-500 dark:text-neutral-400">{plan.location}</span>
                         </div>
-                        <h3 className="mt-3 text-xl font-bold text-[#0A0A0B]">{plan.name}</h3>
+                        <h3 className="mt-3 text-xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">{plan.name}</h3>
                         <div className="mt-4 flex items-baseline gap-2">
-                          <span className="text-3xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                          <span className="text-3xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                             ${price.toFixed(2)}
                           </span>
-                          <span className="text-xs text-neutral-600">/ month</span>
+                          <span className="text-xs text-neutral-600 dark:text-neutral-400">/ month</span>
                         </div>
-                        <div className="mt-1 text-xs font-medium text-neutral-600 tabular-nums">
+                        <div className="mt-1 text-xs font-medium text-neutral-600 dark:text-neutral-400 tabular-nums">
                           or {plan.hzl_cost.toLocaleString()} HZL / mo
                         </div>
 
-                        <div className="mt-5 pt-4 border-t border-black/[0.08] space-y-2 text-xs text-neutral-700 tabular-nums">
+                        <div className="mt-5 pt-4 border-t border-black/[0.08] dark:border-white/[0.1] space-y-2 text-xs text-neutral-700 dark:text-neutral-300 tabular-nums">
                           <div>RAM: {plan.ram_gb} GB</div>
                           <div>CPU: {plan.cpu}</div>
                           <div>Storage: {plan.storage_gb} GB NVMe</div>
@@ -251,8 +251,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
                         <ul className="mt-5 space-y-2">
                           {features.map((f) => (
-                            <li key={f} className="flex items-center gap-2 text-xs text-neutral-700">
-                              <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                            <li key={f} className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300">
+                              <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
                               <span>{f}</span>
                             </li>
                           ))}
@@ -262,7 +262,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate('cloud')}
-                        className="mt-7 w-full py-2.5 px-4 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 transition-colors cursor-pointer"
+                        className="mt-7 w-full py-2.5 px-4 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors cursor-pointer"
                       >
                         Buy {plan.name}
                       </button>
@@ -276,19 +276,19 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
       </section>
 
       {/* Studio Packages */}
-      <section className="bg-[#F4F4F5] py-16 md:py-24">
+      <section className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="text-xs font-semibold text-neutral-500">HelzerX Studio</div>
-              <h2 className="mt-1.5 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] tracking-tight">
+              <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">HelzerX Studio</div>
+              <h2 className="mt-1.5 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] dark:text-[#F4F4F5] tracking-tight">
                 Creative &amp; Custom Engineering Sprints
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('studio')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0B] hover:text-neutral-600 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0B] dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 cursor-pointer"
             >
               <span>Submit Custom Brief</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -300,16 +300,16 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               <Surface3D key={pkg.name} intensity={12} delay={idx * 0.06}>
                 <article className="h-full flex flex-col justify-between p-7">
                   <div>
-                    <div className="text-xs font-medium text-neutral-500">{pkg.cadence}</div>
-                    <h3 className="mt-2 text-xl font-bold text-[#0A0A0B]">{pkg.name}</h3>
-                    <div className="mt-3 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                    <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">{pkg.cadence}</div>
+                    <h3 className="mt-2 text-xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">{pkg.name}</h3>
+                    <div className="mt-3 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                       {pkg.price}
                     </div>
-                    <p className="mt-3 text-sm text-neutral-600 leading-relaxed">{pkg.summary}</p>
-                    <ul className="mt-6 space-y-2.5 border-t border-black/[0.08] pt-5">
+                    <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{pkg.summary}</p>
+                    <ul className="mt-6 space-y-2.5 border-t border-black/[0.08] dark:border-white/[0.1] pt-5">
                       {pkg.features.map((feat) => (
-                        <li key={feat} className="flex items-center gap-2 text-xs text-neutral-700">
-                          <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                        <li key={feat} className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300">
+                          <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -319,7 +319,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('studio')}
-                    className="mt-7 w-full py-2.5 px-4 text-xs font-semibold text-[#0A0A0B] bg-[#F4F4F5] border border-black/15 rounded-lg hover:bg-neutral-200 transition-colors cursor-pointer"
+                    className="mt-7 w-full py-2.5 px-4 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-[#F4F4F5] dark:bg-[#1B1B22] border border-black/15 dark:border-white/15 rounded-lg hover:bg-neutral-200 dark:hover:bg-[#24242E] transition-colors cursor-pointer"
                   >
                     Start Studio Project
                   </button>

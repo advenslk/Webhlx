@@ -100,18 +100,18 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
   };
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B]">
-      <section className="relative overflow-hidden helzerx-studio-hero pt-16 pb-24 md:pt-24 md:pb-28 border-b border-black/[0.06]">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5]">
+      <section className="relative overflow-hidden helzerx-studio-hero pt-16 pb-24 md:pt-24 md:pb-28 border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="relative z-10 max-w-[1040px] mx-auto px-6 text-center">
-          <div className="text-xs font-medium text-neutral-600 mb-5">
-            <span className="font-semibold text-[#0A0A0B]">HelzerX Official Launch</span>
-            <span aria-hidden="true" className="mx-2 text-neutral-400">·</span>
+          <div className="text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-5">
+            <span className="font-semibold text-[#0A0A0B] dark:text-white">HelzerX Official Launch</span>
+            <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">·</span>
             <span>January 1, 2027</span>
           </div>
           <h1 className="text-[clamp(2.8rem,6.5vw,5rem)] font-extrabold tracking-[-0.045em] leading-[0.96] helzerx-dotted-text max-w-[14ch] mx-auto pb-2">
             01.01.2027 launch.
           </h1>
-          <p className="mt-5 max-w-[60ch] mx-auto text-base md:text-lg text-neutral-600 leading-relaxed">
+          <p className="mt-5 max-w-[60ch] mx-auto text-base md:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
             The first 50 eligible, email-verified users who register before launch receive an 8GB
             RAM launch server allocation.
           </p>
@@ -138,17 +138,17 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
       </section>
 
       {/* Campaign Live Stats + Early Access Registration */}
-      <section className="bg-[#F4F4F5] py-16 md:py-24">
+      <section className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24">
         <div className="max-w-[1160px] mx-auto px-6">
           {/* Live Database Stats */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-14">
             <Surface3D intensity={13} delay={0.04}>
               <div className="p-7 h-full">
-                <div className="text-xs font-semibold text-neutral-600">Launch Server Spec</div>
-                <div className="mt-2 text-3xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                <div className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">Launch Server Spec</div>
+                <div className="mt-2 text-3xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                   8 GB RAM
                 </div>
-                <p className="mt-2 text-xs text-neutral-600">
+                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                   Dedicated Pterodactyl launch node allocated to the first 50 verified accounts.
                 </p>
               </div>
@@ -156,13 +156,13 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
 
             <Surface3D intensity={13} delay={0.1}>
               <div className="p-7 h-full">
-                <div className="text-xs font-semibold text-neutral-600">
+                <div className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
                   Qualified 8GB RAM Slots
                 </div>
-                <div className="mt-2 text-3xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                <div className="mt-2 text-3xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                   {status?.qualifiedCount ?? 0} / {status?.earlyAccessLimit ?? 50}
                 </div>
-                <p className="mt-2 text-xs text-neutral-600">
+                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                   Requires pre-launch registration, accepted Terms, and verified email.
                 </p>
               </div>
@@ -170,13 +170,13 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
 
             <Surface3D intensity={13} delay={0.16}>
               <div className="p-7 h-full">
-                <div className="text-xs font-semibold text-neutral-600">
+                <div className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
                   Remaining First-50 Spots
                 </div>
-                <div className="mt-2 text-3xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                <div className="mt-2 text-3xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                   {status?.spotsRemaining ?? 50}
                 </div>
-                <p className="mt-2 text-xs text-neutral-600">
+                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                   {status?.totalRegistrations ?? 0} total registrations submitted in queue.
                 </p>
               </div>
@@ -186,10 +186,10 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-10 items-start">
             {/* Eligibility Rules */}
             <div className="space-y-6">
-              <h2 className="text-2xl font-extrabold text-[#0A0A0B] tracking-tight">
+              <h2 className="text-2xl font-extrabold text-[#0A0A0B] dark:text-[#F4F4F5] tracking-tight">
                 Early Access &amp; Eligibility Verification
               </h2>
-              <p className="text-sm text-neutral-600 leading-relaxed">
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 HelzerX never grants unverified promotion claims automatically. Eligibility is
                 evaluated strictly against database records:
               </p>
@@ -197,14 +197,14 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
               <div className="space-y-4">
                 <Surface3D intensity={16} delay={0.04}>
                   <div className="p-6 flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#111114] text-white flex items-center justify-center shrink-0 shadow-[0_8px_16px_rgba(10,10,11,0.2)]">
+                    <div className="w-10 h-10 rounded-xl bg-[#111114] border border-black/10 dark:border-white/15 text-white flex items-center justify-center shrink-0 shadow-[0_8px_16px_rgba(10,10,11,0.2)]">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0A0A0B]">
+                      <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                         Verified Account Identity
                       </h3>
-                      <p className="mt-1 text-xs text-neutral-600 leading-relaxed">
+                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                         Your HelzerX account email must be verified before Launch Day.
                         Unverified registrations remain pending verification until confirmed.
                       </p>
@@ -214,14 +214,14 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
 
                 <Surface3D intensity={16} delay={0.09}>
                   <div className="p-6 flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#111114] text-white flex items-center justify-center shrink-0 shadow-[0_8px_16px_rgba(10,10,11,0.2)]">
+                    <div className="w-10 h-10 rounded-xl bg-[#111114] border border-black/10 dark:border-white/15 text-white flex items-center justify-center shrink-0 shadow-[0_8px_16px_rgba(10,10,11,0.2)]">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0A0A0B]">
+                      <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                         Pre-Launch Timestamp
                       </h3>
-                      <p className="mt-1 text-xs text-neutral-600 leading-relaxed">
+                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                         Registration must occur before January 1, 2027 (00:00 UTC) and accept the
                         Terms of Service.
                       </p>
@@ -231,14 +231,14 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
 
                 <Surface3D intensity={16} delay={0.14}>
                   <div className="p-6 flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#111114] text-white flex items-center justify-center shrink-0 shadow-[0_8px_16px_rgba(10,10,11,0.2)]">
+                    <div className="w-10 h-10 rounded-xl bg-[#111114] border border-black/10 dark:border-white/15 text-white flex items-center justify-center shrink-0 shadow-[0_8px_16px_rgba(10,10,11,0.2)]">
                       <Server className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0A0A0B]">
+                      <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                         First 50 Qualified Cap
                       </h3>
-                      <p className="mt-1 text-xs text-neutral-600 leading-relaxed">
+                      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                         Qualified slots #1 through #50 receive an 8GB RAM launch server allocation;
                         additional verified users join the priority waitlist.
                       </p>
@@ -279,12 +279,12 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
             {/* Registration Form */}
             <Surface3D intensity={6}>
               <form onSubmit={handleRegister} className="p-7 space-y-5">
-                <h3 className="text-lg font-bold text-[#0A0A0B]">Register for Early Access</h3>
+                <h3 className="text-lg font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Register for Early Access</h3>
 
                 <div>
                   <label
                     htmlFor="ea-name"
-                    className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                   >
                     Full name
                   </label>
@@ -294,14 +294,14 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                    className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="ea-email"
-                    className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                   >
                     Account email
                   </label>
@@ -311,14 +311,14 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                    className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="ea-use"
-                    className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                   >
                     Intended 8GB RAM server workload
                   </label>
@@ -329,23 +329,23 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
                     value={useCase}
                     onChange={(e) => setUseCase(e.target.value)}
                     placeholder="e.g. Paper Minecraft community, Proxmox LXC staging API..."
-                    className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                    className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                   />
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-neutral-700 cursor-pointer">
+                <label className="flex items-start gap-2.5 text-xs text-neutral-700 dark:text-neutral-300 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={acceptedTerms}
                     onChange={(e) => setAcceptedTerms(e.target.checked)}
-                    className="mt-0.5 rounded border-black/30"
+                    className="mt-0.5 rounded border-black/30 dark:border-white/30"
                   />
                   <span>
                     I accept the{' '}
                     <button
                       type="button"
                       onClick={() => onNavigate('terms')}
-                      className="underline font-semibold text-[#0A0A0B] cursor-pointer"
+                      className="underline font-semibold text-[#0A0A0B] dark:text-white cursor-pointer"
                     >
                       Terms of Service
                     </button>{' '}
@@ -354,13 +354,13 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
                 </label>
 
                 {error && (
-                  <p role="alert" className="text-xs font-medium text-rose-700">
+                  <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-400">
                     {error}
                   </p>
                 )}
 
                 {resultMsg && (
-                  <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-800 flex items-start gap-2">
+                  <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 p-3.5 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{resultMsg}</span>
                   </div>
@@ -369,7 +369,7 @@ export function Launch2027Page({ onNavigate }: Launch2027PageProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-3 px-4 text-sm font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {loading ? 'Checking Eligibility...' : 'Submit Early Access Registration'}
                 </button>

@@ -39,7 +39,7 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-white border-t border-black/[0.08] py-16 text-[#0A0A0B]">
+    <footer className="bg-white dark:bg-[#0D0D11] border-t border-black/[0.08] dark:border-white/[0.08] py-16 text-[#0A0A0B] dark:text-[#F4F4F5]">
       <div className="max-w-[1240px] mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr] gap-10">
           {/* Brand */}
@@ -47,39 +47,39 @@ export function Footer({ onNavigate }: FooterProps) {
             <a
               href={ROUTE_PATHS.home}
               onClick={(e) => handleLink(e, 'home')}
-              className="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0A0A0B]"
+              className="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]"
             >
               <img
                 src="/assets/aistudio/IMG_20261011_201132-removebg-preview_9b5f47c8.png"
                 alt="HelzerX Technologies"
-                className="h-6 w-auto object-contain shrink-0"
+                className="h-6 w-auto object-contain shrink-0 dark:invert"
               />
               <span>helzerx.</span>
             </a>
-            <p className="text-xs leading-relaxed text-neutral-600 max-w-xs">
+            <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 max-w-xs">
               Cloud infrastructure, creative product engineering studio, and hardware &amp; digital
               commerce unified at https://helzerx.cyou.
             </p>
-            <p className="text-xs font-medium text-neutral-500 tabular-nums">
+            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 tabular-nums">
               Global Launch · January 1, 2027
             </p>
-            <div className="mt-4 rounded-xl bg-[#F4F4F5] border border-black/[0.08] p-3.5 max-w-xs space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+            <div className="mt-4 rounded-xl bg-[#F4F4F5] dark:bg-[#16161C] border border-black/[0.08] dark:border-white/[0.1] p-3.5 max-w-xs space-y-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 Direct Contact
               </div>
               <div className="flex flex-col gap-1.5 text-xs">
                 <a
                   href="tel:+94781810179"
-                  className="inline-flex items-center gap-2 font-semibold text-[#0A0A0B] hover:text-neutral-600 transition-colors tabular-nums"
+                  className="inline-flex items-center gap-2 font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors tabular-nums"
                 >
-                  <Phone className="w-3.5 h-3.5 text-neutral-500 shrink-0" aria-hidden="true" />
+                  <Phone className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 shrink-0" aria-hidden="true" />
                   <span>+94781810179</span>
                 </a>
                 <a
                   href="mailto:support@helzerx.cyou"
-                  className="inline-flex items-center gap-2 font-semibold text-[#0A0A0B] hover:text-neutral-600 transition-colors"
+                  className="inline-flex items-center gap-2 font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-neutral-500 shrink-0" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400 shrink-0" aria-hidden="true" />
                   <span>support@helzerx.cyou</span>
                 </a>
               </div>
@@ -88,8 +88,8 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Ecosystem */}
           <div className="space-y-3">
-            <div className="text-xs font-bold text-[#0A0A0B]">Platform</div>
-            <ul className="space-y-2 text-xs text-neutral-600">
+            <div className="text-xs font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Platform</div>
+            <ul className="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
               {[
                 ['Products', 'products'],
                 ['HelzerX Cloud', 'cloud'],
@@ -102,7 +102,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <a
                     href={ROUTE_PATHS[r as PageRoute]}
                     onClick={(e) => handleLink(e, r as PageRoute)}
-                    className="hover:text-[#0A0A0B] transition-colors"
+                    className="hover:text-[#0A0A0B] dark:hover:text-white transition-colors"
                   >
                     {label}
                   </a>
@@ -113,8 +113,8 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Company */}
           <div className="space-y-3">
-            <div className="text-xs font-bold text-[#0A0A0B]">Company</div>
-            <ul className="space-y-2 text-xs text-neutral-600">
+            <div className="text-xs font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Company</div>
+            <ul className="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
               {[
                 ['About Us', 'about'],
                 ['Launch 01.01.2027', 'launch'],
@@ -127,7 +127,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <a
                     href={ROUTE_PATHS[r as PageRoute]}
                     onClick={(e) => handleLink(e, r as PageRoute)}
-                    className="hover:text-[#0A0A0B] transition-colors"
+                    className="hover:text-[#0A0A0B] dark:hover:text-white transition-colors"
                   >
                     {label}
                   </a>
@@ -138,8 +138,8 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Support & Legal */}
           <div className="space-y-3">
-            <div className="text-xs font-bold text-[#0A0A0B]">Support &amp; Legal</div>
-            <ul className="space-y-2 text-xs text-neutral-600">
+            <div className="text-xs font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Support &amp; Legal</div>
+            <ul className="space-y-2 text-xs text-neutral-600 dark:text-neutral-400">
               {[
                 ['Support Center', 'support'],
                 ['Contact Us', 'contact'],
@@ -152,7 +152,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <a
                     href={ROUTE_PATHS[r as PageRoute]}
                     onClick={(e) => handleLink(e, r as PageRoute)}
-                    className="hover:text-[#0A0A0B] transition-colors"
+                    className="hover:text-[#0A0A0B] dark:hover:text-white transition-colors"
                   >
                     {label}
                   </a>
@@ -163,8 +163,8 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Newsletter */}
           <div className="space-y-3">
-            <div className="text-xs font-bold text-[#0A0A0B]">Release Updates</div>
-            <p className="text-xs text-neutral-600 leading-relaxed">
+            <div className="text-xs font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Release Updates</div>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
               Receive January 1, 2027 launch briefings, infrastructure notes, and product drops.
             </p>
             <form onSubmit={handleSubscribe} className="flex flex-col gap-2">
@@ -176,18 +176,22 @@ export function Footer({ onNavigate }: FooterProps) {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
                   aria-label="Newsletter email"
-                  className="flex-1 min-w-0 rounded-lg bg-[#F4F4F5] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B] placeholder:text-neutral-500 focus:outline-none focus:border-black"
+                  className="flex-1 min-w-0 rounded-lg bg-[#F4F4F5] dark:bg-[#16161C] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                  className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                 >
                   {submitting ? '...' : 'Join'}
                 </button>
               </div>
               {statusMsg && (
-                <p className={`text-[11px] font-medium ${isError ? 'text-rose-700' : 'text-emerald-700'}`}>
+                <p
+                  className={`text-[11px] font-medium ${
+                    isError ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'
+                  }`}
+                >
                   {statusMsg}
                 </p>
               )}
@@ -196,10 +200,10 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         {/* Tactile 3D Social Channels Row */}
-        <div className="mt-12 pt-8 border-t border-black/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="mt-12 pt-8 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div>
-            <div className="text-xs font-bold text-[#0A0A0B]">Connect With HelzerX</div>
-            <p className="mt-0.5 text-[11px] text-neutral-500">
+            <div className="text-xs font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Connect With HelzerX</div>
+            <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
               Follow official product drops, infrastructure announcements, and direct channels.
             </p>
           </div>
@@ -228,7 +232,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 name: 'X',
                 href: 'https://x.com/helzerx',
                 icon: (
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-[#0A0A0B]">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-[#0A0A0B] dark:fill-white">
                     <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
                   </svg>
                 ),
@@ -246,7 +250,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 name: 'TikTok',
                 href: 'https://tiktok.com/@helzerx',
                 icon: (
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-[#0A0A0B]">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-[#0A0A0B] dark:fill-white">
                     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
                   </svg>
                 ),
@@ -286,7 +290,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 rel="noopener noreferrer"
                 aria-label={social.name}
                 title={social.name}
-                className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-b from-white to-[#ECECF2] border border-black/[0.1] text-xs font-semibold text-[#0A0A0B] shadow-[0_3px_0_#C8C8D4,0_8px_16px_rgba(10,10,16,0.08),inset_0_1px_0_#ffffff] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#BFBFCF,0_12px_20px_rgba(10,10,16,0.12),inset_0_1px_0_#ffffff] active:translate-y-[2px] active:shadow-[0_1px_0_#C8C8D4,0_4px_8px_rgba(10,10,16,0.06)] transition-all duration-150"
+                className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-b from-white to-[#ECECF2] dark:from-[#1D1D24] dark:to-[#121217] border border-black/[0.1] dark:border-white/[0.12] text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] shadow-[0_3px_0_#C8C8D4,0_8px_16px_rgba(10,10,16,0.08),inset_0_1px_0_#ffffff] dark:shadow-[0_3px_0_#050507,0_8px_16px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#BFBFCF,0_12px_20px_rgba(10,10,16,0.12),inset_0_1px_0_#ffffff] dark:hover:shadow-[0_4px_0_#040406,0_12px_20px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)] active:translate-y-[2px] active:shadow-[0_1px_0_#C8C8D4,0_4px_8px_rgba(10,10,16,0.06)] transition-all duration-150"
               >
                 <span className="transition-transform duration-150 group-hover:scale-110">
                   {social.icon}
@@ -298,10 +302,10 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         {/* Tactile 3D Payment Methods Row */}
-        <div className="mt-8 pt-6 border-t border-black/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-8 pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-bold text-[#0A0A0B]">We Accept</div>
-            <p className="mt-0.5 text-[11px] text-neutral-500">
+            <div className="text-xs font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">We Accept</div>
+            <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
               Verified local bank transfers, mobile wallets, global cards, and crypto settlements.
             </p>
           </div>
@@ -339,7 +343,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     <text
                       x="1"
                       y="13"
-                      fill="#1A1F71"
+                      className="fill-[#1A1F71] dark:fill-[#93C5FD]"
                       fontFamily="system-ui, sans-serif"
                       fontWeight="900"
                       fontStyle="italic"
@@ -425,7 +429,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <div
                 key={method.name}
                 title={method.name}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-b from-white to-[#ECECF2] border border-black/[0.1] text-[11px] font-bold text-[#0A0A0B] shadow-[0_3px_0_#C8C8D4,0_7px_14px_rgba(10,10,16,0.07),inset_0_1px_0_#ffffff] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#BFBFCF,0_10px_18px_rgba(10,10,16,0.11),inset_0_1px_0_#ffffff] transition-all duration-150 select-none"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-b from-white to-[#ECECF2] dark:from-[#1D1D24] dark:to-[#121217] border border-black/[0.1] dark:border-white/[0.12] text-[11px] font-bold text-[#0A0A0B] dark:text-[#F4F4F5] shadow-[0_3px_0_#C8C8D4,0_7px_14px_rgba(10,10,16,0.07),inset_0_1px_0_#ffffff] dark:shadow-[0_3px_0_#050507,0_7px_14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] hover:-translate-y-0.5 hover:shadow-[0_4px_0_#BFBFCF,0_10px_18px_rgba(10,10,16,0.11),inset_0_1px_0_#ffffff] dark:hover:shadow-[0_4px_0_#040406,0_10px_18px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-150 select-none"
               >
                 {method.icon}
                 <span>{method.name}</span>
@@ -434,7 +438,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-black/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-500">
+        <div className="mt-8 pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
           <span className="tabular-nums">
             © {new Date().getFullYear()} HelzerX Technologies · https://helzerx.cyou
           </span>

@@ -38,7 +38,7 @@ const SupportPage = lazyPage(() => import('./pages/SupportPage').then((m) => ({ 
 
 function PageFallback() {
   return (
-    <div className="min-h-[60vh] px-6 py-24 bg-[#F4F4F5]">
+    <div className="min-h-[60vh] px-6 py-24 bg-[#F4F4F5] dark:bg-[#09090B]">
       <div className="mx-auto max-w-[1120px] space-y-6">
         <div className="helzerx-shimmer h-10 w-2/3 max-w-md rounded-lg" />
         <div className="helzerx-shimmer h-4 w-1/2 max-w-lg rounded" />
@@ -178,7 +178,7 @@ function AppShell() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F4F5] text-[#0A0A0B] flex flex-col">
+    <div className="min-h-screen bg-[#F4F4F5] text-[#0A0A0B] dark:bg-[#09090B] dark:text-[#F4F4F5] flex flex-col">
       <LaunchGateway
         visible={landingPhase === 'waiting'}
         onEnterSite={handleEnterFromGateway}

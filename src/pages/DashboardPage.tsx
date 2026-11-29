@@ -208,21 +208,23 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
   if (!user) {
     return (
-      <div className="bg-[#F4F4F5] text-[#0A0A0B] min-h-[70vh] flex items-center justify-center px-6">
+      <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5] min-h-[70vh] flex items-center justify-center px-6">
         <Surface3D intensity={5} className="max-w-md w-full">
           <div className="p-8 text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#111114] text-white flex items-center justify-center mx-auto shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
+            <div className="w-12 h-12 rounded-2xl bg-[#111114] border border-black/10 dark:border-white/15 text-white flex items-center justify-center mx-auto shadow-[0_10px_20px_rgba(10,10,11,0.22)]">
               <Lock className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl font-bold text-[#0A0A0B]">Customer Dashboard</h1>
-            <p className="text-sm text-neutral-600">
+            <h1 className="text-2xl font-bold text-[#0A0A0B] dark:text-white">
+              Customer Dashboard
+            </h1>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
               Sign in to access your servers, orders, invoices, Studio projects, support tickets,
               and account security settings.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('auth')}
-              className="w-full py-2.5 px-5 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 cursor-pointer"
+              className="w-full py-2.5 px-5 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
             >
               Sign In / Create Account
             </button>
@@ -409,18 +411,18 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   const maxChartVal = Math.max(1, ...chartSeries.map((c) => c.value));
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B] min-h-screen py-10 md:py-14">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5] min-h-screen py-10 md:py-14">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/[0.08]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/[0.08] dark:border-white/[0.1]">
           <div>
-            <div className="text-xs font-semibold text-neutral-500 capitalize">
+            <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 capitalize">
               Customer Portal · {user.role.replace(/_/g, ' ')}
             </div>
-            <h1 className="mt-1 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] tracking-tight">
+            <h1 className="mt-1 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] dark:text-white tracking-tight">
               Welcome, {user.name}
             </h1>
-            <p className="mt-1 text-xs text-neutral-600">
+            <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
               {user.email} · {user.email_verified ? 'Email Verified' : 'Email Unverified'}
             </p>
           </div>
@@ -430,7 +432,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('admin')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0A0A0B] bg-white border border-black/15 hover:border-black/35 rounded-lg cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#16161C] border border-black/15 dark:border-white/15 hover:border-black/35 dark:hover:border-white/35 rounded-lg cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Admin Panel</span>
@@ -439,14 +441,14 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('cloud')}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
             >
               Deploy Server
             </button>
             <button
               type="button"
               onClick={() => onNavigate('shop')}
-              className="px-4 py-2 text-xs font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded-lg hover:border-black/35 cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#16161C] border border-black/15 dark:border-white/15 rounded-lg hover:border-black/35 dark:hover:border-white/35 cursor-pointer"
             >
               Visit Shop
             </button>
@@ -456,7 +458,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
         {/* Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 items-start">
           {/* Sidebar */}
-          <aside className="rounded-2xl bg-white border border-black/[0.08] shadow-sm p-3 space-y-1">
+          <aside className="rounded-2xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-sm p-3 space-y-1">
             {navTabs.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -467,8 +469,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   onClick={() => setTab(item.id)}
                   className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#0A0A0B] text-white font-semibold'
-                      : 'text-neutral-600 hover:bg-neutral-100 hover:text-[#0A0A0B]'
+                      ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] font-semibold'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-white/[0.08] hover:text-[#0A0A0B] dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -481,8 +483,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           {/* Main Panel */}
           <div className="space-y-6">
             {loading ? (
-              <div className="py-16 flex items-center justify-center gap-2 text-sm text-neutral-600">
-                <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B]" />
+              <div className="py-16 flex items-center justify-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+                <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
                 <span>Loading your account telemetry...</span>
               </div>
             ) : (
@@ -492,32 +494,40 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       <Surface3D intensity={11} delay={0.04}>
                         <div className="p-5">
-                          <div className="text-xs text-neutral-600">Cloud Servers</div>
-                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                          <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                            Cloud Servers
+                          </div>
+                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                             {data?.servers.length ?? 0}
                           </div>
                         </div>
                       </Surface3D>
                       <Surface3D intensity={11} delay={0.08}>
                         <div className="p-5">
-                          <div className="text-xs text-neutral-600">Total Order Value</div>
-                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                          <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                            Total Order Value
+                          </div>
+                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                             ${totalSpend.toLocaleString()}
                           </div>
                         </div>
                       </Surface3D>
                       <Surface3D intensity={11} delay={0.12}>
                         <div className="p-5">
-                          <div className="text-xs text-neutral-600">Studio Projects</div>
-                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                          <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                            Studio Projects
+                          </div>
+                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                             {data?.projects.length ?? 0}
                           </div>
                         </div>
                       </Surface3D>
                       <Surface3D intensity={11} delay={0.16}>
                         <div className="p-5">
-                          <div className="text-xs text-neutral-600">Open Tickets</div>
-                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                          <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                            Open Tickets
+                          </div>
+                          <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                             {data?.tickets.length ?? 0}
                           </div>
                         </div>
@@ -557,27 +567,32 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     <Surface3D intensity={6}>
                       <div className="p-6">
                         <div className="flex items-center justify-between mb-4">
-                          <h2 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                            <Activity className="w-4 h-4 text-[#0A0A0B]" />
+                          <h2 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                            <Activity className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                             <span>Workspace Activity Summary</span>
                           </h2>
-                          <span className="text-xs text-neutral-500">Live Account Records</span>
+                          <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                            Live Account Records
+                          </span>
                         </div>
                         <div className="space-y-3">
                           {chartSeries.map((bar) => (
                             <div key={bar.label} className="space-y-1">
                               <div className="flex justify-between text-xs">
-                                <span className="text-neutral-700 font-medium">{bar.label}</span>
-                                <span className="font-bold text-[#0A0A0B] tabular-nums">
+                                <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+                                  {bar.label}
+                                </span>
+                                <span className="font-bold text-[#0A0A0B] dark:text-white tabular-nums">
                                   {bar.value}
                                 </span>
                               </div>
-                              <div className="h-2.5 w-full rounded-full bg-neutral-200 overflow-hidden">
+                              <div className="h-2.5 w-full rounded-full bg-neutral-200 dark:bg-white/[0.1] overflow-hidden">
                                 <div
                                   className="h-full rounded-full transition-all"
                                   style={{
                                     width: `${Math.max(4, Math.round((bar.value / maxChartVal) * 100))}%`,
-                                    backgroundColor: bar.color,
+                                    backgroundColor:
+                                      bar.label === 'Orders' ? 'currentColor' : bar.color,
                                   }}
                                 />
                               </div>
@@ -593,19 +608,19 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <Surface3D intensity={5}>
                     <div className="p-6 space-y-4">
                       <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-bold text-[#0A0A0B]">
+                        <h2 className="text-lg font-bold text-[#0A0A0B] dark:text-white">
                           Provisioned Cloud Servers
                         </h2>
                         <button
                           type="button"
                           onClick={() => onNavigate('cloud')}
-                          className="text-xs font-bold text-[#0A0A0B] hover:text-neutral-600 cursor-pointer"
+                          className="text-xs font-bold text-[#0A0A0B] dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 cursor-pointer"
                         >
                           Open Cloud Console →
                         </button>
                       </div>
                       {data?.servers.length === 0 ? (
-                        <p className="py-8 text-center text-xs text-neutral-600">
+                        <p className="py-8 text-center text-xs text-neutral-600 dark:text-neutral-400">
                           No servers requested yet. Visit HelzerX Cloud to launch a Minecraft or
                           Proxmox node.
                         </p>
@@ -614,15 +629,17 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                           {data?.servers.map((srv) => (
                             <div
                               key={srv.id}
-                              className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4 flex flex-wrap items-center justify-between gap-3"
+                              className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4 flex flex-wrap items-center justify-between gap-3"
                             >
                               <div>
-                                <div className="text-sm font-bold text-[#0A0A0B]">{srv.name}</div>
-                                <div className="text-xs text-neutral-600">
+                                <div className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                                  {srv.name}
+                                </div>
+                                <div className="text-xs text-neutral-600 dark:text-neutral-400">
                                   {srv.plan_name || srv.plan_id} · {srv.node_name} · {srv.location}
                                 </div>
                               </div>
-                              <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#0A0A0B] text-white capitalize">
+                              <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] capitalize">
                                 {srv.status.replace(/_/g, ' ')}
                               </span>
                             </div>
@@ -638,13 +655,13 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     <Surface3D intensity={5}>
                       <div className="p-6 space-y-4">
                         <div className="flex items-center justify-between">
-                          <h2 className="text-lg font-bold text-[#0A0A0B] flex items-center gap-2">
-                            <ShoppingBag className="w-4 h-4 text-[#0A0A0B]" />
+                          <h2 className="text-lg font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                            <ShoppingBag className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                             <span>Order &amp; Payment History</span>
                           </h2>
                         </div>
                         {data?.orders.length === 0 ? (
-                          <p className="py-6 text-center text-xs text-neutral-600">
+                          <p className="py-6 text-center text-xs text-neutral-600 dark:text-neutral-400">
                             No orders placed yet.
                           </p>
                         ) : (
@@ -654,23 +671,23 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                               return (
                                 <div
                                   key={ord.id}
-                                  className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4 space-y-2 text-xs"
+                                  className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4 space-y-2 text-xs"
                                 >
                                   <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <span className="font-bold text-[#0A0A0B] tabular-nums">
+                                    <span className="font-bold text-[#0A0A0B] dark:text-white tabular-nums">
                                       {ord.id}
                                     </span>
-                                    <span className="font-bold text-[#0A0A0B] capitalize tabular-nums">
+                                    <span className="font-bold text-[#0A0A0B] dark:text-white capitalize tabular-nums">
                                       {ord.status.replace(/_/g, ' ')} · $
                                       {ord.total_usd.toLocaleString()}
                                     </span>
                                   </div>
-                                  <div className="text-neutral-700">
+                                  <div className="text-neutral-700 dark:text-neutral-300">
                                     {items
                                       .map((it) => `${it.quantity}× ${it.product_name}`)
                                       .join(', ')}
                                   </div>
-                                  <div className="text-neutral-500 tabular-nums">
+                                  <div className="text-neutral-500 dark:text-neutral-400 tabular-nums">
                                     {new Date(ord.created_at).toLocaleString()} · Payment:{' '}
                                     {ord.payment_status}
                                   </div>
@@ -684,15 +701,17 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
                     <Surface3D intensity={5}>
                       <div className="p-6 space-y-4">
-                        <h2 className="text-lg font-bold text-[#0A0A0B]">Billing Invoices</h2>
+                        <h2 className="text-lg font-bold text-[#0A0A0B] dark:text-white">
+                          Billing Invoices
+                        </h2>
                         {data?.invoices.length === 0 ? (
-                          <p className="py-4 text-xs text-neutral-600">
+                          <p className="py-4 text-xs text-neutral-600 dark:text-neutral-400">
                             No invoices generated yet.
                           </p>
                         ) : (
                           <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
-                              <thead className="text-neutral-500 border-b border-black/[0.08]">
+                              <thead className="text-neutral-500 dark:text-neutral-400 border-b border-black/[0.08] dark:border-white/[0.1]">
                                 <tr>
                                   <th className="py-2 pr-4">Invoice #</th>
                                   <th className="py-2 pr-4">Order</th>
@@ -701,20 +720,22 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                   <th className="py-2">Issued</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-black/[0.06] tabular-nums">
+                              <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08] tabular-nums">
                                 {data?.invoices.map((inv) => (
                                   <tr key={inv.id}>
-                                    <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B]">
+                                    <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B] dark:text-white">
                                       {inv.invoice_number}
                                     </td>
-                                    <td className="py-2.5 pr-4 text-neutral-600">{inv.order_id}</td>
-                                    <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B]">
+                                    <td className="py-2.5 pr-4 text-neutral-600 dark:text-neutral-400">
+                                      {inv.order_id}
+                                    </td>
+                                    <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B] dark:text-white">
                                       ${inv.amount_usd.toFixed(2)}
                                     </td>
-                                    <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B] capitalize">
+                                    <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B] dark:text-white capitalize">
                                       {inv.status}
                                     </td>
-                                    <td className="py-2.5 text-neutral-500">
+                                    <td className="py-2.5 text-neutral-500 dark:text-neutral-400">
                                       {new Date(inv.issued_at).toLocaleDateString()}
                                     </td>
                                   </tr>
@@ -732,20 +753,20 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <Surface3D intensity={5}>
                     <div className="p-6 space-y-4">
                       <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-bold text-[#0A0A0B] flex items-center gap-2">
-                          <Palette className="w-4 h-4 text-[#0A0A0B]" />
+                        <h2 className="text-lg font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                          <Palette className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                           <span>Studio Projects</span>
                         </h2>
                         <button
                           type="button"
                           onClick={() => onNavigate('studio')}
-                          className="text-xs font-bold text-[#0A0A0B] hover:text-neutral-600 cursor-pointer"
+                          className="text-xs font-bold text-[#0A0A0B] dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 cursor-pointer"
                         >
                           Open Project Messages →
                         </button>
                       </div>
                       {data?.projects.length === 0 ? (
-                        <p className="py-8 text-center text-xs text-neutral-600">
+                        <p className="py-8 text-center text-xs text-neutral-600 dark:text-neutral-400">
                           No Studio projects submitted yet.
                         </p>
                       ) : (
@@ -753,15 +774,17 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                           {data?.projects.map((prj) => (
                             <div
                               key={prj.id}
-                              className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4 flex flex-wrap items-center justify-between gap-2 text-xs"
+                              className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4 flex flex-wrap items-center justify-between gap-2 text-xs"
                             >
                               <div>
-                                <div className="text-sm font-bold text-[#0A0A0B]">{prj.title}</div>
-                                <div className="text-neutral-600">
+                                <div className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                                  {prj.title}
+                                </div>
+                                <div className="text-neutral-600 dark:text-neutral-400">
                                   {prj.service_type} · {prj.budget_range} · {prj.timeline}
                                 </div>
                               </div>
-                              <span className="font-semibold px-2.5 py-1 rounded-md bg-[#0A0A0B] text-white capitalize">
+                              <span className="font-semibold px-2.5 py-1 rounded-md bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] capitalize">
                                 {prj.status.replace(/_/g, ' ')}
                               </span>
                             </div>
@@ -776,17 +799,19 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <Surface3D intensity={5}>
                     <div className="p-6 space-y-4">
                       <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-bold text-[#0A0A0B]">Support Tickets</h2>
+                        <h2 className="text-lg font-bold text-[#0A0A0B] dark:text-white">
+                          Support Tickets
+                        </h2>
                         <button
                           type="button"
                           onClick={() => onNavigate('support')}
-                          className="text-xs font-bold text-[#0A0A0B] hover:text-neutral-600 cursor-pointer"
+                          className="text-xs font-bold text-[#0A0A0B] dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 cursor-pointer"
                         >
                           Open Support Desk →
                         </button>
                       </div>
                       {data?.tickets.length === 0 ? (
-                        <p className="py-8 text-center text-xs text-neutral-600">
+                        <p className="py-8 text-center text-xs text-neutral-600 dark:text-neutral-400">
                           No active support tickets.
                         </p>
                       ) : (
@@ -794,15 +819,17 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                           {data?.tickets.map((t) => (
                             <div
                               key={t.id}
-                              className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4 flex items-center justify-between text-xs"
+                              className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4 flex items-center justify-between text-xs"
                             >
                               <div>
-                                <div className="text-sm font-bold text-[#0A0A0B]">{t.subject}</div>
-                                <div className="text-neutral-600">
+                                <div className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                                  {t.subject}
+                                </div>
+                                <div className="text-neutral-600 dark:text-neutral-400">
                                   {t.category} · Priority: {t.priority}
                                 </div>
                               </div>
-                              <span className="font-semibold text-[#0A0A0B] capitalize">
+                              <span className="font-semibold text-[#0A0A0B] dark:text-white capitalize">
                                 {t.status}
                               </span>
                             </div>
@@ -817,12 +844,14 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <Surface3D intensity={5}>
                     <div className="p-6 space-y-4">
                       <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-bold text-[#0A0A0B]">Notifications</h2>
+                        <h2 className="text-lg font-bold text-[#0A0A0B] dark:text-white">
+                          Notifications
+                        </h2>
                         {unreadCount > 0 && (
                           <button
                             type="button"
                             onClick={() => void handleMarkAllRead()}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0B] hover:text-neutral-600 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A0A0B] dark:text-white hover:text-neutral-600 dark:hover:text-neutral-300 cursor-pointer"
                           >
                             <CheckCheck className="w-4 h-4" />
                             <span>Mark all read</span>
@@ -830,7 +859,9 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                         )}
                       </div>
                       {data?.notifications.length === 0 ? (
-                        <p className="py-8 text-center text-xs text-neutral-600">All caught up.</p>
+                        <p className="py-8 text-center text-xs text-neutral-600 dark:text-neutral-400">
+                          All caught up.
+                        </p>
                       ) : (
                         <div className="space-y-2.5">
                           {data?.notifications.map((n) => (
@@ -838,17 +869,19 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                               key={n.id}
                               className={`rounded-xl border p-4 text-xs ${
                                 n.read === 0
-                                  ? 'bg-neutral-100 border-black/15'
-                                  : 'bg-[#F8F8FA] border-black/[0.08]'
+                                  ? 'bg-neutral-100 dark:bg-white/[0.08] border-black/15 dark:border-white/20'
+                                  : 'bg-[#F8F8FA] dark:bg-[#1A1A22] border-black/[0.08] dark:border-white/[0.1]'
                               }`}
                             >
                               <div className="flex items-center justify-between">
-                                <span className="font-bold text-[#0A0A0B]">{n.title}</span>
-                                <span className="text-neutral-500 tabular-nums">
+                                <span className="font-bold text-[#0A0A0B] dark:text-white">
+                                  {n.title}
+                                </span>
+                                <span className="text-neutral-500 dark:text-neutral-400 tabular-nums">
                                   {new Date(n.created_at).toLocaleString()}
                                 </span>
                               </div>
-                              <p className="mt-1 text-neutral-700">{n.body}</p>
+                              <p className="mt-1 text-neutral-700 dark:text-neutral-300">{n.body}</p>
                             </div>
                           ))}
                         </div>
@@ -862,33 +895,33 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <Surface3D intensity={5}>
                         <form onSubmit={handleSaveProfile} className="p-6 space-y-4">
-                          <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
-                            <User className="w-4 h-4 text-[#0A0A0B]" />
+                          <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                            <User className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                             <span>Profile Preferences</span>
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-[#0A0A0B] mb-1">
+                            <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1">
                               Full Name
                             </label>
                             <input
                               type="text"
                               value={profileName}
                               onChange={(e) => setProfileName(e.target.value)}
-                              className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B]"
+                              className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-[#0A0A0B] mb-1">
+                            <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1">
                               Avatar URL (https://...)
                             </label>
                             <input
                               type="url"
                               value={avatarUrl}
                               onChange={(e) => setAvatarUrl(e.target.value)}
-                              className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B]"
+                              className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                             />
                           </div>
-                          <label className="flex items-center gap-2 text-xs text-neutral-700">
+                          <label className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300">
                             <input
                               type="checkbox"
                               checked={notifyEmail}
@@ -896,7 +929,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                             />
                             <span>Receive order &amp; product release emails</span>
                           </label>
-                          <label className="flex items-center gap-2 text-xs text-neutral-700">
+                          <label className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300">
                             <input
                               type="checkbox"
                               checked={notifySecurity}
@@ -905,11 +938,13 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                             <span>Receive login &amp; security alerts</span>
                           </label>
                           {profileMsg && (
-                            <p className="text-xs font-semibold text-[#0A0A0B]">{profileMsg}</p>
+                            <p className="text-xs font-semibold text-[#0A0A0B] dark:text-white">
+                              {profileMsg}
+                            </p>
                           )}
                           <button
                             type="submit"
-                            className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                            className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                           >
                             Save Profile
                           </button>
@@ -919,8 +954,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       <div className="space-y-6">
                         <Surface3D intensity={5}>
                           <form onSubmit={handleChangePassword} className="p-6 space-y-3">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
-                              <Lock className="w-4 h-4 text-[#0A0A0B]" />
+                            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                              <Lock className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                               <span>Password Update</span>
                             </div>
                             <input
@@ -929,7 +964,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                               placeholder="Current password"
                               value={currentPassword}
                               onChange={(e) => setCurrentPassword(e.target.value)}
-                              className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B]"
+                              className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                             />
                             <input
                               type="password"
@@ -937,14 +972,16 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                               placeholder="New password (min 8 chars + number/symbol)"
                               value={newPassword}
                               onChange={(e) => setNewPassword(e.target.value)}
-                              className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B]"
+                              className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                             />
                             {pwdMsg && (
-                              <p className="text-xs font-semibold text-[#0A0A0B]">{pwdMsg}</p>
+                              <p className="text-xs font-semibold text-[#0A0A0B] dark:text-white">
+                                {pwdMsg}
+                              </p>
                             )}
                             <button
                               type="submit"
-                              className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                              className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                             >
                               Update Password
                             </button>
@@ -955,9 +992,9 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                           <Surface3D intensity={5}>
                             <form
                               onSubmit={handleVerifyEmail}
-                              className="p-6 space-y-3 border border-amber-300 bg-amber-50/50 rounded-2xl"
+                              className="p-6 space-y-3 border border-amber-300 dark:border-amber-700/60 bg-amber-50/50 dark:bg-amber-950/40 rounded-2xl"
                             >
-                              <div className="text-xs font-bold text-amber-800">
+                              <div className="text-xs font-bold text-amber-800 dark:text-amber-300">
                                 Email verification required for Early Access
                               </div>
                               <input
@@ -966,14 +1003,16 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                 placeholder="Paste email verification token"
                                 value={verifyToken}
                                 onChange={(e) => setVerifyToken(e.target.value)}
-                                className="w-full rounded-lg bg-white border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B] font-mono"
+                                className="w-full rounded-lg bg-white dark:bg-[#141418] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] font-mono placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                               />
                               {verifyMsg && (
-                                <p className="text-xs font-semibold text-emerald-700">{verifyMsg}</p>
+                                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                                  {verifyMsg}
+                                </p>
                               )}
                               <button
                                 type="submit"
-                                className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                                className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg cursor-pointer"
                               >
                                 Verify Email Token
                               </button>
@@ -988,22 +1027,22 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       <Surface3D intensity={5}>
                         <div className="p-6 space-y-4">
                           <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
-                              <KeyRound className="w-4 h-4 text-[#0A0A0B]" />
+                            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                              <KeyRound className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                               <span>Authenticator App MFA (TOTP)</span>
                             </div>
                             <span
                               className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                                 mfaEnabled
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-neutral-100 text-neutral-700'
+                                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                                  : 'bg-neutral-100 dark:bg-white/[0.08] text-neutral-700 dark:text-neutral-300'
                               }`}
                             >
                               {mfaEnabled ? 'ENABLED' : 'OPTIONAL'}
                             </span>
                           </div>
 
-                          <p className="text-xs text-neutral-600 leading-relaxed">
+                          <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                             Add RFC 6238 Authenticator App verification on top of Cloudflare Turnstile and
                             6-digit email OTP.
                           </p>
@@ -1012,7 +1051,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                             <button
                               type="button"
                               onClick={() => void handleStartMfaSetup()}
-                              className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 cursor-pointer"
+                              className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                             >
                               Set Up Authenticator MFA
                             </button>
@@ -1020,13 +1059,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
                           {!mfaEnabled && mfaSetupSecret && (
                             <form onSubmit={handleVerifyEnableMfa} className="space-y-3">
-                              <div className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-3 text-xs space-y-1.5">
-                                <div className="font-semibold text-[#0A0A0B]">Manual Secret Key</div>
-                                <div className="font-mono text-[11px] break-all select-all text-[#0A0A0B] bg-white px-2.5 py-1.5 rounded border border-black/[0.08]">
+                              <div className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-3 text-xs space-y-1.5">
+                                <div className="font-semibold text-[#0A0A0B] dark:text-white">
+                                  Manual Secret Key
+                                </div>
+                                <div className="font-mono text-[11px] break-all select-all text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#121216] px-2.5 py-1.5 rounded border border-black/[0.08] dark:border-white/[0.1]">
                                   {mfaSetupSecret}
                                 </div>
                                 {mfaSetupUri && (
-                                  <div className="text-[11px] text-neutral-500 break-all">
+                                  <div className="text-[11px] text-neutral-500 dark:text-neutral-400 break-all">
                                     URI: {mfaSetupUri}
                                   </div>
                                 )}
@@ -1038,12 +1079,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                 placeholder="Enter 6-digit code from Authenticator"
                                 value={mfaVerifyCode}
                                 onChange={(e) => setMfaVerifyCode(e.target.value)}
-                                className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs font-mono text-[#0A0A0B]"
+                                className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs font-mono text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                               />
                               <div className="flex gap-2">
                                 <button
                                   type="submit"
-                                  className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                                  className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg cursor-pointer"
                                 >
                                   Verify &amp; Enable
                                 </button>
@@ -1053,7 +1094,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                     setMfaSetupSecret(null);
                                     setMfaSetupUri(null);
                                   }}
-                                  className="px-3 py-2 text-xs font-semibold text-neutral-600 border border-black/15 rounded-lg cursor-pointer"
+                                  className="px-3 py-2 text-xs font-semibold text-neutral-600 dark:text-neutral-300 border border-black/15 dark:border-white/15 rounded-lg cursor-pointer"
                                 >
                                   Cancel
                                 </button>
@@ -1062,15 +1103,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                           )}
 
                           {mfaBackupCodes && mfaBackupCodes.length > 0 && (
-                            <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs space-y-2">
-                              <div className="font-bold text-amber-900">
+                            <div className="rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 p-3.5 text-xs space-y-2">
+                              <div className="font-bold text-amber-900 dark:text-amber-300">
                                 Save Your One-Time Backup Codes (Shown Once)
                               </div>
-                              <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px] text-[#0A0A0B]">
+                              <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px] text-[#0A0A0B] dark:text-[#F4F4F5]">
                                 {mfaBackupCodes.map((bc) => (
                                   <div
                                     key={bc}
-                                    className="bg-white border border-amber-200 rounded px-2 py-1 text-center select-all"
+                                    className="bg-white dark:bg-[#141418] border border-amber-200 dark:border-amber-800/60 rounded px-2 py-1 text-center select-all"
                                   >
                                     {bc}
                                   </div>
@@ -1080,9 +1121,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                           )}
 
                           {mfaEnabled && (
-                            <form onSubmit={handleDisableMfa} className="space-y-2.5 pt-2 border-t border-black/[0.08]">
-                              <div className="text-xs text-neutral-600 tabular-nums">
-                                Backup codes remaining: <strong className="text-[#0A0A0B]">{mfaBackupRemaining}</strong>
+                            <form
+                              onSubmit={handleDisableMfa}
+                              className="space-y-2.5 pt-2 border-t border-black/[0.08] dark:border-white/[0.1]"
+                            >
+                              <div className="text-xs text-neutral-600 dark:text-neutral-400 tabular-nums">
+                                Backup codes remaining:{' '}
+                                <strong className="text-[#0A0A0B] dark:text-white">
+                                  {mfaBackupRemaining}
+                                </strong>
                               </div>
                               <input
                                 type="password"
@@ -1090,7 +1137,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                 placeholder="Current password to disable MFA"
                                 value={mfaDisablePassword}
                                 onChange={(e) => setMfaDisablePassword(e.target.value)}
-                                className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B]"
+                                className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                               />
                               <input
                                 type="text"
@@ -1098,32 +1145,36 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                 placeholder="6-digit TOTP or backup code"
                                 value={mfaDisableCode}
                                 onChange={(e) => setMfaDisableCode(e.target.value)}
-                                className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs font-mono text-[#0A0A0B]"
+                                className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs font-mono text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
                               />
                               <button
                                 type="submit"
-                                className="px-4 py-2 text-xs font-semibold text-rose-700 border border-rose-300 bg-rose-50 rounded-lg hover:bg-rose-100 cursor-pointer"
+                                className="px-4 py-2 text-xs font-semibold text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-950/80 cursor-pointer"
                               >
                                 Disable Authenticator MFA
                               </button>
                             </form>
                           )}
 
-                          {mfaMsg && <p className="text-xs font-semibold text-[#0A0A0B]">{mfaMsg}</p>}
+                          {mfaMsg && (
+                            <p className="text-xs font-semibold text-[#0A0A0B] dark:text-white">
+                              {mfaMsg}
+                            </p>
+                          )}
                         </div>
                       </Surface3D>
 
                       <Surface3D intensity={5}>
                         <div className="p-6 space-y-4">
                           <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
-                              <MonitorSmartphone className="w-4 h-4 text-[#0A0A0B]" />
+                            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                              <MonitorSmartphone className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                               <span>Active Sessions ({sessions.length})</span>
                             </div>
                             <button
                               type="button"
                               onClick={() => void logoutAll().then(() => onNavigate('auth'))}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
                             >
                               <LogOut className="w-3 h-3" />
                               <span>Sign Out All Devices</span>
@@ -1131,38 +1182,42 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                           </div>
 
                           {sessionMsg && (
-                            <p className="text-xs font-semibold text-[#0A0A0B]">{sessionMsg}</p>
+                            <p className="text-xs font-semibold text-[#0A0A0B] dark:text-white">
+                              {sessionMsg}
+                            </p>
                           )}
 
                           <div className="space-y-2.5 max-h-64 overflow-y-auto">
                             {sessions.length === 0 ? (
-                              <p className="text-xs text-neutral-600">No active sessions found.</p>
+                              <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                                No active sessions found.
+                              </p>
                             ) : (
                               sessions.map((s) => (
                                 <div
                                   key={s.id}
-                                  className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-3 text-xs flex items-start justify-between gap-3"
+                                  className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-3 text-xs flex items-start justify-between gap-3"
                                 >
                                   <div className="min-w-0 space-y-0.5">
-                                    <div className="flex items-center gap-2 font-semibold text-[#0A0A0B]">
+                                    <div className="flex items-center gap-2 font-semibold text-[#0A0A0B] dark:text-white">
                                       <span className="font-mono">{s.ip_address}</span>
                                       {s.is_current && (
-                                        <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                                        <span className="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">
                                           CURRENT
                                         </span>
                                       )}
                                     </div>
-                                    <div className="text-[11px] text-neutral-600 truncate">
+                                    <div className="text-[11px] text-neutral-600 dark:text-neutral-400 truncate">
                                       {s.user_agent}
                                     </div>
-                                    <div className="text-[11px] text-neutral-500 tabular-nums">
+                                    <div className="text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums">
                                       Last active: {new Date(s.last_seen_at).toLocaleString()}
                                     </div>
                                   </div>
                                   <button
                                     type="button"
                                     onClick={() => void handleRevokeSession(s.id)}
-                                    className="px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded hover:border-black/35 cursor-pointer shrink-0"
+                                    className="px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#141418] border border-black/15 dark:border-white/15 rounded hover:border-black/35 dark:hover:border-white/35 cursor-pointer shrink-0"
                                   >
                                     Revoke
                                   </button>
@@ -1178,15 +1233,15 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     <Surface3D intensity={5}>
                       <div className="p-6 space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
-                            <ShieldAlert className="w-4 h-4 text-[#0A0A0B]" />
+                          <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                            <ShieldAlert className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                             <span>Recent Account Security Activity</span>
                           </div>
                           <button
                             type="button"
                             disabled={exportingData}
                             onClick={() => void handleExportAccountData()}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#0A0A0B] bg-[#F8F8FA] border border-black/15 rounded-lg hover:bg-white cursor-pointer disabled:opacity-60"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/15 dark:border-white/15 rounded-lg hover:bg-white dark:hover:bg-[#24242E] cursor-pointer disabled:opacity-60"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>{exportingData ? 'Exporting...' : 'Export My Data (JSON)'}</span>
@@ -1194,21 +1249,28 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                         </div>
 
                         {securityEvents.length === 0 ? (
-                          <p className="text-xs text-neutral-600">No security events recorded yet.</p>
+                          <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                            No security events recorded yet.
+                          </p>
                         ) : (
                           <div className="space-y-2 max-h-60 overflow-y-auto">
                             {securityEvents.map((ev) => (
                               <div
                                 key={ev.id}
-                                className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
+                                className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2"
                               >
                                 <div className="space-y-0.5">
-                                  <div className="font-semibold text-[#0A0A0B]">
-                                    {ev.event_type} · <span className="font-mono text-neutral-600">{ev.ip_address}</span>
+                                  <div className="font-semibold text-[#0A0A0B] dark:text-white">
+                                    {ev.event_type} ·{' '}
+                                    <span className="font-mono text-neutral-600 dark:text-neutral-400">
+                                      {ev.ip_address}
+                                    </span>
                                   </div>
-                                  <div className="text-neutral-600">{ev.details}</div>
+                                  <div className="text-neutral-600 dark:text-neutral-400">
+                                    {ev.details}
+                                  </div>
                                 </div>
-                                <span className="text-[11px] text-neutral-500 tabular-nums">
+                                <span className="text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums">
                                   {new Date(ev.created_at).toLocaleString()}
                                 </span>
                               </div>

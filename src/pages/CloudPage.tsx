@@ -223,7 +223,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
   };
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B]">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5]">
       {/* Smooth Full-Bleed Atmospheric Cloud Banner Background + Floating 3D Spec Cards */}
       <DivisionBanner3D
         imageSrc="/assets/aistudio/file_0000000027788211b1e314262e805179_c9c9b7ff.png"
@@ -237,14 +237,14 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
           <>
             <a
               href="#cloud-plans"
-              className="px-6 py-3 text-sm font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 transition-colors shadow-[0_10px_24px_rgba(10,10,11,0.18)] cursor-pointer"
+              className="px-6 py-3 text-sm font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-[0_10px_24px_rgba(10,10,11,0.18)] dark:shadow-[0_10px_24px_rgba(0,0,0,0.45)] cursor-pointer"
             >
               Browse Hosting Plans
             </a>
             <button
               type="button"
               onClick={() => onNavigate(user ? 'dashboard' : 'auth')}
-              className="inline-flex items-center gap-1.5 px-6 py-3 text-sm font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded-xl hover:border-black/35 transition-colors shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-6 py-3 text-sm font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#16161C] border border-black/15 dark:border-white/15 rounded-xl hover:border-black/35 dark:hover:border-white/35 dark:hover:bg-[#1F1F28] transition-colors shadow-sm cursor-pointer"
             >
               <span>{user ? 'Open Server Console' : 'Sign In to Provision'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -276,20 +276,20 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
       />
 
       {/* Preserved Member Cloud Console 3D Hardware Bezel Showcase */}
-      <section className="relative bg-[#F4F4F5] pt-4 pb-20 md:pb-24 z-10">
+      <section className="relative bg-[#F4F4F5] dark:bg-[#09090B] pt-4 pb-20 md:pb-24 z-10">
         <div className="max-w-[840px] mx-auto px-6">
           <div className="text-center mb-8">
-            <div className="text-xs font-medium text-neutral-500">Live Infrastructure Interface</div>
-            <h2 className="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight text-[#0A0A0B]">
+            <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Live Infrastructure Interface</div>
+            <h2 className="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]">
               Member Cloud Console
             </h2>
           </div>
           <div className="relative">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-7 inset-x-10 h-14 rounded-full bg-black/25 blur-2xl"
+              className="pointer-events-none absolute -bottom-7 inset-x-10 h-14 rounded-full bg-black/25 dark:bg-black/60 blur-2xl"
             />
-            <div className="helzerx-perspective-frame rounded-[24px] overflow-hidden border-[6px] border-[#141417] bg-[#141417] shadow-[0_42px_95px_-20px_rgba(10,10,14,0.44)]">
+            <div className="helzerx-perspective-frame rounded-[24px] overflow-hidden border-[6px] border-[#141417] dark:border-[#24242C] bg-[#141417] dark:ring-1 dark:ring-white/[0.12] shadow-[0_42px_95px_-20px_rgba(10,10,14,0.44)] dark:shadow-[0_42px_95px_-20px_rgba(0,0,0,0.85)]">
               <img
                 src="/assets/aistudio/IMG_20261121_083503_16556201.JPG"
                 alt="HelzerX Member Cloud Console showing verified HZL credit wallet and active Proxmox LXC and Minecraft servers"
@@ -302,21 +302,21 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
       </section>
 
       {/* Pterodactyl Live Integration Status & Server Locations */}
-      <section className="bg-[#F4F4F5] py-14 border-t border-black/[0.06]">
+      <section className="bg-[#F4F4F5] dark:bg-[#09090B] py-14 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div className="max-w-[1160px] mx-auto px-6 space-y-10">
           <Surface3D intensity={8}>
             <div className="p-7 md:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="space-y-2.5 max-w-2xl">
-                <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500">
-                  <Cpu className="w-4 h-4 text-[#0A0A0B]" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                  <Cpu className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                   <span>Pterodactyl Panel Orchestration</span>
                 </div>
-                <h2 className="text-xl md:text-2xl font-bold text-[#0A0A0B] tracking-tight">
+                <h2 className="text-xl md:text-2xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5] tracking-tight">
                   {pteroStatus?.configured
                     ? `Connected to ${pteroStatus.panelUrl}`
                     : 'Server-Side Pterodactyl Proxy Ready'}
                 </h2>
-                <p className="text-sm text-neutral-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   {pteroStatus?.configured
                     ? 'Authenticated users linked to a Pterodactyl server identifier can inspect live CPU and RAM metrics and trigger power signals directly from this console.'
                     : 'All Pterodactyl calls execute strictly on the Express backend so panel credentials are never exposed in client bundles. Set the environment variables on your server to enable live daemon telemetry.'}
@@ -326,7 +326,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                     {pteroStatus.requiredEnvVars.map((envVar) => (
                       <span
                         key={envVar}
-                        className="text-xs font-medium px-3 py-1 rounded-lg bg-[#F4F4F5] border border-black/[0.1] text-[#0A0A0B]"
+                        className="text-xs font-medium px-3 py-1 rounded-lg bg-[#F4F4F5] dark:bg-[#1B1B22] border border-black/[0.1] dark:border-white/[0.14] text-[#0A0A0B] dark:text-[#F4F4F5]"
                       >
                         {envVar}
                       </span>
@@ -335,7 +335,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 )}
               </div>
 
-              <div className="rounded-2xl bg-[#111114] text-white p-6 min-w-[260px] space-y-3 text-xs shadow-[0_24px_50px_-14px_rgba(0,0,0,0.45)] border border-white/[0.08]">
+              <div className="rounded-2xl bg-[#111114] text-white p-6 min-w-[260px] space-y-3 text-xs shadow-[0_24px_50px_-14px_rgba(0,0,0,0.45)] border border-white/[0.08] dark:border-white/[0.14]">
                 <div className="flex items-center justify-between">
                   <span className="text-neutral-400">API Connection</span>
                   <span className="font-semibold text-white">
@@ -361,12 +361,12 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
             <Surface3D intensity={12} delay={0}>
               <article className="p-6 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
                     <Server className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B]">Minecraft Hosting</h3>
+                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Minecraft Hosting</h3>
                 </div>
-                <p className="mt-2.5 text-xs text-neutral-600 leading-relaxed">
+                <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Paper, Purpur, Forge, and Velocity proxy nodes tuned for stable 20.0 TPS under load.
                 </p>
               </article>
@@ -374,12 +374,12 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
             <Surface3D intensity={12} delay={0.05}>
               <article className="p-6 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
                     <Cloud className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B]">Proxmox LXC &amp; VPS</h3>
+                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Proxmox LXC &amp; VPS</h3>
                 </div>
-                <p className="mt-2.5 text-xs text-neutral-600 leading-relaxed">
+                <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Root SSH Debian &amp; Ubuntu containers backed by ECC DDR5 and mirrored ZFS NVMe pools.
                 </p>
               </article>
@@ -387,12 +387,12 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
             <Surface3D intensity={12} delay={0.1}>
               <article className="p-6 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
                     <Shield className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B]">Server Management</h3>
+                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Server Management</h3>
                 </div>
-                <p className="mt-2.5 text-xs text-neutral-600 leading-relaxed">
+                <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Automated snapshot scheduling, firewall hardening, and 24/7 engineering escalation.
                 </p>
               </article>
@@ -400,12 +400,12 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
             <Surface3D intensity={12} delay={0.15}>
               <article className="p-6 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
                     <Globe className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B]">Global Server Locations</h3>
+                  <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Global Server Locations</h3>
                 </div>
-                <p className="mt-2.5 text-xs text-neutral-600 leading-relaxed">
+                <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Singapore (sn1.helzerx.cyou), Frankfurt EU, and US-East anycast routing.
                 </p>
               </article>
@@ -415,31 +415,31 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
       </section>
 
       {/* Live Plans + Provisioning Form */}
-      <section id="cloud-plans" className="bg-[#F4F4F5] py-16 md:py-24 border-t border-black/[0.06]">
+      <section id="cloud-plans" className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
             <div>
-              <div className="text-xs font-medium text-neutral-500">
+              <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
                 <span>HelzerX Cloud</span>
                 {categoryFilter === 'Game Servers' && (
                   <>
-                    <span aria-hidden="true" className="mx-2 text-neutral-400">/</span>
+                    <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">/</span>
                     <span>Game Servers</span>
                     {gameSubFilter !== 'All' && (
                       <>
-                        <span aria-hidden="true" className="mx-2 text-neutral-400">/</span>
-                        <span className="font-semibold text-[#0A0A0B]">{gameSubFilter}</span>
+                        <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">/</span>
+                        <span className="font-semibold text-[#0A0A0B] dark:text-white">{gameSubFilter}</span>
                       </>
                     )}
                   </>
                 )}
               </div>
-              <h2 className="mt-1 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B]">
+              <h2 className="mt-1 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]">
                 {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
                   ? 'Minecraft Server Hosting Plans'
                   : 'Hosting Plans & Provisioning'}
               </h2>
-              <p className="mt-2 text-sm text-neutral-600">
+              <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
                 {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
                   ? 'Transparent RAM, dedicated CPU power, NVMe storage, and global locations with instant setup.'
                   : 'Select a tier from the live catalog to submit a server provisioning request.'}
@@ -447,7 +447,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
             </div>
 
             <div className="flex flex-col sm:items-end gap-2.5">
-              <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-xl bg-white border border-black/[0.08] shadow-sm">
+              <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-sm">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -455,8 +455,8 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                     onClick={() => setCategoryFilter(cat)}
                     className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       categoryFilter === cat
-                        ? 'bg-[#0A0A0B] text-white'
-                        : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
+                        ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                        : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
                     }`}
                   >
                     {cat}
@@ -465,7 +465,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
               </div>
 
               {categoryFilter === 'Game Servers' && (
-                <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/90 border border-black/[0.08]">
+                <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/90 dark:bg-[#141418]/90 border border-black/[0.08] dark:border-white/[0.1]">
                   {(
                     [
                       ['Minecraft', 'Minecraft'],
@@ -479,8 +479,8 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                       onClick={() => setGameSubFilter(subKey)}
                       className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         gameSubFilter === subKey
-                          ? 'bg-[#0A0A0B] text-white'
-                          : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
+                          ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                          : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
                       }`}
                     >
                       {label}
@@ -492,8 +492,8 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
           </div>
 
           {loading ? (
-            <div className="py-12 flex items-center justify-center gap-2 text-sm text-neutral-600">
-              <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B]" />
+            <div className="py-12 flex items-center justify-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+              <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
               <span>Loading compute tiers...</span>
             </div>
           ) : (
@@ -520,18 +520,18 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <span
                             className={`font-semibold ${
-                              isSelected ? 'text-neutral-300' : 'text-neutral-600'
+                              isSelected ? 'text-neutral-300 dark:text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'
                             }`}
                           >
                             {displayCategory}
                           </span>
-                          <span className={isSelected ? 'text-neutral-400' : 'text-neutral-500'}>
+                          <span className={isSelected ? 'text-neutral-400' : 'text-neutral-500 dark:text-neutral-400'}>
                             {plan.location}
                           </span>
                         </div>
                         <h3
                           className={`mt-2 text-xl font-bold ${
-                            isSelected ? 'text-white' : 'text-[#0A0A0B]'
+                            isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-[#F4F4F5]'
                           }`}
                         >
                           {plan.name}
@@ -539,14 +539,14 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                         <div className="mt-3 flex items-baseline gap-2">
                           <span
                             className={`text-3xl font-extrabold tabular-nums tracking-tight ${
-                              isSelected ? 'text-white' : 'text-[#0A0A0B]'
+                              isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-white'
                             }`}
                           >
                             ${plan.price_monthly_usd.toFixed(2)}
                           </span>
                           <span
                             className={`text-xs ${
-                              isSelected ? 'text-neutral-400' : 'text-neutral-600'
+                              isSelected ? 'text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'
                             }`}
                           >
                             / month · {plan.hzl_cost} HZL
@@ -557,7 +557,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           className={`mt-4 pt-4 border-t grid grid-cols-2 gap-2 text-xs tabular-nums font-medium ${
                             isSelected
                               ? 'border-white/10 text-neutral-200'
-                              : 'border-black/[0.08] text-neutral-700'
+                              : 'border-black/[0.08] dark:border-white/[0.1] text-neutral-700 dark:text-neutral-300'
                           }`}
                         >
                           <div>{plan.ram_gb} GB RAM</div>
@@ -571,12 +571,12 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                             <li
                               key={f}
                               className={`flex items-center gap-2 text-xs ${
-                                isSelected ? 'text-neutral-200' : 'text-neutral-700'
+                                isSelected ? 'text-neutral-200' : 'text-neutral-700 dark:text-neutral-300'
                               }`}
                             >
                               <Check
                                 className={`w-3.5 h-3.5 shrink-0 ${
-                                  isSelected ? 'text-white' : 'text-[#0A0A0B]'
+                                  isSelected ? 'text-white' : 'text-[#0A0A0B] dark:text-white'
                                 }`}
                               />
                               <span>{f}</span>
@@ -597,7 +597,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                         className={`mt-6 w-full py-2.5 px-4 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
                           isSelected
                             ? 'bg-white text-[#0A0A0B] hover:bg-neutral-200 shadow-lg'
-                            : 'bg-[#0A0A0B] text-white hover:bg-neutral-800'
+                            : 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] hover:bg-neutral-800 dark:hover:bg-neutral-200'
                         }`}
                       >
                         {isSelected ? 'Selected · Click Request Below' : `Buy ${plan.name}`}
@@ -614,16 +614,16 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
               <Surface3D intensity={6}>
                 <div className="p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="text-xs font-semibold text-neutral-500">
+                    <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                       Included With Every Minecraft Plan
                     </div>
-                    <p className="text-sm text-neutral-700 leading-relaxed">
+                    <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                       Instant setup, high-speed NVMe storage, DDoS protection, Java &amp; Bedrock
                       support, plugin &amp; mod support, automated backups, full server control, and
                       24/7 monitoring &amp; support.
                     </p>
                   </div>
-                  <div className="text-xs font-semibold text-[#0A0A0B] whitespace-nowrap shrink-0">
+                  <div className="text-xs font-semibold text-[#0A0A0B] dark:text-white whitespace-nowrap shrink-0">
                     © 2026 HelzerX Cloud (Pvt) Ltd.
                   </div>
                 </div>
@@ -633,14 +633,14 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <Surface3D intensity={8}>
                   <article className="p-7 h-full flex flex-col justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-[#0A0A0B]">
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                         Reliable Infrastructure
                       </h3>
-                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                      <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                         Built on modern enterprise-grade infrastructure with high-performance NVMe
                         storage and dedicated resource allocation.
                       </p>
-                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-neutral-700">
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4 text-xs text-neutral-700 dark:text-neutral-300">
                         {[
                           'High-Performance NVMe Storage',
                           'Reliable CPU Resources',
@@ -649,7 +649,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           'Resource Isolation',
                         ].map((item) => (
                           <li key={item} className="flex items-center gap-2">
-                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -661,14 +661,14 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <Surface3D intensity={8}>
                   <article className="p-7 h-full flex flex-col justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-[#0A0A0B]">
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                         Global Server Locations
                       </h3>
-                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                      <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                         Choose the location closest to your players for lower latency. Click a
                         region below to set your preferred deployment node.
                       </p>
-                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/[0.06] pt-4">
+                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4">
                         {GLOBAL_LOCATIONS.map((loc) => {
                           const active = selectedLocation === loc.name;
                           return (
@@ -678,14 +678,14 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                               onClick={() => setSelectedLocation(loc.name)}
                               className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                                 active
-                                  ? 'bg-[#0A0A0B] text-white border-[#0A0A0B]'
-                                  : 'bg-[#F8F8FA] text-[#0A0A0B] border-black/[0.08] hover:border-black/25'
+                                  ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] border-[#0A0A0B] dark:border-white'
+                                  : 'bg-[#F8F8FA] dark:bg-[#1A1A22] text-[#0A0A0B] dark:text-[#F4F4F5] border-black/[0.08] dark:border-white/[0.1] hover:border-black/25 dark:hover:border-white/30'
                               }`}
                             >
                               <span className="truncate">{loc.name}</span>
                               <span
                                 className={`tabular-nums font-semibold ml-2 ${
-                                  active ? 'text-neutral-300' : 'text-neutral-500'
+                                  active ? 'text-neutral-300 dark:text-neutral-600' : 'text-neutral-500 dark:text-neutral-400'
                                 }`}
                               >
                                 {loc.code}
@@ -701,13 +701,13 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <Surface3D intensity={8}>
                   <article className="p-7 h-full flex flex-col justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-[#0A0A0B]">
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                         Transparent Resources
                       </h3>
-                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                      <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                         Know exactly what you&apos;re getting before you purchase.
                       </p>
-                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-neutral-700">
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4 text-xs text-neutral-700 dark:text-neutral-300">
                         {[
                           'Clearly Listed RAM & CPU Resources',
                           'Clearly Listed NVMe Storage',
@@ -717,7 +717,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           'Clear Pricing Before Purchase',
                         ].map((item) => (
                           <li key={item} className="flex items-center gap-2">
-                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -729,8 +729,8 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <Surface3D intensity={8}>
                   <article className="p-7 h-full flex flex-col justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-[#0A0A0B]">Customer Protection</h3>
-                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] pt-4 text-xs text-neutral-700">
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Customer Protection</h3>
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4 text-xs text-neutral-700 dark:text-neutral-300">
                         {[
                           'Secure Payment Processing',
                           'Clear Pricing',
@@ -741,7 +741,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           'Dedicated Customer Support',
                         ].map((item) => (
                           <li key={item} className="flex items-center gap-2">
-                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -754,55 +754,55 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                   <article className="p-7 h-full flex flex-col justify-between gap-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <h3 className="text-base font-bold text-[#0A0A0B]">
+                        <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                           Trusted by the Community
                         </h3>
-                        <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
+                        <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                           HelzerX Cloud is built to provide affordable, reliable infrastructure for
                           Minecraft communities, developers, and server owners.
                         </p>
-                        <div className="mt-4 space-y-1.5 text-xs font-semibold text-[#0A0A0B]">
+                        <div className="mt-4 space-y-1.5 text-xs font-semibold text-[#0A0A0B] dark:text-white">
                           <div>Trusted by 26+ Customers</div>
                           <div>99.99% Network Uptime</div>
-                          <div className="text-neutral-600 font-medium">
+                          <div className="text-neutral-600 dark:text-neutral-400 font-medium">
                             Real Customers. Real Infrastructure. Real Support.
                           </div>
                         </div>
                       </div>
 
-                      <div className="border-t md:border-t-0 md:border-l border-black/[0.08] pt-4 md:pt-0 md:pl-6">
-                        <h3 className="text-base font-bold text-[#0A0A0B]">
+                      <div className="border-t md:border-t-0 md:border-l border-black/[0.08] dark:border-white/[0.1] pt-4 md:pt-0 md:pl-6">
+                        <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                           Important Information
                         </h3>
-                        <p className="mt-2 text-xs text-neutral-600">
+                        <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                           Before purchasing, please review our published service policies:
                         </p>
                         <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs font-semibold">
                           <button
                             type="button"
                             onClick={() => onNavigate('terms')}
-                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
                           >
                             Terms of Service →
                           </button>
                           <button
                             type="button"
                             onClick={() => onNavigate('privacy')}
-                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
                           >
                             Privacy Policy →
                           </button>
                           <button
                             type="button"
                             onClick={() => onNavigate('sla')}
-                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
                           >
                             Refund Policy →
                           </button>
                           <button
                             type="button"
                             onClick={() => onNavigate('terms')}
-                            className="text-left text-[#0A0A0B] hover:underline cursor-pointer"
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
                           >
                             Service Agreement →
                           </button>
@@ -823,8 +823,8 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
             <Surface3D intensity={6}>
               <form onSubmit={handleRequestServer} className="p-7 space-y-5">
                 <div>
-                  <div className="text-xs font-medium text-neutral-500">Server Provisioning</div>
-                  <h3 className="mt-1 text-lg font-bold text-[#0A0A0B]">
+                  <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Server Provisioning</div>
+                  <h3 className="mt-1 text-lg font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                     Request New Server Instance
                   </h3>
                 </div>
@@ -832,7 +832,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <div>
                   <label
                     htmlFor="cloud-plan-select"
-                    className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                   >
                     Hosting Plan
                   </label>
@@ -840,7 +840,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                     id="cloud-plan-select"
                     value={selectedPlanId}
                     onChange={(e) => setSelectedPlanId(e.target.value)}
-                    className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                    className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                   >
                     {plans.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -855,7 +855,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                   <div>
                     <label
                       htmlFor="cloud-location-select"
-                      className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                      className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                     >
                       Server Location
                     </label>
@@ -863,7 +863,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                       id="cloud-location-select"
                       value={selectedLocation}
                       onChange={(e) => setSelectedLocation(e.target.value)}
-                      className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                      className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                     >
                       {GLOBAL_LOCATIONS.map((loc) => (
                         <option key={loc.code} value={loc.name}>
@@ -877,7 +877,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <div>
                   <label
                     htmlFor="cloud-srv-name"
-                    className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                   >
                     Instance Hostname
                   </label>
@@ -887,17 +887,17 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                     value={serverName}
                     onChange={(e) => setServerName(e.target.value)}
                     placeholder="my-smp-node-01"
-                    className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] placeholder:text-neutral-400 focus:outline-none focus:border-black"
+                    className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                   />
                 </div>
 
                 {requestError && (
-                  <p role="alert" className="text-xs text-rose-700 font-medium">
+                  <p role="alert" className="text-xs text-rose-700 dark:text-rose-400 font-medium">
                     {requestError}
                   </p>
                 )}
                 {requestNotice && (
-                  <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 rounded-xl p-3">
                     {requestNotice}
                   </p>
                 )}
@@ -905,7 +905,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-60 transition-colors cursor-pointer"
                 >
                   {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{user ? 'Submit Server Request' : 'Sign In to Request Server'}</span>
@@ -916,10 +916,10 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
             {/* User Server Table / Console */}
             <Surface3D intensity={6}>
               <div className="p-7">
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-black/[0.08]">
+                <div className="flex items-center justify-between gap-4 pb-4 border-b border-black/[0.08] dark:border-white/[0.1]">
                   <div>
-                    <h3 className="text-lg font-bold text-[#0A0A0B]">Your Cloud Servers</h3>
-                    <p className="text-xs text-neutral-600 mt-0.5">
+                    <h3 className="text-lg font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Your Cloud Servers</h3>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
                       Real-time container records and Pterodactyl daemon controls.
                     </p>
                   </div>
@@ -927,7 +927,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                     <button
                       type="button"
                       onClick={() => void loadServers()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0A0A0B] border border-black/15 rounded-lg hover:bg-neutral-100 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] border border-black/15 dark:border-white/15 rounded-lg hover:bg-neutral-100 dark:hover:bg-white/[0.08] cursor-pointer"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${loadingServers ? 'animate-spin' : ''}`} />
                       <span>Refresh</span>
@@ -936,7 +936,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 </div>
 
                 {serverOpMsg && (
-                  <div className="mt-4 rounded-xl bg-neutral-100 border border-black/10 p-3 text-xs text-[#0A0A0B] flex items-center gap-2">
+                  <div className="mt-4 rounded-xl bg-neutral-100 dark:bg-white/[0.06] border border-black/10 dark:border-white/15 p-3 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>{serverOpMsg}</span>
                   </div>
@@ -944,19 +944,19 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
 
                 {!user ? (
                   <div className="py-10 text-center space-y-3">
-                    <p className="text-sm text-neutral-600">
+                    <p className="text-sm text-neutral-600 dark:text-neutral-400">
                       Sign in to view your provisioned servers, allocations, and Pterodactyl controls.
                     </p>
                     <button
                       type="button"
                       onClick={() => onNavigate('auth')}
-                      className="px-5 py-2.5 text-xs font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 cursor-pointer"
+                      className="px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Sign In / Create Account
                     </button>
                   </div>
                 ) : servers.length === 0 ? (
-                  <div className="py-10 text-center text-sm text-neutral-600">
+                  <div className="py-10 text-center text-sm text-neutral-600 dark:text-neutral-400">
                     No cloud servers requested yet. Select a hosting plan on the left to deploy your
                     first instance.
                   </div>
@@ -968,22 +968,22 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                       return (
                         <div
                           key={srv.id}
-                          className="rounded-2xl bg-[#F8F8FA] border border-black/[0.08] p-4 space-y-3"
+                          className="rounded-2xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4 space-y-3"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                              <div className="text-sm font-bold text-[#0A0A0B]">{srv.name}</div>
-                              <div className="text-xs text-neutral-600 tabular-nums mt-0.5">
+                              <div className="text-sm font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">{srv.name}</div>
+                              <div className="text-xs text-neutral-600 dark:text-neutral-400 tabular-nums mt-0.5">
                                 {srv.plan_name || srv.plan_id} · {srv.node_name} · {srv.location}
                               </div>
                             </div>
-                            <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#0A0A0B] text-white">
+                            <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]">
                               {srv.status}
                             </span>
                           </div>
 
-                          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/[0.06]">
-                            <div className="text-xs text-neutral-600">
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+                            <div className="text-xs text-neutral-600 dark:text-neutral-400">
                               {hasIdentifier
                                 ? `Pterodactyl ID: ${srv.pterodactyl_identifier}`
                                 : 'Awaiting Admin Pterodactyl identifier binding'}
@@ -994,7 +994,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                                 type="button"
                                 disabled={!hasIdentifier}
                                 onClick={() => void handleInspectResources(srv.id)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-black/15 text-[#0A0A0B] hover:bg-neutral-200 disabled:opacity-40 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-black/15 dark:border-white/15 text-[#0A0A0B] dark:text-[#F4F4F5] hover:bg-neutral-200 dark:hover:bg-white/10 disabled:opacity-40 cursor-pointer"
                               >
                                 <Activity className="w-3 h-3" />
                                 <span>Metrics</span>
@@ -1003,7 +1003,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                                 type="button"
                                 disabled={!hasIdentifier}
                                 onClick={() => void handlePower(srv.id, 'start')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-emerald-300 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-40 cursor-pointer"
                               >
                                 <Power className="w-3 h-3" />
                                 <span>Start</span>
@@ -1012,7 +1012,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                                 type="button"
                                 disabled={!hasIdentifier}
                                 onClick={() => void handlePower(srv.id, 'restart')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 disabled:opacity-40 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 disabled:opacity-40 cursor-pointer"
                               >
                                 <RotateCw className="w-3 h-3" />
                                 <span>Restart</span>
@@ -1021,7 +1021,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                                 type="button"
                                 disabled={!hasIdentifier}
                                 onClick={() => void handlePower(srv.id, 'stop')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 disabled:opacity-40 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-rose-300 dark:border-rose-700/60 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 disabled:opacity-40 cursor-pointer"
                               >
                                 <Square className="w-3 h-3" />
                                 <span>Stop</span>
@@ -1030,7 +1030,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           </div>
 
                           {telemetry && (
-                            <pre className="text-xs font-mono text-neutral-200 bg-[#0A0A0C] p-3 rounded-xl border border-black overflow-x-auto">
+                            <pre className="text-xs font-mono text-neutral-200 bg-[#0A0A0C] p-3 rounded-xl border border-black dark:border-white/[0.14] overflow-x-auto">
                               {JSON.stringify(telemetry, null, 2)}
                             </pre>
                           )}

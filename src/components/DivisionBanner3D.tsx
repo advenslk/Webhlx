@@ -35,7 +35,7 @@ export function DivisionBanner3D({
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <section className="relative bg-[#F4F4F5] pb-12 md:pb-16">
+    <section className="relative bg-[#F4F4F5] dark:bg-[#09090B] pb-12 md:pb-16">
       {/* Edge-to-Edge Top Obsidian Artwork Stage Melting Smoothly Downward into #F4F4F5 */}
       <div className="relative w-full overflow-hidden bg-[#09090B] h-[250px] sm:h-[320px] md:h-[380px] lg:h-[410px]">
         <motion.div
@@ -75,10 +75,10 @@ export function DivisionBanner3D({
           />
         </motion.div>
 
-        {/* Silky Top-to-Bottom Gradient Melt transitioning directly into #F4F4F5 ground */}
+        {/* Silky Top-to-Bottom Gradient Melt transitioning directly into page ground */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-gradient-to-t from-[#F4F4F5] via-[#F4F4F5]/75 via-28% to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-gradient-to-t from-[#F4F4F5] via-[#F4F4F5]/75 dark:from-[#09090B] dark:via-[#09090B]/75 via-28% to-transparent"
         />
       </div>
 
@@ -89,8 +89,8 @@ export function DivisionBanner3D({
         transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-20 max-w-[860px] mx-auto px-6 -mt-4 sm:-mt-6 text-center"
       >
-        <div className="text-xs font-semibold text-neutral-500">{divisionLabel}</div>
-        <p className="mt-3 max-w-[62ch] mx-auto text-sm sm:text-base leading-[1.65] text-neutral-700">
+        <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">{divisionLabel}</div>
+        <p className="mt-3 max-w-[62ch] mx-auto text-sm sm:text-base leading-[1.65] text-neutral-700 dark:text-neutral-300">
           {description}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">{actions}</div>
@@ -103,12 +103,12 @@ export function DivisionBanner3D({
             <Surface3D key={spec.label} delay={idx * 0.05}>
               <div className="p-6 h-full flex flex-col justify-between text-left">
                 <div>
-                  <div className="text-2xl sm:text-[1.65rem] font-extrabold text-[#0A0A0B] tracking-tight tabular-nums">
+                  <div className="text-2xl sm:text-[1.65rem] font-extrabold text-[#0A0A0B] dark:text-[#F4F4F5] tracking-tight tabular-nums">
                     {spec.value}
                   </div>
-                  <div className="mt-1.5 text-sm font-bold text-[#0A0A0B]">{spec.label}</div>
+                  <div className="mt-1.5 text-sm font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">{spec.label}</div>
                 </div>
-                <p className="mt-3 text-xs text-neutral-600 leading-relaxed">{spec.detail}</p>
+                <p className="mt-3 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">{spec.detail}</p>
               </div>
             </Surface3D>
           ))}

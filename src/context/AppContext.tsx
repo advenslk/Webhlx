@@ -112,6 +112,8 @@ export interface PublicSiteData {
   };
 }
 
+export type ThemeMode = 'light' | 'dark';
+
 export interface CartItem {
   productId: string;
   name: string;
@@ -129,6 +131,9 @@ interface AppContextValue {
   isAdminRole: boolean;
   siteData: PublicSiteData | null;
   refreshSiteData: () => Promise<void>;
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   cart: CartItem[];
   wishlist: string[];
   addToCart: (item: Omit<CartItem, 'quantity'>) => void;
@@ -141,6 +146,23 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 const CART_KEY = 'helzerx.cart';
 const WISHLIST_KEY = 'helzerx.wishlist';
+const THEME_KEY = 'helzerx.theme';
+
+function readStoredTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const raw = window.localStorage.getItem(THEME_KEY);
+    return raw === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function applyThemeToDom(theme: ThemeMode): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.style.colorScheme = theme;
+}
 
 function readStored<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
@@ -164,6 +186,11 @@ function persist(key: string, value: unknown): void {
 export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [siteData, setSiteData] = useState<PublicSiteData | null>(null);
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
+    const initial = readStoredTheme();
+    applyThemeToDom(initial);
+    return initial;
+  });
   const [cart, setCart] = useState<CartItem[]>(() => readStored<CartItem[]>(CART_KEY, []));
   const [wishlist, setWishlist] = useState<string[]>(() => readStored<string[]>(WISHLIST_KEY, []));
   const [sessionReady, setSessionReady] = useState(false);
@@ -209,6 +236,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => persist(CART_KEY, cart), [cart]);
   useEffect(() => persist(WISHLIST_KEY, wishlist), [wishlist]);
+  useEffect(() => {
+    applyThemeToDom(theme);
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignore storage failures
+    }
+  }, [theme]);
+
+  const setTheme = useCallback((next: ThemeMode) => {
+    setThemeState(next);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const logout = useCallback(() => {
     const currentToken = getAuthToken();
@@ -276,6 +319,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         isAdminRole,
         siteData,
         refreshSiteData,
+        theme,
+        setTheme,
+        toggleTheme,
         cart,
         wishlist,
         addToCart,

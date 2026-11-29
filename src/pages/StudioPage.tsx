@@ -170,7 +170,7 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
   const activeMessages = messages.filter((m) => m.project_id === activeProjectId);
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B]">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5]">
       {/* Smooth Full-Bleed Atmospheric Studio Banner Background + Floating 3D Cards */}
       <DivisionBanner3D
         imageSrc="/assets/aistudio/file_00000000808c8211b10e793920a7f76f_8d80975c.png"
@@ -184,14 +184,14 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
           <>
             <a
               href="#studio-quote"
-              className="px-6 py-3 text-sm font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 transition-colors shadow-[0_10px_24px_rgba(10,10,11,0.18)] cursor-pointer"
+              className="px-6 py-3 text-sm font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-[0_10px_24px_rgba(10,10,11,0.18)] dark:shadow-[0_10px_24px_rgba(0,0,0,0.45)] cursor-pointer"
             >
               Request Custom Quote
             </a>
             <button
               type="button"
               onClick={() => onNavigate(user ? 'dashboard' : 'auth')}
-              className="px-6 py-3 text-sm font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded-xl hover:border-black/35 transition-colors shadow-sm cursor-pointer"
+              className="px-6 py-3 text-sm font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#16161C] border border-black/15 dark:border-white/15 rounded-xl hover:border-black/35 dark:hover:border-white/35 dark:hover:bg-[#1F1F28] transition-colors shadow-sm cursor-pointer"
             >
               {user ? 'Track Active Projects' : 'Client Portal Sign In'}
             </button>
@@ -222,20 +222,20 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
       />
 
       {/* Preserved Studio 3D Hardware Bezel Showcase */}
-      <section className="relative bg-[#F4F4F5] pt-4 pb-20 md:pb-24 z-10">
+      <section className="relative bg-[#F4F4F5] dark:bg-[#09090B] pt-4 pb-20 md:pb-24 z-10">
         <div className="max-w-[840px] mx-auto px-6">
           <div className="text-center mb-8">
-            <div className="text-xs font-medium text-neutral-500">Client Analytics Workspace</div>
-            <h2 className="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight text-[#0A0A0B]">
+            <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Client Analytics Workspace</div>
+            <h2 className="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]">
               HelzerX Studio Dashboard
             </h2>
           </div>
           <div className="relative">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-7 inset-x-10 h-14 rounded-full bg-black/25 blur-2xl"
+              className="pointer-events-none absolute -bottom-7 inset-x-10 h-14 rounded-full bg-black/25 dark:bg-black/60 blur-2xl"
             />
-            <div className="helzerx-perspective-frame rounded-[24px] overflow-hidden border-[6px] border-[#141417] bg-[#141417] shadow-[0_42px_95px_-20px_rgba(10,10,14,0.44)]">
+            <div className="helzerx-perspective-frame rounded-[24px] overflow-hidden border-[6px] border-[#141417] dark:border-[#24242C] bg-[#141417] dark:ring-1 dark:ring-white/[0.12] shadow-[0_42px_95px_-20px_rgba(10,10,14,0.44)] dark:shadow-[0_42px_95px_-20px_rgba(0,0,0,0.85)]">
               <img
                 src={studioDashboardImg}
                 alt="HelzerX Studio Dashboard showcasing analytics, cohort metrics, and 2026 schedule"
@@ -248,14 +248,14 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
       </section>
 
       {/* 7 Studio Services Grid */}
-      <section className="bg-[#F4F4F5] py-16 md:py-24 border-t border-black/[0.06]">
+      <section className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="max-w-[660px] mx-auto text-center mb-12">
-            <div className="text-xs font-medium text-neutral-500">Studio Capabilities</div>
-            <h2 className="mt-2 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B]">
+            <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Studio Capabilities</div>
+            <h2 className="mt-2 text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5]">
               Seven Specialized Production Tracks
             </h2>
-            <p className="mt-3 text-sm md:text-base text-neutral-600">
+            <p className="mt-3 text-sm md:text-base text-neutral-600 dark:text-neutral-400">
               Select a track below to pre-fill your project request brief.
             </p>
           </div>
@@ -294,14 +294,14 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                       </div>
                       <h3
                         className={`mt-5 text-base font-bold ${
-                          active ? 'text-white' : 'text-[#0A0A0B]'
+                          active ? 'text-white' : 'text-[#0A0A0B] dark:text-[#F4F4F5]'
                         }`}
                       >
                         {svc.id}
                       </h3>
                       <p
                         className={`mt-2 text-xs leading-relaxed ${
-                          active ? 'text-neutral-300' : 'text-neutral-600'
+                          active ? 'text-neutral-300' : 'text-neutral-600 dark:text-neutral-400'
                         }`}
                       >
                         {svc.desc}
@@ -318,11 +318,11 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
             {STUDIO_METHODOLOGY.map((phase, idx) => (
               <Surface3D key={phase.id} intensity={16} delay={idx * 0.06}>
                 <article className="p-7 h-full">
-                  <div className="text-xs font-semibold text-neutral-500">
+                  <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                     {phase.stage}
                   </div>
-                  <h3 className="mt-3 text-lg font-bold text-[#0A0A0B]">{phase.title}</h3>
-                  <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
+                  <h3 className="mt-3 text-lg font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">{phase.title}</h3>
+                  <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                     {phase.description}
                   </p>
                 </article>
@@ -333,35 +333,35 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
       </section>
 
       {/* Quote Request Form & Live Client Project Tracking */}
-      <section id="studio-quote" className="bg-[#F4F4F5] py-16 md:py-24 border-t border-black/[0.06]">
+      <section id="studio-quote" className="bg-[#F4F4F5] dark:bg-[#09090B] py-16 md:py-24 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 items-start">
           {/* Request Form */}
           <Surface3D intensity={6}>
             <div className="p-7 md:p-8">
-              <div className="text-xs font-medium text-neutral-500">Project Intake</div>
-              <h2 className="mt-1.5 text-2xl font-bold text-[#0A0A0B]">
+              <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Project Intake</div>
+              <h2 className="mt-1.5 text-2xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
                 Request a Studio Project or Quote
               </h2>
-              <p className="mt-2 text-xs text-neutral-600">
+              <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                 Your brief is stored in our project database and immediately trackable inside your
                 Client Portal.
               </p>
 
               {submittedProject ? (
-                <div className="mt-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-6 space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-700 font-semibold text-sm">
+                <div className="mt-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 p-6 space-y-3">
+                  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold text-sm">
                     <CheckCircle2 className="w-5 h-5" />
                     <span>Project Brief Submitted ({submittedProject.id})</span>
                   </div>
-                  <p className="text-xs text-neutral-700 leading-relaxed">
+                  <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     <strong>{submittedProject.title}</strong> ({submittedProject.service_type}) has
                     been assigned status{' '}
-                    <span className="font-semibold text-[#0A0A0B]">{submittedProject.status}</span>.
+                    <span className="font-semibold text-[#0A0A0B] dark:text-white">{submittedProject.status}</span>.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmittedProject(null)}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                   >
                     Submit Another Brief
                   </button>
@@ -370,7 +370,7 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                 <form onSubmit={handleSubmitBrief} className="mt-6 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                         Your Name
                       </label>
                       <input
@@ -379,11 +379,11 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
                         placeholder="Alex Mercer"
-                        className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] placeholder:text-neutral-400 focus:outline-none focus:border-black"
+                        className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                         Email Address
                       </label>
                       <input
@@ -392,20 +392,20 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                         value={clientEmail}
                         onChange={(e) => setClientEmail(e.target.value)}
                         placeholder="founder@company.com"
-                        className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] placeholder:text-neutral-400 focus:outline-none focus:border-black"
+                        className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                         Service Track
                       </label>
                       <select
                         value={serviceType}
                         onChange={(e) => setServiceType(e.target.value)}
-                        className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                        className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                       >
                         {STUDIO_SERVICES.map((s) => (
                           <option key={s.id} value={s.id}>
@@ -415,13 +415,13 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                         Budget Range
                       </label>
                       <select
                         value={budgetRange}
                         onChange={(e) => setBudgetRange(e.target.value)}
-                        className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                        className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                       >
                         <option>$1,000 - $2,500</option>
                         <option>$2,500 - $5,000</option>
@@ -430,13 +430,13 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                         Target Timeline
                       </label>
                       <select
                         value={timeline}
                         onChange={(e) => setTimeline(e.target.value)}
-                        className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                        className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                       >
                         <option>2-4 Weeks</option>
                         <option>4-6 Weeks</option>
@@ -447,7 +447,7 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                       Project Title
                     </label>
                     <input
@@ -456,12 +456,12 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="e.g. Global SaaS Commerce Platform & Brand Identity"
-                      className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] placeholder:text-neutral-400 focus:outline-none focus:border-black"
+                      className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                       Project Brief &amp; Requirements
                     </label>
                     <textarea
@@ -470,17 +470,17 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                       value={brief}
                       onChange={(e) => setBrief(e.target.value)}
                       placeholder="Describe deliverables, target users, reference links, and technical requirements..."
-                      className="w-full rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] placeholder:text-neutral-400 focus:outline-none focus:border-black resize-y"
+                      className="w-full rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white resize-y"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#0A0A0B] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5">
                       Reference Spec File (optional metadata)
                     </label>
-                    <label className="flex items-center justify-between gap-3 rounded-xl bg-[#F8F8FA] border border-dashed border-black/20 px-3.5 py-2.5 text-xs text-neutral-600 cursor-pointer hover:border-black">
+                    <label className="flex items-center justify-between gap-3 rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-dashed border-black/20 dark:border-white/20 px-3.5 py-2.5 text-xs text-neutral-600 dark:text-neutral-400 cursor-pointer hover:border-black dark:hover:border-white">
                       <span className="inline-flex items-center gap-2 truncate">
-                        <Upload className="w-4 h-4 text-[#0A0A0B] shrink-0" />
+                        <Upload className="w-4 h-4 text-[#0A0A0B] dark:text-white shrink-0" />
                         <span className="truncate">
                           {attachmentName || 'Attach brief PDF, wireframe, or archive name'}
                         </span>
@@ -490,7 +490,7 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                   </div>
 
                   {submitError && (
-                    <p role="alert" className="text-xs text-rose-700 font-medium">
+                    <p role="alert" className="text-xs text-rose-700 dark:text-rose-400 font-medium">
                       {submitError}
                     </p>
                   )}
@@ -498,7 +498,7 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-xs font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 disabled:opacity-60 transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>Submit Project Request</span>
@@ -511,32 +511,32 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
           {/* Client Project Tracker + Messages */}
           <Surface3D intensity={6}>
             <div className="p-7 md:p-8">
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-black/[0.08]">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-black/[0.08] dark:border-white/[0.1]">
                 <div>
-                  <div className="text-xs font-medium text-neutral-500">Client Portal</div>
-                  <h2 className="mt-1 text-xl font-bold text-[#0A0A0B]">Active Studio Projects</h2>
+                  <div className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Client Portal</div>
+                  <h2 className="mt-1 text-xl font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Active Studio Projects</h2>
                 </div>
-                <MessageSquare className="w-5 h-5 text-neutral-500" />
+                <MessageSquare className="w-5 h-5 text-neutral-500 dark:text-neutral-400" />
               </div>
 
               {!user ? (
                 <div className="py-12 text-center space-y-3">
-                  <p className="text-sm text-neutral-600">
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400">
                     Sign in with your project email to track milestones and message your assigned
                     Studio team.
                   </p>
                   <button
                     type="button"
                     onClick={() => onNavigate('auth')}
-                    className="px-5 py-2.5 text-xs font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 cursor-pointer"
+                    className="px-5 py-2.5 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                   >
                     Sign In to Track Projects
                   </button>
                 </div>
               ) : projects.length === 0 ? (
-                <p className="py-12 text-center text-sm text-neutral-600">
+                <p className="py-12 text-center text-sm text-neutral-600 dark:text-neutral-400">
                   No Studio projects linked to{' '}
-                  <span className="font-semibold text-[#0A0A0B]">{user.email}</span> yet.
+                  <span className="font-semibold text-[#0A0A0B] dark:text-white">{user.email}</span> yet.
                 </p>
               ) : (
                 <div className="mt-4 space-y-5">
@@ -548,8 +548,8 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                         onClick={() => setActiveProjectId(p.id)}
                         className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
                           p.id === activeProjectId
-                            ? 'bg-[#0A0A0B] text-white border-[#0A0A0B]'
-                            : 'bg-[#F8F8FA] text-neutral-700 border-black/[0.1] hover:border-black/30'
+                            ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] border-[#0A0A0B] dark:border-white'
+                            : 'bg-[#F8F8FA] dark:bg-[#1A1A22] text-neutral-700 dark:text-neutral-300 border-black/[0.1] dark:border-white/[0.12] hover:border-black/30 dark:hover:border-white/30'
                         }`}
                       >
                         {p.title}
@@ -559,28 +559,28 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
 
                   {activeProject && (
                     <div className="space-y-4">
-                      <div className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4 space-y-2 text-xs">
+                      <div className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-4 space-y-2 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-semibold text-[#0A0A0B]">
+                          <span className="font-semibold text-[#0A0A0B] dark:text-[#F4F4F5]">
                             {activeProject.service_type}
                           </span>
-                          <span className="font-semibold px-2.5 py-0.5 rounded-lg bg-[#0A0A0B] text-white">
+                          <span className="font-semibold px-2.5 py-0.5 rounded-lg bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]">
                             {activeProject.status}
                           </span>
                         </div>
-                        <div className="text-neutral-600">
+                        <div className="text-neutral-600 dark:text-neutral-400">
                           Budget:{' '}
-                          <span className="font-semibold text-[#0A0A0B]">
+                          <span className="font-semibold text-[#0A0A0B] dark:text-white">
                             {activeProject.budget_range}
                           </span>{' '}
                           · Timeline:{' '}
-                          <span className="font-semibold text-[#0A0A0B]">
+                          <span className="font-semibold text-[#0A0A0B] dark:text-white">
                             {activeProject.timeline}
                           </span>
                         </div>
                         {activeProject.admin_notes && (
-                          <div className="pt-2 border-t border-black/[0.06] text-neutral-700">
-                            <span className="font-semibold text-[#0A0A0B]">Studio Lead Note: </span>
+                          <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] text-neutral-700 dark:text-neutral-300">
+                            <span className="font-semibold text-[#0A0A0B] dark:text-white">Studio Lead Note: </span>
                             {activeProject.admin_notes}
                           </div>
                         )}
@@ -590,18 +590,18 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                         {activeMessages.map((msg) => (
                           <div
                             key={msg.id}
-                            className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-3 text-xs"
+                            className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-3 text-xs"
                           >
-                            <div className="flex items-center justify-between text-neutral-500">
-                              <span className="font-semibold text-[#0A0A0B]">
+                            <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400">
+                              <span className="font-semibold text-[#0A0A0B] dark:text-white">
                                 {msg.sender_name}{' '}
-                                <span className="text-neutral-500">({msg.sender_role})</span>
+                                <span className="text-neutral-500 dark:text-neutral-400">({msg.sender_role})</span>
                               </span>
                               <span className="tabular-nums">
                                 {new Date(msg.created_at).toLocaleString()}
                               </span>
                             </div>
-                            <p className="mt-1.5 text-neutral-700 leading-relaxed">{msg.message}</p>
+                            <p className="mt-1.5 text-neutral-700 dark:text-neutral-300 leading-relaxed">{msg.message}</p>
                           </div>
                         ))}
                       </div>
@@ -612,12 +612,12 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                           value={replyText}
                           onChange={(e) => setReplyText(e.target.value)}
                           placeholder="Send an update or question to Studio..."
-                          className="flex-1 rounded-xl bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B] focus:outline-none focus:border-black"
+                          className="flex-1 rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                         />
                         <button
                           type="submit"
                           disabled={sendingReply}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-xl hover:bg-neutral-800 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                         >
                           <Send className="w-3.5 h-3.5" />
                           <span>Send</span>

@@ -1,4 +1,4 @@
-import { ChevronDown, LayoutDashboard, LogOut, Menu, ShieldCheck, ShoppingBag, X } from 'lucide-react';
+import { ChevronDown, LayoutDashboard, LogOut, Menu, Moon, ShieldCheck, ShoppingBag, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { PageRoute, ROUTE_PATHS } from '../types/navigation';
@@ -9,7 +9,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
-  const { user, sessionReady, isAdminRole, logout, cart } = useAppContext();
+  const { user, sessionReady, isAdminRole, logout, cart, theme, toggleTheme } = useAppContext();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<'products' | 'community' | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -60,7 +60,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 w-full bg-[#F4F4F5]/90 backdrop-blur-xl border-b border-black/[0.08]"
+      className="sticky top-0 z-50 w-full bg-[#F4F4F5]/90 dark:bg-[#09090B]/90 backdrop-blur-xl border-b border-black/[0.08] dark:border-white/[0.08]"
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Brand Lockup */}
@@ -70,12 +70,12 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             e.preventDefault();
             go('home');
           }}
-          className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0A0A0B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-md px-1"
+          className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#0A0A0B] dark:text-[#F4F4F5] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white rounded-md px-1"
         >
           <img
             src="/assets/aistudio/IMG_20261011_201132-removebg-preview_9b5f47c8.png"
             alt="HelzerX Technologies"
-            className="h-6 w-auto object-contain shrink-0"
+            className="h-6 w-auto object-contain shrink-0 dark:invert"
           />
           <span>helzerx.</span>
         </a>
@@ -86,7 +86,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('home')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'home' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'home'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             Home
@@ -96,7 +98,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('about')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'about' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'about'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             About
@@ -109,7 +113,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               onClick={() => setOpenMenu(openMenu === 'products' ? null : 'products')}
               aria-expanded={openMenu === 'products'}
               className={`inline-flex items-center gap-1 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-                isProductsActive ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+                isProductsActive
+                  ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
               }`}
             >
               <span>Products</span>
@@ -117,7 +123,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             </button>
 
             {openMenu === 'products' && (
-              <div className="absolute left-0 top-full mt-3 w-[340px] rounded-2xl bg-white border border-black/[0.08] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.12)]">
+              <div className="absolute left-0 top-full mt-3 w-[340px] rounded-2xl bg-white dark:bg-[#141419] border border-black/[0.08] dark:border-white/[0.12] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
                 {productItems.map((item) => (
                   <button
                     key={item.route}
@@ -125,20 +131,24 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                     onClick={() => go(item.route)}
                     className={`w-full text-left px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer block ${
                       currentRoute === item.route
-                        ? 'bg-[#0A0A0B] text-white'
-                        : 'hover:bg-neutral-100 text-[#0A0A0B]'
+                        ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                        : 'hover:bg-neutral-100 dark:hover:bg-white/[0.07] text-[#0A0A0B] dark:text-[#F4F4F5]'
                     }`}
                   >
                     <div
                       className={`text-xs font-semibold ${
-                        currentRoute === item.route ? 'text-white' : 'text-[#0A0A0B]'
+                        currentRoute === item.route
+                          ? 'text-white dark:text-[#0A0A0B]'
+                          : 'text-[#0A0A0B] dark:text-[#F4F4F5]'
                       }`}
                     >
                       {item.label}
                     </div>
                     <div
                       className={`text-[11px] mt-0.5 ${
-                        currentRoute === item.route ? 'text-neutral-300' : 'text-neutral-600'
+                        currentRoute === item.route
+                          ? 'text-neutral-300 dark:text-neutral-600'
+                          : 'text-neutral-600 dark:text-neutral-400'
                       }`}
                     >
                       {item.desc}
@@ -153,7 +163,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('cloud')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'cloud' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'cloud'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             Cloud
@@ -163,7 +175,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('studio')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'studio' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'studio'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             Studio
@@ -173,7 +187,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('shop')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'shop' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'shop'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             Shop
@@ -183,7 +199,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('pricing')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'pricing' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'pricing'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             Pricing
@@ -196,7 +214,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               onClick={() => setOpenMenu(openMenu === 'community' ? null : 'community')}
               aria-expanded={openMenu === 'community'}
               className={`inline-flex items-center gap-1 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-                isCommunityActive ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+                isCommunityActive
+                  ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
               }`}
             >
               <span>Community</span>
@@ -204,7 +224,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             </button>
 
             {openMenu === 'community' && (
-              <div className="absolute left-0 top-full mt-3 w-[340px] rounded-2xl bg-white border border-black/[0.08] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.12)]">
+              <div className="absolute left-0 top-full mt-3 w-[340px] rounded-2xl bg-white dark:bg-[#141419] border border-black/[0.08] dark:border-white/[0.12] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
                 {communityItems.map((item) => (
                   <button
                     key={item.route}
@@ -212,20 +232,24 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                     onClick={() => go(item.route)}
                     className={`w-full text-left px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer block ${
                       currentRoute === item.route
-                        ? 'bg-[#0A0A0B] text-white'
-                        : 'hover:bg-neutral-100 text-[#0A0A0B]'
+                        ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                        : 'hover:bg-neutral-100 dark:hover:bg-white/[0.07] text-[#0A0A0B] dark:text-[#F4F4F5]'
                     }`}
                   >
                     <div
                       className={`text-xs font-semibold ${
-                        currentRoute === item.route ? 'text-white' : 'text-[#0A0A0B]'
+                        currentRoute === item.route
+                          ? 'text-white dark:text-[#0A0A0B]'
+                          : 'text-[#0A0A0B] dark:text-[#F4F4F5]'
                       }`}
                     >
                       {item.label}
                     </div>
                     <div
                       className={`text-[11px] mt-0.5 ${
-                        currentRoute === item.route ? 'text-neutral-300' : 'text-neutral-600'
+                        currentRoute === item.route
+                          ? 'text-neutral-300 dark:text-neutral-600'
+                          : 'text-neutral-600 dark:text-neutral-400'
                       }`}
                     >
                       {item.desc}
@@ -240,7 +264,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('blog')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'blog' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'blog'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             Blog
@@ -250,7 +276,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             type="button"
             onClick={() => go('contact')}
             className={`text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
-              currentRoute === 'contact' ? 'text-[#0A0A0B] font-semibold' : 'text-neutral-600 hover:text-[#0A0A0B]'
+              currentRoute === 'contact'
+                ? 'text-[#0A0A0B] dark:text-white font-semibold'
+                : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white'
             }`}
           >
             Contact
@@ -259,14 +287,24 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
         {/* Right Side Actions */}
         <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Black Mode'}
+            title={theme === 'dark' ? 'Light Mode' : 'Black Mode'}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white dark:bg-[#16161C] border border-black/[0.12] dark:border-white/[0.14] text-[#0A0A0B] dark:text-[#F4F4F5] hover:border-black/30 dark:hover:border-white/30 transition-colors shrink-0 cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
           {cartCount > 0 && (
             <button
               type="button"
               onClick={() => go('shop')}
               aria-label={`Shop cart with ${cartCount} items`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#0A0A0B] bg-white border border-black/[0.12] rounded-lg hover:border-black/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#16161C] border border-black/[0.12] dark:border-white/[0.14] rounded-lg hover:border-black/30 dark:hover:border-white/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#0A0A0B]" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-[#F4F4F5]" />
               <span className="tabular-nums">{cartCount}</span>
             </button>
           )}
@@ -278,8 +316,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 onClick={() => go('dashboard')}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   currentRoute === 'dashboard'
-                    ? 'bg-[#0A0A0B] border-[#0A0A0B] text-white'
-                    : 'bg-white border-black/[0.12] text-[#0A0A0B] hover:border-black/30'
+                    ? 'bg-[#0A0A0B] dark:bg-white border-[#0A0A0B] dark:border-white text-white dark:text-[#0A0A0B]'
+                    : 'bg-white dark:bg-[#16161C] border-black/[0.12] dark:border-white/[0.14] text-[#0A0A0B] dark:text-[#F4F4F5] hover:border-black/30 dark:hover:border-white/30'
                 }`}
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
@@ -292,8 +330,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                   onClick={() => go('admin')}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     currentRoute === 'admin'
-                      ? 'bg-[#0A0A0B] text-white border-[#0A0A0B]'
-                      : 'bg-white text-[#0A0A0B] border-black/[0.12] hover:border-black/35'
+                      ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] border-[#0A0A0B] dark:border-white'
+                      : 'bg-white dark:bg-[#16161C] text-[#0A0A0B] dark:text-[#F4F4F5] border-black/[0.12] dark:border-white/[0.14] hover:border-black/35 dark:hover:border-white/35'
                   }`}
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -308,7 +346,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                   go('home');
                 }}
                 aria-label="Log out"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-neutral-600 hover:text-[#0A0A0B] hover:bg-black/[0.06] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -318,14 +356,14 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => go('auth')}
-                className="px-3 py-2 text-xs font-semibold text-neutral-700 hover:text-[#0A0A0B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-3 py-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-[#0A0A0B] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Login
               </button>
               <button
                 type="button"
                 onClick={() => go('launch')}
-                className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 transition-colors shadow-[0_6px_16px_rgba(10,10,11,0.18)] whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors shadow-[0_6px_16px_rgba(10,10,11,0.18)] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Get Started
               </button>
@@ -333,7 +371,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           ) : (
             <div
               aria-hidden="true"
-              className="hidden md:block h-8 w-32 animate-pulse rounded-lg bg-black/[0.06]"
+              className="hidden md:block h-8 w-32 animate-pulse rounded-lg bg-black/[0.06] dark:bg-white/[0.08]"
             />
           )}
 
@@ -343,7 +381,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-neutral-700 hover:text-[#0A0A0B] hover:bg-black/[0.06] transition-colors cursor-pointer"
+            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-neutral-700 dark:text-neutral-300 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -352,7 +390,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
       {/* Responsive Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden bg-white border-b border-black/[0.08] px-6 py-5 max-h-[82vh] overflow-y-auto shadow-xl">
+        <div className="xl:hidden bg-white dark:bg-[#121216] border-b border-black/[0.08] dark:border-white/[0.1] px-6 py-5 max-h-[82vh] overflow-y-auto shadow-xl">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {(
               [
@@ -379,8 +417,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 onClick={() => go(r)}
                 className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   currentRoute === r
-                    ? 'bg-[#0A0A0B] text-white'
-                    : 'text-neutral-700 hover:bg-neutral-100 hover:text-[#0A0A0B]'
+                    ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                    : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/[0.07] hover:text-[#0A0A0B] dark:hover:text-white'
                 }`}
               >
                 {label}
@@ -388,13 +426,21 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             ))}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-black/[0.08] flex flex-wrap gap-3">
+          <div className="mt-5 pt-4 border-t border-black/[0.08] dark:border-white/[0.1] flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-[#F4F4F5] dark:bg-[#1B1B22] border border-black/15 dark:border-white/15 rounded-lg cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>{theme === 'dark' ? 'Light Mode' : 'Black Mode'}</span>
+            </button>
             {user ? (
               <>
                 <button
                   type="button"
                   onClick={() => go('dashboard')}
-                  className="flex-1 py-2.5 px-4 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                  className="flex-1 py-2.5 px-4 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg cursor-pointer"
                 >
                   Customer Dashboard
                 </button>
@@ -402,7 +448,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                   <button
                     type="button"
                     onClick={() => go('admin')}
-                    className="flex-1 py-2.5 px-4 text-xs font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded-lg cursor-pointer"
+                    className="flex-1 py-2.5 px-4 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#1B1B22] border border-black/15 dark:border-white/15 rounded-lg cursor-pointer"
                   >
                     Admin Panel
                   </button>
@@ -413,7 +459,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                     logout();
                     go('home');
                   }}
-                  className="py-2.5 px-4 text-xs font-medium text-neutral-700 border border-black/15 rounded-lg cursor-pointer"
+                  className="py-2.5 px-4 text-xs font-medium text-neutral-700 dark:text-neutral-300 border border-black/15 dark:border-white/15 rounded-lg cursor-pointer"
                 >
                   Logout
                 </button>
@@ -423,14 +469,14 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => go('auth')}
-                  className="flex-1 py-2.5 px-4 text-xs font-semibold text-[#0A0A0B] border border-black/15 rounded-lg cursor-pointer"
+                  className="flex-1 py-2.5 px-4 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] border border-black/15 dark:border-white/15 rounded-lg cursor-pointer"
                 >
                   Login / Register
                 </button>
                 <button
                   type="button"
                   onClick={() => go('launch')}
-                  className="flex-1 py-2.5 px-4 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                  className="flex-1 py-2.5 px-4 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg cursor-pointer"
                 >
                   Get Started
                 </button>

@@ -115,7 +115,7 @@ export function LaunchAdBanner({ onNavigate }: LaunchAdBannerProps) {
   return (
     <section
       aria-label="Launch promotions"
-      className="bg-[#F4F4F5] py-10 md:py-14 border-t border-black/[0.06]"
+      className="bg-[#F4F4F5] dark:bg-[#09090B] py-10 md:py-14 border-t border-black/[0.06] dark:border-white/[0.08]"
     >
       <div className="max-w-[1060px] mx-auto px-6">
         <div

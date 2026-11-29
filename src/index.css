@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -24,12 +25,28 @@
   h1, h2, h3 {
     text-wrap: balance;
   }
+
+  html.dark {
+    background-color: #09090b;
+    color: #f4f4f5;
+    color-scheme: dark;
+  }
+
+  .dark body {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
 }
 
 /* Crisp studio daylight radial atmosphere (white center -> subtle studio gray edges) */
 .helzerx-studio-hero {
   background:
     radial-gradient(95% 75% at 50% 18%, #ffffff 0%, #fafafa 48%, #efefef 82%, #e8e8ec 100%);
+}
+
+.dark .helzerx-studio-hero {
+  background:
+    radial-gradient(95% 75% at 50% 18%, #18181f 0%, #111116 48%, #09090b 84%, #060608 100%);
 }
 
 /* Signature dotted halftone display headline matching reference aesthetic */
@@ -43,6 +60,13 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.dark .helzerx-dotted-text {
+  color: #f4f4f5;
+  background-image:
+    radial-gradient(circle, rgba(244, 244, 245, 0.94) 1.55px, transparent 1.75px),
+    radial-gradient(circle, rgba(244, 244, 245, 0.36) 1.15px, transparent 1.35px);
 }
 
 /* Elevated tactile 3D white ceramic slab with stepped physical thickness & studio depth shadow */
@@ -68,6 +92,28 @@
     inset 2px 0 0 0 rgba(255, 255, 255, 0.88);
 }
 
+.dark .helzerx-studio-card {
+  background: linear-gradient(170deg, #16161c 0%, #111116 65%, #0c0c10 100%);
+  box-shadow:
+    0 8px 0 -2px #060608,
+    0 14px 0 -5px #020203,
+    0 40px 85px -16px rgba(0, 0, 0, 0.72),
+    0 18px 34px -10px rgba(0, 0, 0, 0.54),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.14),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.07),
+    inset 0 -3px 8px 0 rgba(0, 0, 0, 0.35);
+}
+
+.dark .helzerx-studio-card:hover {
+  box-shadow:
+    0 11px 0 -2px #050507,
+    0 18px 0 -6px #010102,
+    0 52px 110px -16px rgba(0, 0, 0, 0.82),
+    0 24px 44px -12px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.2),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.1);
+}
+
 /* Sculpted dark obsidian 3D slab with thick metallic bevel lip & deep contact shadow */
 .helzerx-studio-card-dark {
   background: linear-gradient(160deg, #1b1b21 0%, #0d0d11 60%, #070709 100%);
@@ -90,6 +136,27 @@
     inset 1.5px 0 0 0 rgba(255, 255, 255, 0.12);
 }
 
+.dark .helzerx-studio-card-dark {
+  background: linear-gradient(160deg, #24242e 0%, #16161d 60%, #101016 100%);
+  box-shadow:
+    0 9px 0 -2px #09090d,
+    0 16px 0 -5px #030305,
+    0 46px 100px -16px rgba(0, 0, 0, 0.78),
+    0 22px 42px -12px rgba(0, 0, 0, 0.58),
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.28),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.dark .helzerx-studio-card-dark:hover {
+  box-shadow:
+    0 12px 0 -2px #07070b,
+    0 20px 0 -6px #020204,
+    0 58px 120px -16px rgba(0, 0, 0, 0.86),
+    0 26px 50px -12px rgba(0, 0, 0, 0.65),
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.34),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.18);
+}
+
 /* Sculpted 3D floating studio display bezel (stationary under mouse/touch) */
 .helzerx-perspective-frame {
   transform: perspective(1350px) rotateX(5deg) rotateY(0deg);
@@ -100,6 +167,11 @@
   background: linear-gradient(90deg, #e4e4e7 25%, #f4f4f5 50%, #e4e4e7 75%);
   background-size: 200% 100%;
   animation: helzerxShimmer 1.4s ease-in-out infinite;
+}
+
+.dark .helzerx-shimmer {
+  background: linear-gradient(90deg, #18181f 25%, #24242d 50%, #18181f 75%);
+  background-size: 200% 100%;
 }
 
 @keyframes helzerxShimmer {
@@ -159,6 +231,26 @@
     0 10px 20px -6px rgba(10, 10, 16, 0.08),
     inset 0 2px 0 0 rgba(255, 255, 255, 1),
     inset 2px 0 0 0 rgba(255, 255, 255, 0.88);
+}
+
+.dark .helzerx-marquee-tile.helzerx-studio-card {
+  box-shadow:
+    0 5px 0 -1px #060608,
+    0 10px 0 -4px #020203,
+    0 20px 38px -14px rgba(0, 0, 0, 0.65),
+    0 8px 16px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.14),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.dark .helzerx-marquee-tile.helzerx-studio-card:hover {
+  box-shadow:
+    0 7px 0 -1px #050507,
+    0 12px 0 -4px #010102,
+    0 24px 44px -14px rgba(0, 0, 0, 0.78),
+    0 10px 20px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.2),
+    inset 1.5px 0 0 0 rgba(255, 255, 255, 0.1);
 }
 
 .helzerx-marquee-track {

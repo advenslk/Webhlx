@@ -29,7 +29,7 @@ export function Surface3D({
   const surfaceClasses =
     variant === 'dark'
       ? 'helzerx-studio-card-dark text-white border border-white/[0.14] hover:border-white/28'
-      : 'helzerx-studio-card text-[#0A0A0B] border border-black/[0.08] hover:border-black/[0.16]';
+      : 'helzerx-studio-card text-[#0A0A0B] dark:text-[#F4F4F5] border border-black/[0.08] hover:border-black/[0.16] dark:border-white/[0.11] dark:hover:border-white/[0.22]';
 
   return (
     <motion.div
@@ -45,7 +45,7 @@ export function Surface3D({
         className={`pointer-events-none absolute inset-x-0 top-0 h-[1.5px] z-20 ${
           variant === 'dark'
             ? 'bg-gradient-to-r from-transparent via-white/40 to-transparent'
-            : 'bg-gradient-to-r from-transparent via-white to-transparent'
+            : 'bg-gradient-to-r from-transparent via-white to-transparent dark:via-white/30'
         }`}
       />
       <div className="relative z-10 h-full">{children}</div>

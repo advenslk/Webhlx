@@ -355,20 +355,22 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
   if (!user || !isAdminRole) {
     return (
-      <div className="bg-[#F4F4F5] text-[#0A0A0B] min-h-[70vh] flex items-center justify-center px-6">
+      <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5] min-h-[70vh] flex items-center justify-center px-6">
         <Surface3D intensity={5} className="max-w-md w-full">
           <div className="p-8 text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#0A0A0B] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[#0A0A0B] border border-black/10 dark:border-white/15 flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6 text-rose-400" />
             </div>
-            <h1 className="text-2xl font-bold text-[#0A0A0B]">RBAC Admin Access Required</h1>
-            <p className="text-sm text-neutral-600">
+            <h1 className="text-2xl font-bold text-[#0A0A0B] dark:text-white">
+              RBAC Admin Access Required
+            </h1>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
               This management console requires an authenticated Super Admin, Admin, or Staff account.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('auth')}
-              className="w-full py-2.5 px-5 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 cursor-pointer"
+              className="w-full py-2.5 px-5 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
             >
               Sign In / Claim Initial Admin
             </button>
@@ -586,22 +588,23 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
   ];
 
   const cardClass =
-    'rounded-2xl bg-white border border-black/[0.08] shadow-[0_14px_40px_-15px_rgba(10,10,11,0.08)] p-6';
-  const rowClass = 'rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-3.5 text-xs';
+    'rounded-2xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-[0_14px_40px_-15px_rgba(10,10,11,0.08)] dark:shadow-[0_14px_40px_-15px_rgba(0,0,0,0.65)] p-6';
+  const rowClass =
+    'rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-3.5 text-xs';
   const inputClass =
-    'w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B] focus:outline-none focus:border-black';
+    'w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white';
   const selectClass =
-    'rounded bg-white border border-black/[0.15] px-2.5 py-1 text-xs text-[#0A0A0B] focus:outline-none focus:border-black';
+    'rounded bg-white dark:bg-[#141418] border border-black/[0.15] dark:border-white/[0.15] px-2.5 py-1 text-xs text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white';
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B] min-h-screen py-10">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5] min-h-screen py-10">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/[0.08]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/[0.08] dark:border-white/[0.1]">
           <div>
-            <div className="text-xs font-semibold text-neutral-500 capitalize">
+            <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 capitalize">
               HelzerX Admin Console · {user.role.replace(/_/g, ' ')}
             </div>
-            <h1 className="mt-1 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] tracking-tight">
+            <h1 className="mt-1 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] dark:text-white tracking-tight">
               Enterprise Operations &amp; CMS
             </h1>
           </div>
@@ -609,7 +612,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             <button
               type="button"
               onClick={() => void loadAdmin()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded-lg hover:border-black/35 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#16161C] border border-black/15 dark:border-white/15 rounded-lg hover:border-black/35 dark:hover:border-white/35 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Sync All</span>
@@ -618,7 +621,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         </div>
 
         {feedback && (
-          <div className="rounded-xl bg-[#0A0A0C] text-white border border-black px-4 py-3 text-xs font-medium shadow-sm">
+          <div className="rounded-xl bg-[#0A0A0C] text-white border border-black dark:border-white/15 px-4 py-3 text-xs font-medium shadow-sm">
             {feedback}
           </div>
         )}
@@ -634,8 +637,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 onClick={() => setTab(t.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0A0A0B] text-white border-[#0A0A0B]'
-                    : 'bg-white text-neutral-700 border-black/[0.1] hover:border-black/30'
+                    ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] border-[#0A0A0B] dark:border-white'
+                    : 'bg-white dark:bg-[#141418] text-neutral-700 dark:text-neutral-300 border-black/[0.1] dark:border-white/[0.1] hover:border-black/30 dark:hover:border-white/30'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -646,8 +649,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         </div>
 
         {loading || !overview ? (
-          <div className="py-16 flex items-center justify-center gap-2 text-sm text-neutral-600">
-            <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B]" />
+          <div className="py-16 flex items-center justify-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+            <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
             <span>Loading enterprise management records...</span>
           </div>
         ) : (
@@ -658,48 +661,60 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                   <Surface3D intensity={12} delay={0.03}>
                     <div className="p-5">
-                      <div className="text-xs text-neutral-600">Total Users</div>
-                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                      <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Total Users
+                      </div>
+                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                         {overview.metrics.totalUsers}
                       </div>
                     </div>
                   </Surface3D>
                   <Surface3D intensity={12} delay={0.06}>
                     <div className="p-5">
-                      <div className="text-xs text-neutral-600">Paid Revenue</div>
-                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-emerald-700 tabular-nums">
+                      <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Paid Revenue
+                      </div>
+                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-emerald-700 dark:text-emerald-400 tabular-nums">
                         ${overview.metrics.totalRevenue.toLocaleString()}
                       </div>
                     </div>
                   </Surface3D>
                   <Surface3D intensity={12} delay={0.09}>
                     <div className="p-5">
-                      <div className="text-xs text-neutral-600">Total Orders</div>
-                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                      <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Total Orders
+                      </div>
+                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                         {overview.metrics.totalOrders}
                       </div>
                     </div>
                   </Surface3D>
                   <Surface3D intensity={12} delay={0.12}>
                     <div className="p-5">
-                      <div className="text-xs text-neutral-600">Active Servers</div>
-                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                      <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Active Servers
+                      </div>
+                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                         {overview.metrics.activeServers}
                       </div>
                     </div>
                   </Surface3D>
                   <Surface3D intensity={12} delay={0.15}>
                     <div className="p-5">
-                      <div className="text-xs text-neutral-600">Studio Queue</div>
-                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] tabular-nums">
+                      <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Studio Queue
+                      </div>
+                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white tabular-nums">
                         {overview.metrics.pendingProjects}
                       </div>
                     </div>
                   </Surface3D>
                   <Surface3D intensity={12} delay={0.18}>
                     <div className="p-5">
-                      <div className="text-xs text-neutral-600">Open Tickets</div>
-                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-amber-700 tabular-nums">
+                      <div className="text-xs text-neutral-600 dark:text-neutral-400">
+                        Open Tickets
+                      </div>
+                      <div className="mt-2 text-2xl font-extrabold tracking-tight text-amber-700 dark:text-amber-400 tabular-nums">
                         {overview.metrics.openTickets}
                       </div>
                     </div>
@@ -707,13 +722,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 </div>
 
                 <div className={`${cardClass} space-y-4`}>
-                  <h2 className="text-base font-bold text-[#0A0A0B] flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-[#0A0A0B]" />
+                  <h2 className="text-base font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                     <span>Security Audit Logs</span>
                   </h2>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="text-neutral-500 border-b border-black/[0.08]">
+                      <thead className="text-neutral-500 dark:text-neutral-400 border-b border-black/[0.08] dark:border-white/[0.1]">
                         <tr>
                           <th className="py-2 pr-4">Action</th>
                           <th className="py-2 pr-4">Actor</th>
@@ -722,18 +737,22 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                           <th className="py-2">Timestamp</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-black/[0.06] tabular-nums">
+                      <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08] tabular-nums">
                         {overview.auditLogs.map((log) => (
                           <tr key={log.id}>
-                            <td className="py-2 pr-4 font-semibold text-[#0A0A0B]">
+                            <td className="py-2 pr-4 font-semibold text-[#0A0A0B] dark:text-white">
                               {log.action}
                             </td>
-                            <td className="py-2 pr-4 text-[#0A0A0B]">{log.actor_email}</td>
-                            <td className="py-2 pr-4 text-neutral-600">
+                            <td className="py-2 pr-4 text-[#0A0A0B] dark:text-[#F4F4F5]">
+                              {log.actor_email}
+                            </td>
+                            <td className="py-2 pr-4 text-neutral-600 dark:text-neutral-400">
                               {log.target_type}:{log.target_id}
                             </td>
-                            <td className="py-2 pr-4 text-neutral-700">{log.details}</td>
-                            <td className="py-2 text-neutral-500">
+                            <td className="py-2 pr-4 text-neutral-700 dark:text-neutral-300">
+                              {log.details}
+                            </td>
+                            <td className="py-2 text-neutral-500 dark:text-neutral-400">
                               {new Date(log.created_at).toLocaleString()}
                             </td>
                           </tr>
@@ -749,7 +768,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             {tab === 'security_center' && (
               <div className="space-y-6">
                 {!securityOverview ? (
-                  <div className={`${cardClass} text-xs text-neutral-700`}>
+                  <div className={`${cardClass} text-xs text-neutral-700 dark:text-neutral-300`}>
                     {securityAccessNote || 'Security Center telemetry requires security:read permission.'}
                   </div>
                 ) : (
@@ -757,17 +776,17 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     {/* A. OVERVIEW */}
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="text-base font-bold text-[#0A0A0B] flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-[#0A0A0B]" />
+                        <h2 className="text-base font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                           <span>A. Security Posture Overview</span>
                         </h2>
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ${
                             securityOverview.overview.status === 'EMERGENCY'
-                              ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                              ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800'
                               : securityOverview.overview.status === 'ELEVATED'
-                                ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                                : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                                ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
+                                : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
                           }`}
                         >
                           STATUS: {securityOverview.overview.status}
@@ -777,48 +796,60 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                         <Surface3D intensity={10}>
                           <div className="p-4">
-                            <div className="text-[11px] text-neutral-600">High Severity Events</div>
-                            <div className="mt-1.5 text-2xl font-extrabold text-rose-700 tabular-nums">
+                            <div className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                              High Severity Events
+                            </div>
+                            <div className="mt-1.5 text-2xl font-extrabold text-rose-700 dark:text-rose-400 tabular-nums">
                               {securityOverview.overview.highSeverityEvents}
                             </div>
                           </div>
                         </Surface3D>
                         <Surface3D intensity={10}>
                           <div className="p-4">
-                            <div className="text-[11px] text-neutral-600">Total Security Events</div>
-                            <div className="mt-1.5 text-2xl font-extrabold text-[#0A0A0B] tabular-nums">
+                            <div className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                              Total Security Events
+                            </div>
+                            <div className="mt-1.5 text-2xl font-extrabold text-[#0A0A0B] dark:text-white tabular-nums">
                               {securityOverview.overview.totalSecurityEvents}
                             </div>
                           </div>
                         </Surface3D>
                         <Surface3D intensity={10}>
                           <div className="p-4">
-                            <div className="text-[11px] text-neutral-600">Active Sessions</div>
-                            <div className="mt-1.5 text-2xl font-extrabold text-[#0A0A0B] tabular-nums">
+                            <div className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                              Active Sessions
+                            </div>
+                            <div className="mt-1.5 text-2xl font-extrabold text-[#0A0A0B] dark:text-white tabular-nums">
                               {securityOverview.overview.activeSessionsCount}
                             </div>
                           </div>
                         </Surface3D>
                         <Surface3D intensity={10}>
                           <div className="p-4">
-                            <div className="text-[11px] text-neutral-600">Locked Accounts</div>
-                            <div className="mt-1.5 text-2xl font-extrabold text-amber-700 tabular-nums">
+                            <div className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                              Locked Accounts
+                            </div>
+                            <div className="mt-1.5 text-2xl font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">
                               {securityOverview.overview.lockedAccountsCount}
                             </div>
                           </div>
                         </Surface3D>
                         <Surface3D intensity={10}>
                           <div className="p-4">
-                            <div className="text-[11px] text-neutral-600">TOTP MFA Users</div>
-                            <div className="mt-1.5 text-2xl font-extrabold text-emerald-700 tabular-nums">
+                            <div className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                              TOTP MFA Users
+                            </div>
+                            <div className="mt-1.5 text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">
                               {securityOverview.overview.mfaEnabledUsers} / {securityOverview.overview.totalUsers}
                             </div>
                           </div>
                         </Surface3D>
                         <Surface3D intensity={10}>
                           <div className="p-4">
-                            <div className="text-[11px] text-neutral-600">Encrypted Backups</div>
-                            <div className="mt-1.5 text-2xl font-extrabold text-[#0A0A0B] tabular-nums">
+                            <div className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                              Encrypted Backups
+                            </div>
+                            <div className="mt-1.5 text-2xl font-extrabold text-[#0A0A0B] dark:text-white tabular-nums">
                               {securityOverview.infrastructure.backups.length}
                             </div>
                           </div>
@@ -829,8 +860,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     {/* B. WEBSITE PROTECTION & C. API SECURITY */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       <div className={`${cardClass} space-y-4`}>
-                        <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                          <Globe className="w-4 h-4 text-[#0A0A0B]" />
+                        <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                          <Globe className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                           <span>B. Website Protection &amp; Edge Headers</span>
                         </h3>
                         <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -844,14 +875,16 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                           ].map(([label, enabled]) => (
                             <div
                               key={String(label)}
-                              className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] px-3 py-2.5 flex items-center justify-between gap-2"
+                              className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] px-3 py-2.5 flex items-center justify-between gap-2"
                             >
-                              <span className="font-medium text-[#0A0A0B]">{label}</span>
+                              <span className="font-medium text-[#0A0A0B] dark:text-[#F4F4F5]">
+                                {label}
+                              </span>
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                   enabled
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : 'bg-neutral-200 text-neutral-700'
+                                    ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                                    : 'bg-neutral-200 dark:bg-white/[0.1] text-neutral-700 dark:text-neutral-300'
                                 }`}
                               >
                                 {enabled ? 'ACTIVE' : 'PENDING'}
@@ -862,44 +895,44 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       </div>
 
                       <div className={`${cardClass} space-y-4`}>
-                        <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                          <Activity className="w-4 h-4 text-[#0A0A0B]" />
+                        <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                          <Activity className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                           <span>C. API Security Telemetry (Since Boot)</span>
                         </h3>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
                           <div className={rowClass}>
-                            <div className="text-neutral-500">Total API Calls</div>
-                            <div className="mt-1 text-lg font-extrabold text-[#0A0A0B] tabular-nums">
+                            <div className="text-neutral-500 dark:text-neutral-400">Total API Calls</div>
+                            <div className="mt-1 text-lg font-extrabold text-[#0A0A0B] dark:text-white tabular-nums">
                               {securityOverview.apiSecurity.totalApiRequests}
                             </div>
                           </div>
                           <div className={rowClass}>
-                            <div className="text-neutral-500">Blocked Probes</div>
-                            <div className="mt-1 text-lg font-extrabold text-rose-700 tabular-nums">
+                            <div className="text-neutral-500 dark:text-neutral-400">Blocked Probes</div>
+                            <div className="mt-1 text-lg font-extrabold text-rose-700 dark:text-rose-400 tabular-nums">
                               {securityOverview.apiSecurity.blockedProbeRequests}
                             </div>
                           </div>
                           <div className={rowClass}>
-                            <div className="text-neutral-500">429 Rate Limits</div>
-                            <div className="mt-1 text-lg font-extrabold text-amber-700 tabular-nums">
+                            <div className="text-neutral-500 dark:text-neutral-400">429 Rate Limits</div>
+                            <div className="mt-1 text-lg font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">
                               {securityOverview.apiSecurity.rateLimitTriggered}
                             </div>
                           </div>
                           <div className={rowClass}>
-                            <div className="text-neutral-500">401/403 Denied</div>
-                            <div className="mt-1 text-lg font-extrabold text-[#0A0A0B] tabular-nums">
+                            <div className="text-neutral-500 dark:text-neutral-400">401/403 Denied</div>
+                            <div className="mt-1 text-lg font-extrabold text-[#0A0A0B] dark:text-white tabular-nums">
                               {securityOverview.apiSecurity.unauthorizedAttempts}
                             </div>
                           </div>
                           <div className={rowClass}>
-                            <div className="text-neutral-500">Limiter Buckets</div>
-                            <div className="mt-1 text-lg font-extrabold text-[#0A0A0B] tabular-nums">
+                            <div className="text-neutral-500 dark:text-neutral-400">Limiter Buckets</div>
+                            <div className="mt-1 text-lg font-extrabold text-[#0A0A0B] dark:text-white tabular-nums">
                               {securityOverview.apiSecurity.activeRateLimitBuckets}
                             </div>
                           </div>
                           <div className={rowClass}>
-                            <div className="text-neutral-500">Server Boot</div>
-                            <div className="mt-1 text-[11px] font-semibold text-[#0A0A0B] tabular-nums">
+                            <div className="text-neutral-500 dark:text-neutral-400">Server Boot</div>
+                            <div className="mt-1 text-[11px] font-semibold text-[#0A0A0B] dark:text-white tabular-nums">
                               {new Date(securityOverview.apiSecurity.startedAt).toLocaleTimeString()}
                             </div>
                           </div>
@@ -910,8 +943,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     {/* D. USER SECURITY (ACTIVE SESSIONS + LOCKED ACCOUNTS) */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       <div className={`${cardClass} space-y-3`}>
-                        <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                          <KeyRound className="w-4 h-4 text-[#0A0A0B]" />
+                        <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                          <KeyRound className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                           <span>D. Active Platform Sessions ({securityOverview.activeSessions.length})</span>
                         </h3>
                         <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -921,14 +954,15 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                               className={`${rowClass} flex items-center justify-between gap-2`}
                             >
                               <div className="min-w-0">
-                                <div className="font-bold text-[#0A0A0B] truncate">
-                                  {ses.user_email} · <span className="capitalize">{ses.user_role.replace(/_/g, ' ')}</span>
+                                <div className="font-bold text-[#0A0A0B] dark:text-white truncate">
+                                  {ses.user_email} ·{' '}
+                                  <span className="capitalize">{ses.user_role.replace(/_/g, ' ')}</span>
                                 </div>
-                                <div className="text-neutral-600 font-mono text-[11px] truncate">
+                                <div className="text-neutral-600 dark:text-neutral-400 font-mono text-[11px] truncate">
                                   {ses.ip_address} · {ses.user_agent}
                                 </div>
                               </div>
-                              <span className="text-[11px] text-neutral-500 tabular-nums shrink-0">
+                              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums shrink-0">
                                 {new Date(ses.last_seen_at).toLocaleTimeString()}
                               </span>
                             </div>
@@ -937,12 +971,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       </div>
 
                       <div className={`${cardClass} space-y-3`}>
-                        <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                          <Lock className="w-4 h-4 text-[#0A0A0B]" />
+                        <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                          <Lock className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                           <span>D. Brute-Force Locked Accounts ({securityOverview.lockedAccounts.length})</span>
                         </h3>
                         {securityOverview.lockedAccounts.length === 0 ? (
-                          <p className="text-xs text-neutral-600">
+                          <p className="text-xs text-neutral-600 dark:text-neutral-400">
                             No accounts are currently locked due to failed password attempts.
                           </p>
                         ) : (
@@ -953,8 +987,10 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                                 className={`${rowClass} flex items-center justify-between gap-2`}
                               >
                                 <div>
-                                  <div className="font-bold text-[#0A0A0B]">{acc.email}</div>
-                                  <div className="text-neutral-600 tabular-nums">
+                                  <div className="font-bold text-[#0A0A0B] dark:text-white">
+                                    {acc.email}
+                                  </div>
+                                  <div className="text-neutral-600 dark:text-neutral-400 tabular-nums">
                                     {acc.failed_attempts} failed attempts · Until{' '}
                                     {new Date(acc.locked_until).toLocaleTimeString()}
                                   </div>
@@ -971,7 +1007,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                                       `Unlocked ${acc.email}`,
                                     )
                                   }
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded hover:border-black/35 cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#141418] border border-black/15 dark:border-white/15 rounded hover:border-black/35 dark:hover:border-white/35 cursor-pointer"
                                 >
                                   <Unlock className="w-3 h-3" />
                                   <span>Unlock</span>
@@ -986,15 +1022,15 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     {/* E. INFRASTRUCTURE & ENCRYPTED BACKUPS */}
                     <div className={`${cardClass} space-y-4`}>
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                          <Database className="w-4 h-4 text-[#0A0A0B]" />
+                        <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                          <Database className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                           <span>E. Infrastructure Hardening &amp; AES-256-GCM Database Backups</span>
                         </h3>
                         <button
                           type="button"
                           disabled={creatingBackup}
                           onClick={() => void handleCreateEncryptedBackup()}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 cursor-pointer disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer disabled:opacity-60"
                         >
                           {creatingBackup ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1007,29 +1043,33 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                         <div className={rowClass}>
-                          <div className="text-neutral-500">Node Runtime</div>
-                          <div className="mt-1 font-bold text-[#0A0A0B] font-mono">
+                          <div className="text-neutral-500 dark:text-neutral-400">Node Runtime</div>
+                          <div className="mt-1 font-bold text-[#0A0A0B] dark:text-white font-mono">
                             {securityOverview.infrastructure.nodeVersion} ({securityOverview.infrastructure.nodeEnv})
                           </div>
                         </div>
                         <div className={rowClass}>
-                          <div className="text-neutral-500">SQLite Journal / FK</div>
-                          <div className="mt-1 font-bold text-[#0A0A0B] uppercase">
+                          <div className="text-neutral-500 dark:text-neutral-400">SQLite Journal / FK</div>
+                          <div className="mt-1 font-bold text-[#0A0A0B] dark:text-white uppercase">
                             {securityOverview.infrastructure.dbJournalMode} · FK{' '}
                             {securityOverview.infrastructure.foreignKeysEnforced ? 'ON' : 'OFF'}
                           </div>
                         </div>
                         <div className={rowClass}>
-                          <div className="text-neutral-500">Pterodactyl Key Isolation</div>
-                          <div className="mt-1 font-bold text-[#0A0A0B]">
+                          <div className="text-neutral-500 dark:text-neutral-400">
+                            Pterodactyl Key Isolation
+                          </div>
+                          <div className="mt-1 font-bold text-[#0A0A0B] dark:text-white">
                             {securityOverview.infrastructure.pterodactylIsolated
                               ? 'Server-Only Isolated'
                               : 'Not Configured'}
                           </div>
                         </div>
                         <div className={rowClass}>
-                          <div className="text-neutral-500">Stored .hxbk Backups</div>
-                          <div className="mt-1 font-bold text-[#0A0A0B] tabular-nums">
+                          <div className="text-neutral-500 dark:text-neutral-400">
+                            Stored .hxbk Backups
+                          </div>
+                          <div className="mt-1 font-bold text-[#0A0A0B] dark:text-white tabular-nums">
                             {securityOverview.infrastructure.backups.length} verified archives
                           </div>
                         </div>
@@ -1040,10 +1080,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                           {securityOverview.infrastructure.backups.map((bk) => (
                             <div
                               key={bk.name}
-                              className="rounded-lg bg-[#F8F8FA] border border-black/[0.08] px-3 py-2 flex items-center justify-between gap-2 font-mono text-[11px]"
+                              className="rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] px-3 py-2 flex items-center justify-between gap-2 font-mono text-[11px]"
                             >
-                              <span className="truncate text-[#0A0A0B]">{bk.name}</span>
-                              <span className="text-neutral-600 shrink-0 tabular-nums">
+                              <span className="truncate text-[#0A0A0B] dark:text-[#F4F4F5]">
+                                {bk.name}
+                              </span>
+                              <span className="text-neutral-600 dark:text-neutral-400 shrink-0 tabular-nums">
                                 {(bk.sizeBytes / 1024).toFixed(1)} KB
                               </span>
                             </div>
@@ -1054,13 +1096,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                     {/* F. AUDIT & THREAT LOGS */}
                     <div className={`${cardClass} space-y-3`}>
-                      <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                        <ShieldAlert className="w-4 h-4 text-[#0A0A0B]" />
+                      <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                        <ShieldAlert className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                         <span>F. Real-Time Security Events &amp; Threat Feed</span>
                       </h3>
                       <div className="overflow-x-auto max-h-80 overflow-y-auto">
                         <table className="w-full text-left text-xs">
-                          <thead className="text-neutral-500 border-b border-black/[0.08]">
+                          <thead className="text-neutral-500 dark:text-neutral-400 border-b border-black/[0.08] dark:border-white/[0.1]">
                             <tr>
                               <th className="py-2 pr-3">Severity</th>
                               <th className="py-2 pr-3">Event</th>
@@ -1069,28 +1111,32 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                               <th className="py-2">Time</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-black/[0.06] tabular-nums">
+                          <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08] tabular-nums">
                             {securityOverview.securityEvents.map((ev) => (
                               <tr key={ev.id}>
                                 <td className="py-2 pr-3">
                                   <span
                                     className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                       ev.severity === 'high'
-                                        ? 'bg-rose-100 text-rose-800'
+                                        ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300'
                                         : ev.severity === 'warning'
-                                          ? 'bg-amber-100 text-amber-800'
-                                          : 'bg-neutral-100 text-neutral-700'
+                                          ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                                          : 'bg-neutral-100 dark:bg-white/[0.08] text-neutral-700 dark:text-neutral-300'
                                     }`}
                                   >
                                     {ev.severity}
                                   </span>
                                 </td>
-                                <td className="py-2 pr-3 font-semibold text-[#0A0A0B]">{ev.event_type}</td>
-                                <td className="py-2 pr-3 font-mono text-[11px] text-neutral-700">
+                                <td className="py-2 pr-3 font-semibold text-[#0A0A0B] dark:text-white">
+                                  {ev.event_type}
+                                </td>
+                                <td className="py-2 pr-3 font-mono text-[11px] text-neutral-700 dark:text-neutral-300">
                                   {ev.actor_email || 'anonymous'} ({ev.ip_address})
                                 </td>
-                                <td className="py-2 pr-3 text-neutral-700">{ev.details}</td>
-                                <td className="py-2 text-neutral-500">
+                                <td className="py-2 pr-3 text-neutral-700 dark:text-neutral-300">
+                                  {ev.details}
+                                </td>
+                                <td className="py-2 text-neutral-500 dark:text-neutral-400">
                                   {new Date(ev.created_at).toLocaleString()}
                                 </td>
                               </tr>
@@ -1101,17 +1147,17 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     </div>
 
                     {/* G. EMERGENCY CONTROLS */}
-                    <div className={`${cardClass} border-rose-200 space-y-4`}>
+                    <div className={`${cardClass} border-rose-200 dark:border-rose-900/60 space-y-4`}>
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h3 className="text-sm font-bold text-[#0A0A0B]">
+                          <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
                             G. Emergency Platform Security Controls
                           </h3>
-                          <p className="text-xs text-neutral-600 mt-0.5">
+                          <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
                             Every toggle enforces immediate server-side middleware restrictions and logs an admin audit trail.
                           </p>
                         </div>
-                        <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900 cursor-pointer">
+                        <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 text-xs font-semibold text-rose-900 dark:text-rose-300 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={confirmEmergency}
@@ -1136,11 +1182,15 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                           return (
                             <div
                               key={ctrlKey}
-                              className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-3.5 flex items-center justify-between gap-3"
+                              className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] p-3.5 flex items-center justify-between gap-3"
                             >
                               <div>
-                                <div className="text-xs font-bold text-[#0A0A0B]">{title}</div>
-                                <div className="text-[11px] text-neutral-600">{desc}</div>
+                                <div className="text-xs font-bold text-[#0A0A0B] dark:text-white">
+                                  {title}
+                                </div>
+                                <div className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                                  {desc}
+                                </div>
                               </div>
                               <button
                                 type="button"
@@ -1150,7 +1200,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                                 className={`px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer shrink-0 ${
                                   enabled
                                     ? 'bg-rose-700 text-white'
-                                    : 'bg-white border border-black/15 text-[#0A0A0B] hover:border-black/35'
+                                    : 'bg-white dark:bg-[#141418] border border-black/15 dark:border-white/15 text-[#0A0A0B] dark:text-[#F4F4F5] hover:border-black/35 dark:hover:border-white/35'
                                 }`}
                               >
                                 {enabled ? 'ACTIVE' : 'OFF'}
@@ -1160,7 +1210,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         })}
                       </div>
 
-                      <div className="pt-2 border-t border-black/[0.08] flex justify-end">
+                      <div className="pt-2 border-t border-black/[0.08] dark:border-white/[0.1] flex justify-end">
                         <button
                           type="button"
                           onClick={handleGlobalRevokeSessions}
@@ -1178,12 +1228,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             {/* 2. USERS & RBAC */}
             {tab === 'users' && (
               <div className={`${cardClass} space-y-4`}>
-                <h2 className="text-lg font-bold text-[#0A0A0B]">
+                <h2 className="text-lg font-bold text-[#0A0A0B] dark:text-white">
                   Registered Users &amp; RBAC Roles
                 </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="text-neutral-500 border-b border-black/[0.08]">
+                    <thead className="text-neutral-500 dark:text-neutral-400 border-b border-black/[0.08] dark:border-white/[0.1]">
                       <tr>
                         <th className="py-2 pr-4">Name</th>
                         <th className="py-2 pr-4">Email</th>
@@ -1193,12 +1243,16 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         <th className="py-2">Sessions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-black/[0.06]">
+                    <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
                       {overview.users.map((u) => (
                         <tr key={u.id}>
-                          <td className="py-2.5 pr-4 font-bold text-[#0A0A0B]">{u.name}</td>
-                          <td className="py-2.5 pr-4 text-neutral-700">{u.email}</td>
-                          <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B]">
+                          <td className="py-2.5 pr-4 font-bold text-[#0A0A0B] dark:text-white">
+                            {u.name}
+                          </td>
+                          <td className="py-2.5 pr-4 text-neutral-700 dark:text-neutral-300">
+                            {u.email}
+                          </td>
+                          <td className="py-2.5 pr-4 font-semibold text-[#0A0A0B] dark:text-[#F4F4F5]">
                             {u.email_verified ? 'Email OK' : 'Unverified'} ·{' '}
                             {u.totp_enabled ? 'MFA ON' : 'No MFA'}
                           </td>
@@ -1260,7 +1314,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                                   `Revoked active sessions for ${u.email}`,
                                 )
                               }
-                              className="px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0B] bg-white border border-black/15 rounded hover:border-black/35 cursor-pointer"
+                              className="px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] bg-white dark:bg-[#16161C] border border-black/15 dark:border-white/15 rounded hover:border-black/35 dark:hover:border-white/35 cursor-pointer"
                             >
                               Revoke
                             </button>
@@ -1276,7 +1330,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             {/* 3. CLOUD & PTERODACTYL */}
             {tab === 'cloud' && (
               <div className="space-y-6">
-                <div className="rounded-2xl bg-[#0A0A0C] text-white border border-black p-6 flex flex-wrap items-center justify-between gap-4 text-xs shadow-lg">
+                <div className="rounded-2xl bg-[#0A0A0C] text-white border border-black dark:border-white/[0.14] p-6 flex flex-wrap items-center justify-between gap-4 text-xs shadow-lg">
                   <div>
                     <div className="font-semibold text-neutral-300">Pterodactyl Integration</div>
                     <div className="mt-1 text-sm font-bold text-white">
@@ -1292,8 +1346,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                 <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-6">
                   <form onSubmit={handleCreatePlan} className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                      <Plus className="w-4 h-4 text-[#0A0A0B]" />
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                      <Plus className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                       <span>Add Hosting Plan</span>
                     </h3>
                     <input
@@ -1339,22 +1393,24 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     </div>
                     <button
                       type="submit"
-                      className="w-full py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 cursor-pointer"
+                      className="w-full py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Create Hosting Plan
                     </button>
                   </form>
 
                   <div className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B]">Active Hosting Plans</h3>
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                      Active Hosting Plans
+                    </h3>
                     {overview.plans.map((p) => (
                       <div
                         key={p.id}
-                        className="flex items-center justify-between text-xs rounded-lg bg-[#F8F8FA] border border-black/[0.08] px-3.5 py-2.5"
+                        className="flex items-center justify-between text-xs rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] px-3.5 py-2.5"
                       >
                         <div>
-                          <span className="font-bold text-[#0A0A0B]">{p.name}</span>{' '}
-                          <span className="text-neutral-600 tabular-nums">
+                          <span className="font-bold text-[#0A0A0B] dark:text-white">{p.name}</span>{' '}
+                          <span className="text-neutral-600 dark:text-neutral-400 tabular-nums">
                             ({p.category} · {p.ram_gb}GB · ${p.price_monthly_usd}/mo)
                           </span>
                         </div>
@@ -1366,7 +1422,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                               'Plan deleted.',
                             )
                           }
-                          className="text-neutral-500 hover:text-rose-700 cursor-pointer"
+                          className="text-neutral-500 dark:text-neutral-400 hover:text-rose-700 dark:hover:text-rose-400 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1377,11 +1433,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                 {/* Server Requests */}
                 <div className={`${cardClass} space-y-3`}>
-                  <h3 className="text-sm font-bold text-[#0A0A0B]">
+                  <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
                     Customer Cloud Server Requests
                   </h3>
                   {overview.servers.length === 0 ? (
-                    <p className="text-xs text-neutral-600">No server instances created yet.</p>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                      No server instances created yet.
+                    </p>
                   ) : (
                     overview.servers.map((srv) => (
                       <div
@@ -1389,8 +1447,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         className={`flex flex-wrap items-center justify-between gap-3 ${rowClass}`}
                       >
                         <div>
-                          <div className="font-bold text-[#0A0A0B]">{srv.name}</div>
-                          <div className="text-neutral-600 tabular-nums">
+                          <div className="font-bold text-[#0A0A0B] dark:text-white">{srv.name}</div>
+                          <div className="text-neutral-600 dark:text-neutral-400 tabular-nums">
                             {srv.id} · {srv.node_name} · Ptero ID:{' '}
                             {srv.pterodactyl_identifier || 'none'}
                           </div>
@@ -1428,7 +1486,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <form onSubmit={handleCreateProduct} className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B]">Add Shop Product</h3>
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                      Add Shop Product
+                    </h3>
                     <input
                       type="text"
                       required
@@ -1472,14 +1532,16 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Add Product
                     </button>
                   </form>
 
                   <form onSubmit={handleCreateCoupon} className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B]">Discount Coupons</h3>
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                      Discount Coupons
+                    </h3>
                     <div className="flex gap-2">
                       <input
                         type="text"
@@ -1495,11 +1557,11 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         max={90}
                         value={couponPct}
                         onChange={(e) => setCouponPct(e.target.value)}
-                        className="w-20 rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3 py-2 text-xs text-[#0A0A0B]"
+                        className="w-20 rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3 py-2 text-xs text-[#0A0A0B] dark:text-[#F4F4F5]"
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                       >
                         Add
                       </button>
@@ -1508,9 +1570,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       {overview.coupons.map((c) => (
                         <div
                           key={c.id}
-                          className="flex items-center justify-between text-xs bg-[#F8F8FA] border border-black/[0.08] px-3 py-2 rounded-lg"
+                          className="flex items-center justify-between text-xs bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.1] px-3 py-2 rounded-lg"
                         >
-                          <span className="font-semibold text-[#0A0A0B] tabular-nums">
+                          <span className="font-semibold text-[#0A0A0B] dark:text-white tabular-nums">
                             {c.code} · {c.discount_percent}% off ({c.used_count}/{c.max_uses} uses)
                           </span>
                           <button
@@ -1524,7 +1586,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                                 'Coupon removed.',
                               )
                             }
-                            className="text-neutral-500 hover:text-rose-700 cursor-pointer"
+                            className="text-neutral-500 dark:text-neutral-400 hover:text-rose-700 dark:hover:text-rose-400 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1536,9 +1598,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                 {/* Orders */}
                 <div className={`${cardClass} space-y-3`}>
-                  <h3 className="text-sm font-bold text-[#0A0A0B]">Shop Orders &amp; Invoices</h3>
+                  <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                    Shop Orders &amp; Invoices
+                  </h3>
                   {overview.orders.length === 0 ? (
-                    <p className="text-xs text-neutral-600">No customer orders placed yet.</p>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                      No customer orders placed yet.
+                    </p>
                   ) : (
                     overview.orders.map((o) => (
                       <div
@@ -1546,10 +1612,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         className={`flex flex-wrap items-center justify-between gap-3 ${rowClass}`}
                       >
                         <div>
-                          <div className="font-bold text-[#0A0A0B] tabular-nums">
+                          <div className="font-bold text-[#0A0A0B] dark:text-white tabular-nums">
                             {o.id} · ${o.total_usd.toLocaleString()}
                           </div>
-                          <div className="text-neutral-600">{o.customer_email}</div>
+                          <div className="text-neutral-600 dark:text-neutral-400">
+                            {o.customer_email}
+                          </div>
                         </div>
                         <select
                           value={o.status}
@@ -1583,14 +1651,20 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             {tab === 'studio_support' && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className={`${cardClass} space-y-3`}>
-                  <h3 className="text-sm font-bold text-[#0A0A0B]">Studio Client Projects</h3>
+                  <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                    Studio Client Projects
+                  </h3>
                   {overview.projects.length === 0 ? (
-                    <p className="text-xs text-neutral-600">No Studio projects submitted yet.</p>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                      No Studio projects submitted yet.
+                    </p>
                   ) : (
                     overview.projects.map((prj) => (
                       <div key={prj.id} className={`${rowClass} space-y-2`}>
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-[#0A0A0B]">{prj.title}</span>
+                          <span className="font-bold text-[#0A0A0B] dark:text-white">
+                            {prj.title}
+                          </span>
                           <select
                             value={prj.status}
                             onChange={(e) =>
@@ -1615,7 +1689,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                             <option value="archived">archived</option>
                           </select>
                         </div>
-                        <div className="text-neutral-600">
+                        <div className="text-neutral-600 dark:text-neutral-400">
                           {prj.service_type} · {prj.client_email}
                         </div>
                       </div>
@@ -1624,12 +1698,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 </div>
 
                 <div className={`${cardClass} space-y-3`}>
-                  <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                    <LifeBuoy className="w-4 h-4 text-[#0A0A0B]" />
+                  <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                    <LifeBuoy className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                     <span>Support Tickets</span>
                   </h3>
                   {overview.tickets.length === 0 ? (
-                    <p className="text-xs text-neutral-600">No support tickets yet.</p>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                      No support tickets yet.
+                    </p>
                   ) : (
                     overview.tickets.map((t) => (
                       <div
@@ -1637,8 +1713,10 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         className={`${rowClass} flex items-center justify-between gap-2`}
                       >
                         <div>
-                          <div className="font-bold text-[#0A0A0B]">{t.subject}</div>
-                          <div className="text-neutral-600">
+                          <div className="font-bold text-[#0A0A0B] dark:text-white">
+                            {t.subject}
+                          </div>
+                          <div className="text-neutral-600 dark:text-neutral-400">
                             {t.email} · {t.priority}
                           </div>
                         </div>
@@ -1672,11 +1750,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             {tab === 'growth' && (
               <div className="space-y-6">
                 <div className={`${cardClass} space-y-3`}>
-                  <h3 className="text-sm font-bold text-[#0A0A0B]">
+                  <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
                     Launch 01.01.2027 Early Access Registrations ({overview.earlyAccess.length})
                   </h3>
                   {overview.earlyAccess.length === 0 ? (
-                    <p className="text-xs text-neutral-600">No Early Access registrations yet.</p>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                      No Early Access registrations yet.
+                    </p>
                   ) : (
                     overview.earlyAccess.map((ea) => (
                       <div
@@ -1684,10 +1764,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         className={`flex flex-wrap items-center justify-between gap-3 ${rowClass}`}
                       >
                         <div>
-                          <span className="font-bold text-[#0A0A0B]">{ea.full_name}</span>{' '}
-                          <span className="text-neutral-600">({ea.email})</span> ·
-                          Verified:{' '}
-                          <span className="font-semibold text-[#0A0A0B]">
+                          <span className="font-bold text-[#0A0A0B] dark:text-white">
+                            {ea.full_name}
+                          </span>{' '}
+                          <span className="text-neutral-600 dark:text-neutral-400">
+                            ({ea.email})
+                          </span>{' '}
+                          · Verified:{' '}
+                          <span className="font-semibold text-[#0A0A0B] dark:text-white">
                             {ea.email_verified ? 'Yes' : 'No'}
                           </span>
                           {ea.slot_number ? ` · Slot #${ea.slot_number}` : ''}
@@ -1718,9 +1802,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <div className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B]">Partner Applications</h3>
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                      Partner Applications
+                    </h3>
                     {overview.partners.length === 0 ? (
-                      <p className="text-xs text-neutral-600">No partner applications yet.</p>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        No partner applications yet.
+                      </p>
                     ) : (
                       overview.partners.map((p) => (
                         <div
@@ -1728,8 +1816,10 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                           className={`flex items-center justify-between ${rowClass}`}
                         >
                           <div>
-                            <div className="font-bold text-[#0A0A0B]">{p.company_name}</div>
-                            <div className="text-neutral-600">
+                            <div className="font-bold text-[#0A0A0B] dark:text-white">
+                              {p.company_name}
+                            </div>
+                            <div className="text-neutral-600 dark:text-neutral-400">
                               {p.referral_code} · {p.email}
                             </div>
                           </div>
@@ -1757,12 +1847,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                   </div>
 
                   <div className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                      <Briefcase className="w-4 h-4 text-[#0A0A0B]" />
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                      <Briefcase className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                       <span>Career &amp; Staff Applications</span>
                     </h3>
                     {overview.careers.length === 0 ? (
-                      <p className="text-xs text-neutral-600">No career applications yet.</p>
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                        No career applications yet.
+                      </p>
                     ) : (
                       overview.careers.map((c) => (
                         <div
@@ -1770,8 +1862,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                           className={`flex items-center justify-between ${rowClass}`}
                         >
                           <div>
-                            <div className="font-bold text-[#0A0A0B]">{c.applicant_name}</div>
-                            <div className="text-neutral-600">{c.position_title}</div>
+                            <div className="font-bold text-[#0A0A0B] dark:text-white">
+                              {c.applicant_name}
+                            </div>
+                            <div className="text-neutral-600 dark:text-neutral-400">
+                              {c.position_title}
+                            </div>
                           </div>
                           <select
                             value={c.status}
@@ -1806,7 +1902,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <form onSubmit={handleCreatePost} className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B]">Publish Blog Article</h3>
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                      Publish Blog Article
+                    </h3>
                     <input
                       type="text"
                       required
@@ -1841,18 +1939,18 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Publish Post
                     </button>
                   </form>
 
                   <form onSubmit={handleSaveSettings} className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                      <Settings className="w-4 h-4 text-[#0A0A0B]" />
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                      <Settings className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                       <span>Global Homepage Settings</span>
                     </h3>
-                    <label className="block text-xs font-semibold text-neutral-700">
+                    <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                       Hero Heading
                     </label>
                     <input
@@ -1861,7 +1959,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       onChange={(e) => setHeroHeading(e.target.value)}
                       className={inputClass}
                     />
-                    <label className="block text-xs font-semibold text-neutral-700">
+                    <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                       Promo Banner Text
                     </label>
                     <input
@@ -1872,7 +1970,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Save Site Settings
                     </button>
@@ -1881,7 +1979,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <form onSubmit={handleCreateAnnouncement} className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B]">Create Announcement</h3>
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                      Create Announcement
+                    </h3>
                     <input
                       type="text"
                       required
@@ -1900,14 +2000,16 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Post Announcement
                     </button>
                   </form>
 
                   <form onSubmit={handleCreateFaq} className={`${cardClass} space-y-3`}>
-                    <h3 className="text-sm font-bold text-[#0A0A0B]">Add FAQ Entry</h3>
+                    <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white">
+                      Add FAQ Entry
+                    </h3>
                     <input
                       type="text"
                       required
@@ -1926,7 +2028,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 text-xs font-semibold text-white bg-[#0A0A0B] rounded-lg cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       Add FAQ
                     </button>
@@ -1935,24 +2037,26 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
                 {/* Contact Inquiries */}
                 <div className={`${cardClass} space-y-3`}>
-                  <h3 className="text-sm font-bold text-[#0A0A0B] flex items-center gap-2">
-                    <ShieldAlert className="w-4 h-4 text-[#0A0A0B]" />
+                  <h3 className="text-sm font-bold text-[#0A0A0B] dark:text-white flex items-center gap-2">
+                    <ShieldAlert className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                     <span>Contact Inquiries ({overview.inquiries.length})</span>
                   </h3>
                   {overview.inquiries.length === 0 ? (
-                    <p className="text-xs text-neutral-600">No contact submissions yet.</p>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                      No contact submissions yet.
+                    </p>
                   ) : (
                     overview.inquiries.map((inq) => (
                       <div key={inq.id} className={`${rowClass} space-y-1`}>
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-[#0A0A0B]">
+                          <span className="font-bold text-[#0A0A0B] dark:text-white">
                             {inq.name} ({inq.email})
                           </span>
-                          <span className="font-semibold text-[#0A0A0B] capitalize">
+                          <span className="font-semibold text-[#0A0A0B] dark:text-white capitalize">
                             {inq.scope}
                           </span>
                         </div>
-                        <p className="text-neutral-700">{inq.brief}</p>
+                        <p className="text-neutral-700 dark:text-neutral-300">{inq.brief}</p>
                       </div>
                     ))
                   )}

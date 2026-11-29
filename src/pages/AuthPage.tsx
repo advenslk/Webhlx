@@ -446,7 +446,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
       id: 'github',
       label: 'GitHub',
       icon: (
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-[#0A0A0B]">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-[#0A0A0B] dark:fill-white">
           <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
         </svg>
       ),
@@ -455,7 +455,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
       id: 'apple',
       label: 'Apple ID',
       icon: (
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-[#0A0A0B]">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="w-4 h-4 fill-[#0A0A0B] dark:fill-white">
           <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
         </svg>
       ),
@@ -463,16 +463,18 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
   ];
 
   return (
-    <div className="bg-[#F4F4F5] text-[#0A0A0B] helzerx-studio-hero py-16 md:py-24 px-6 min-h-[75vh]">
+    <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5] helzerx-studio-hero py-16 md:py-24 px-6 min-h-[75vh]">
       <div className="max-w-[520px] mx-auto">
         <div className="text-center mb-8">
           <img
             src="/assets/aistudio/IMG_20261011_201132-removebg-preview_9b5f47c8.png"
             alt="HelzerX Technologies"
-            className="h-9 w-auto object-contain mx-auto mb-3"
+            className="h-9 w-auto object-contain mx-auto mb-3 dark:invert"
           />
-          <div className="text-xs font-semibold text-neutral-500">HelzerX Unified Identity</div>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0B]">
+          <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+            HelzerX Unified Identity
+          </div>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0B] dark:text-white">
             {step === 'otp'
               ? 'Enter 6-Digit Email Code'
               : mode === 'login'
@@ -481,7 +483,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                   ? 'Create your HelzerX Account'
                   : 'Claim First-Run Super Admin'}
           </h1>
-          <p className="mt-2 text-sm text-neutral-600">
+          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
             One account across Cloud, Studio, Shop, Partners, and Support Center.
           </p>
         </div>
@@ -513,7 +515,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
 
         {/* Mode Tabs: Login & Register only */}
         {step === 'credentials' && (
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white border border-black/[0.08] shadow-sm mb-6">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white dark:bg-[#141418] border border-black/[0.08] dark:border-white/[0.1] shadow-sm mb-6">
             {(
               [
                 ['login', 'Login'],
@@ -526,8 +528,8 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                 onClick={() => switchMode(m)}
                 className={`py-2.5 px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   mode === m
-                    ? 'bg-[#0A0A0B] text-white'
-                    : 'text-neutral-600 hover:text-[#0A0A0B] hover:bg-neutral-100'
+                    ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B]'
+                    : 'text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-white/[0.08]'
                 }`}
               >
                 {label}
@@ -544,7 +546,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                   <div>
                     <label
                       htmlFor="auth-name"
-                      className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                      className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                     >
                       Full name
                     </label>
@@ -555,7 +557,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                      className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                     />
                   </div>
                 )}
@@ -563,7 +565,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                 <div>
                   <label
                     htmlFor="auth-email"
-                    className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                   >
                     Email address
                   </label>
@@ -574,14 +576,14 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@domain.com"
-                    className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                    className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="auth-pass"
-                    className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                   >
                     Password{' '}
                     {mode !== 'login' ? '(min 8 chars · letters + number or symbol)' : ''}
@@ -593,7 +595,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                    className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                   />
                 </div>
 
@@ -601,7 +603,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                   <div>
                     <label
                       htmlFor="auth-passcode"
-                      className="block text-xs font-semibold text-[#0A0A0B] mb-1.5"
+                      className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-1.5"
                     >
                       Admin Setup Passcode (HELZERX_ADMIN_PASSCODE)
                     </label>
@@ -611,7 +613,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                       required
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
-                      className="w-full rounded-lg bg-[#F8F8FA] border border-black/[0.12] px-3.5 py-2.5 text-sm text-[#0A0A0B] focus:outline-none focus:border-black"
+                      className="w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] px-3.5 py-2.5 text-sm text-[#0A0A0B] dark:text-[#F4F4F5] focus:outline-none focus:border-black dark:focus:border-white"
                     />
                   </div>
                 )}
@@ -632,7 +634,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                 )}
 
                 {error && (
-                  <p role="alert" className="text-xs font-medium text-rose-700">
+                  <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-400">
                     {error}
                   </p>
                 )}
@@ -640,7 +642,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-3 px-4 text-sm font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {loading
                     ? 'Sending 6-Digit Code...'
@@ -652,7 +654,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                 </button>
 
                 {mode !== 'bootstrap' && (
-                  <p className="text-[11px] text-center text-neutral-500">
+                  <p className="text-[11px] text-center text-neutral-500 dark:text-neutral-400">
                     We&apos;ll send a 6-digit verification code to your email to confirm.
                   </p>
                 )}
@@ -660,9 +662,9 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
 
               {/* 4 Social / Identity Providers below Email/Password + Cloudflare */}
               {mode !== 'bootstrap' && (
-                <div className="mt-6 pt-6 border-t border-black/[0.08]">
+                <div className="mt-6 pt-6 border-t border-black/[0.08] dark:border-white/[0.1]">
                   <div className="relative flex items-center justify-center mb-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                       Or continue with
                     </span>
                   </div>
@@ -676,7 +678,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                           type="button"
                           disabled={oauthLoading !== null}
                           onClick={() => void handleOAuthLogin(provider.id)}
-                          className="flex items-center justify-center gap-2.5 py-2.5 px-3.5 rounded-lg bg-[#F8F8FA] border border-black/[0.12] hover:bg-white hover:border-black/30 text-xs font-semibold text-[#0A0A0B] transition-colors cursor-pointer disabled:opacity-60"
+                          className="flex items-center justify-center gap-2.5 py-2.5 px-3.5 rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] hover:bg-white dark:hover:bg-[#24242E] hover:border-black/30 dark:hover:border-white/30 text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] transition-colors cursor-pointer disabled:opacity-60"
                         >
                           {provider.icon}
                           <span>{isBusy ? 'Connecting...' : provider.label}</span>
@@ -686,18 +688,18 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                   </div>
 
                   {oauthInfo && (
-                    <div className="mt-4 rounded-xl bg-neutral-100 border border-black/[0.08] p-3.5 text-xs text-neutral-700 space-y-1.5">
-                      <div className="font-semibold text-[#0A0A0B]">
+                    <div className="mt-4 rounded-xl bg-neutral-100 dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.12] p-3.5 text-xs text-neutral-700 dark:text-neutral-300 space-y-1.5">
+                      <div className="font-semibold text-[#0A0A0B] dark:text-white">
                         {oauthInfo.label} OAuth requires provider credentials
                       </div>
-                      <p className="text-[11px] leading-relaxed text-neutral-600">
+                      <p className="text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
                         Set{' '}
-                        <span className="font-mono font-semibold text-[#0A0A0B]">
+                        <span className="font-mono font-semibold text-[#0A0A0B] dark:text-[#F4F4F5]">
                           {oauthInfo.requiredEnvVars.join(' & ')}
                         </span>{' '}
                         and register this callback URL in your {oauthInfo.label} developer portal:
                       </p>
-                      <div className="rounded-md bg-white border border-black/[0.08] px-2.5 py-1.5 font-mono text-[11px] text-[#0A0A0B] break-all select-all">
+                      <div className="rounded-md bg-white dark:bg-[#121216] border border-black/[0.08] dark:border-white/[0.1] px-2.5 py-1.5 font-mono text-[11px] text-[#0A0A0B] dark:text-[#F4F4F5] break-all select-all">
                         {oauthInfo.callbackUrl}
                       </div>
                     </div>
@@ -716,29 +718,29 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                     setNotice(null);
                     resetTurnstile();
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 hover:text-[#0A0A0B] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>
                 </button>
-                <span className="text-[11px] font-mono font-medium text-neutral-500">
+                <span className="text-[11px] font-mono font-medium text-neutral-500 dark:text-neutral-400">
                   6-Digit Email Verification
                 </span>
               </div>
 
-              <div className="rounded-xl bg-[#F8F8FA] border border-black/[0.08] p-4 flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#0A0A0B] shrink-0 mt-0.5" />
-                <div className="text-xs text-neutral-700 leading-relaxed">
+              <div className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.08] dark:border-white/[0.12] p-4 flex items-start gap-3">
+                <Mail className="w-4 h-4 text-[#0A0A0B] dark:text-white shrink-0 mt-0.5" />
+                <div className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
                   Enter the 6-digit verification code for{' '}
-                  <span className="font-semibold text-[#0A0A0B]">{challengeEmail}</span> to{' '}
+                  <span className="font-semibold text-[#0A0A0B] dark:text-white">{challengeEmail}</span> to{' '}
                   {otpPurpose === 'register' ? 'finish creating your account' : 'complete sign-in'}.
                 </div>
               </div>
 
               {deliveryMode === 'preview' && codePreview && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 flex items-center justify-between gap-3">
+                <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 p-3.5 text-xs text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3">
                   <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-semibold block">Email Preview Code</span>
                       <span className="font-mono text-sm font-bold tracking-widest">
@@ -749,7 +751,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                   <button
                     type="button"
                     onClick={() => setOtpDigits(codePreview.split('').slice(0, 6))}
-                    className="px-3 py-1.5 rounded-lg bg-[#0A0A0B] text-white text-[11px] font-semibold hover:bg-neutral-800 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] text-[11px] font-semibold hover:bg-neutral-800 dark:hover:bg-neutral-200 cursor-pointer shrink-0"
                   >
                     Fill Code
                   </button>
@@ -757,7 +759,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-[#0A0A0B] mb-2.5 text-center">
+                <label className="block text-xs font-semibold text-[#0A0A0B] dark:text-[#F4F4F5] mb-2.5 text-center">
                   6-Digit Security Code
                 </label>
                 <div className="grid grid-cols-6 gap-2 sm:gap-2.5">
@@ -776,16 +778,16 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                       onChange={(e) => handleOtpDigitChange(index, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(index, e)}
                       onPaste={handleOtpPaste}
-                      className="h-12 sm:h-14 w-full rounded-lg bg-[#F8F8FA] border border-black/[0.15] text-center font-mono text-lg sm:text-xl font-bold text-[#0A0A0B] focus:outline-none focus:border-black focus:bg-white transition-colors"
+                      className="h-12 sm:h-14 w-full rounded-lg bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.15] dark:border-white/[0.16] text-center font-mono text-lg sm:text-xl font-bold text-[#0A0A0B] dark:text-white focus:outline-none focus:border-black dark:focus:border-white focus:bg-white dark:focus:bg-[#22222C] transition-colors"
                     />
                   ))}
                 </div>
               </div>
 
               {mfaRequired && (
-                <div className="rounded-xl bg-[#F8F8FA] border border-black/[0.12] p-4 space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0A0A0B]">
-                    <KeyRound className="w-4 h-4 text-[#0A0A0B]" />
+                <div className="rounded-xl bg-[#F8F8FA] dark:bg-[#1A1A22] border border-black/[0.12] dark:border-white/[0.14] p-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#0A0A0B] dark:text-white">
+                    <KeyRound className="w-4 h-4 text-[#0A0A0B] dark:text-white" />
                     <span>Authenticator MFA Verification</span>
                   </div>
                   <input
@@ -794,17 +796,19 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                     placeholder="Enter 6-digit TOTP or XXXX-XXXX backup code"
                     value={totpInput}
                     onChange={(e) => setTotpInput(e.target.value)}
-                    className="w-full rounded-lg bg-white border border-black/[0.15] px-3 py-2 text-sm font-mono text-[#0A0A0B] focus:outline-none focus:border-black"
+                    className="w-full rounded-lg bg-white dark:bg-[#121216] border border-black/[0.15] dark:border-white/[0.15] px-3 py-2 text-sm font-mono text-[#0A0A0B] dark:text-[#F4F4F5] placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:border-black dark:focus:border-white"
                   />
                 </div>
               )}
 
               {notice && !codePreview && (
-                <p className="text-xs font-medium text-emerald-700 text-center">{notice}</p>
+                <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 text-center">
+                  {notice}
+                </p>
               )}
 
               {error && (
-                <p role="alert" className="text-xs font-medium text-rose-700 text-center">
+                <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-400 text-center">
                   {error}
                 </p>
               )}
@@ -812,7 +816,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
               <button
                 type="submit"
                 disabled={loading || otpDigits.join('').length !== 6}
-                className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0A0A0B] rounded-lg hover:bg-neutral-800 transition-colors cursor-pointer disabled:opacity-60"
+                className="w-full py-3 px-4 text-sm font-semibold text-white dark:text-[#0A0A0B] bg-[#0A0A0B] dark:bg-white rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors cursor-pointer disabled:opacity-60"
               >
                 {loading
                   ? 'Verifying Code...'
@@ -826,7 +830,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
                   type="button"
                   disabled={loading || resendCooldown > 0}
                   onClick={() => void handleResendOtp()}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 hover:text-[#0A0A0B] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-[#0A0A0B] dark:hover:text-white disabled:opacity-50 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>
