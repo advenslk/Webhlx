@@ -1926,7 +1926,7 @@ apiRouter.get('/public/exchange-rates', async (req, res) => {
 // ==================================================
 
 apiRouter.get('/cloud/plans', (_req, res) => {
-  const plans = db.prepare('SELECT * FROM hosting_plans ORDER BY sort_order ASC').all();
+  const plans = db.prepare('SELECT * FROM hosting_plans WHERE available = 1 ORDER BY sort_order ASC').all();
   res.json({ plans });
 });
 

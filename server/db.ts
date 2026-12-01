@@ -420,6 +420,17 @@ function seedInitialData(): void {
     '24/7 Server Monitoring',
   ]);
 
+  const rustFeatures = JSON.stringify([
+    'Instant Server Setup',
+    'Rust Dedicated Server Support',
+    'Oxide / uMod Plugin Support',
+    'Custom Map & Seed Support',
+    'Automated Backups',
+    'DDoS Protection',
+    'Full Server Control Panel',
+    '24/7 Server Monitoring',
+  ]);
+
   const canonicalPlans: [
     string,
     string,
@@ -445,6 +456,15 @@ function seedInitialData(): void {
     ['plan_hxc_s32', 'HXC-S32', 'Minecraft', '800% CPU POWER', 32, 320, 'DDoS Protected', 13.43, 470, '7 Global Locations', minecraftFeatures, 1, 8],
     ['plan_hxc_s48', 'HXC-S48', 'Minecraft', '1000% CPU POWER', 48, 480, 'DDoS Protected', 20.15, 705, '7 Global Locations', minecraftFeatures, 1, 9],
     ['plan_hxc_s64', 'HXC-S64', 'Minecraft', '1200% CPU POWER', 64, 640, 'DDoS Protected', 25.19, 882, '7 Global Locations', minecraftFeatures, 1, 10],
+    ['plan_hxr_r04', 'HXR-R04', 'Rust', '200% CPU POWER', 4, 40, 'DDoS Protected', 2.5, 88, '7 Global Locations', rustFeatures, 1, 11],
+    ['plan_hxr_r06', 'HXR-R06', 'Rust', '250% CPU POWER', 6, 60, 'DDoS Protected', 3.5, 123, '7 Global Locations', rustFeatures, 1, 12],
+    ['plan_hxr_r08', 'HXR-R08', 'Rust', '300% CPU POWER', 8, 80, 'DDoS Protected', 4.5, 158, '7 Global Locations', rustFeatures, 1, 13],
+    ['plan_hxr_r12', 'HXR-R12', 'Rust', '400% CPU POWER', 12, 120, 'DDoS Protected', 6.5, 228, '7 Global Locations', rustFeatures, 1, 14],
+    ['plan_hxr_r16', 'HXR-R16', 'Rust', '500% CPU POWER', 16, 160, 'DDoS Protected', 8.5, 298, '7 Global Locations', rustFeatures, 1, 15],
+    ['plan_hxr_r24', 'HXR-R24', 'Rust', '600% CPU POWER', 24, 240, 'DDoS Protected', 12.5, 438, '7 Global Locations', rustFeatures, 1, 16],
+    ['plan_hxr_r32', 'HXR-R32', 'Rust', '800% CPU POWER', 32, 320, 'DDoS Protected', 16.5, 578, '7 Global Locations', rustFeatures, 1, 17],
+    ['plan_hxr_r48', 'HXR-R48', 'Rust', '1000% CPU POWER', 48, 480, 'DDoS Protected', 24.5, 858, '7 Global Locations', rustFeatures, 1, 18],
+    ['plan_hxr_r64', 'HXR-R64', 'Rust', '1200% CPU POWER', 64, 640, 'DDoS Protected', 32.5, 1138, '7 Global Locations', rustFeatures, 1, 19],
     [
       'plan_game_apex',
       'Game Node Multi-Engine',
@@ -458,37 +478,7 @@ function seedInitialData(): void {
       'Frankfurt · eu1.helzerx.cyou',
       JSON.stringify(['Rust, CS2, Palworld, ARK', 'One-Click Mod Manager', 'Automated Crash Recovery', 'Realtime Resource Telemetry']),
       1,
-      11,
-    ],
-    [
-      'plan_rust_wipe',
-      'Rust Wipe Node 12GB',
-      'Game Servers',
-      '400% Ryzen EPYC',
-      12,
-      80,
-      '10 Gbps Anycast DDoS',
-      8.99,
-      315,
-      '7 Global Locations',
-      JSON.stringify(['Oxide & uMod One-Click', 'Custom Map Seed & Procedural', 'Scheduled Wipe Automation', 'Anti-Flood Query Shield']),
-      1,
-      12,
-    ],
-    [
-      'plan_rust_zerg',
-      'Rust High-Pop 24GB',
-      'Game Servers',
-      '600% Ryzen EPYC',
-      24,
-      160,
-      '10 Gbps Anycast DDoS',
-      16.49,
-      575,
-      '7 Global Locations',
-      JSON.stringify(['300+ Player Map Ready', 'Oxide, Carbon & Custom Plugins', 'Hourly ZFS Rollback Snapshots', '24/7 Server Monitoring']),
-      1,
-      13,
+      20,
     ],
     [
       'plan_cs2_match',
@@ -503,7 +493,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['Source 2 Sub-Tick Ready', 'Workshop Maps & Metamod/CSSharp', 'GOTV & Demo Auto-Archive', 'Always-On Valve Anti-DDoS']),
       1,
-      14,
+      21,
     ],
     [
       'plan_cs2_hub',
@@ -518,7 +508,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['Retakes, Surf & 10-Man Scrim Ready', 'FastDL & Steam Workshop Sync', 'MySQL Stat & Skin DB Ready', 'Full SFTP & Console Access']),
       1,
-      15,
+      22,
     ],
     [
       'plan_palworld_guild',
@@ -533,7 +523,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['Up to 32 Co-Op Players', 'Automated Save Backup Loop', 'In-Panel World Ini Editor', 'Zero-Lag Base Tick Tuning']),
       1,
-      16,
+      23,
     ],
     [
       'plan_palworld_mega',
@@ -548,7 +538,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['High-Density Pal Base Support', 'Crash-Safe World Snapshots', 'Scheduled Restart Notifications', 'Full File & Mod Control']),
       1,
-      17,
+      24,
     ],
     [
       'plan_ark_cluster',
@@ -563,7 +553,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['Cross-ARK Travel Cluster Ready', 'CurseForge Mod Auto-Sync', 'Automated Dino Wipe & Backups', 'High-IOPS NVMe Map Loads']),
       1,
-      18,
+      25,
     ],
     [
       'plan_fivem_rp',
@@ -578,7 +568,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['txAdmin Web Panel Built-In', 'ESX / QBCore Framework Ready', 'MariaDB Database Included', 'Custom FiveM L7 DDoS Mitigation']),
       1,
-      19,
+      26,
     ],
     [
       'plan_lxc_compute',
@@ -593,7 +583,7 @@ function seedInitialData(): void {
       'Singapore · hx-nd-01-10',
       JSON.stringify(['Debian 12 / Ubuntu 24.04', 'ZFS NVMe Mirroring', 'Automated TLS Rotation', 'Snapshot Rollback']),
       1,
-      12,
+      27,
     ],
     [
       'plan_vps_dedicated',
@@ -608,7 +598,7 @@ function seedInitialData(): void {
       'Frankfurt · Singapore · US-East',
       JSON.stringify(['Full Kernel Isolation', 'IPv4 + /64 IPv6 Block', 'Custom ISO Mounting', '99.98% Availability SLA']),
       1,
-      13,
+      28,
     ],
     [
       'plan_vps_core',
@@ -623,7 +613,7 @@ function seedInitialData(): void {
       'Singapore · Frankfurt · US-East',
       JSON.stringify(['Root SSH Access', 'KVM Hardware Virtualization', 'IPv4 + /64 IPv6 Included', 'Automated ZFS Snapshots']),
       1,
-      14,
+      29,
     ],
     [
       'plan_vds_metal',
@@ -638,7 +628,7 @@ function seedInitialData(): void {
       'Singapore · Frankfurt',
       JSON.stringify(['Zero CPU Overselling', 'Dedicated Hardware Threads', 'BGP Anycast DDoS Protection', 'Proxmox / Custom OS ISO']),
       1,
-      15,
+      30,
     ],
     [
       'plan_web_starter',
@@ -653,7 +643,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['Automated Let’s Encrypt SSL', 'HTTP/3 & Brotli Edge Cache', 'Daily Offsite Snapshots', 'Node.js, PHP 8.3 & Static Apps']),
       1,
-      16,
+      31,
     ],
     [
       'plan_web_pro',
@@ -668,7 +658,7 @@ function seedInitialData(): void {
       '7 Global Locations',
       JSON.stringify(['Isolated Container Runtimes', 'Staging & Git Deploy Hooks', 'Managed MariaDB & Redis', 'WAF & Rate-Limit Shield']),
       1,
-      17,
+      32,
     ],
     [
       'plan_bot_lite',
@@ -683,7 +673,7 @@ function seedInitialData(): void {
       'Singapore · Germany · US',
       JSON.stringify(['24/7 Persistent Uptime', 'Node.js, Python, Go & Rust', 'Auto-Restart Process Supervisor', 'Git & Console Log Stream']),
       1,
-      18,
+      33,
     ],
     [
       'plan_bot_cluster',
@@ -698,7 +688,7 @@ function seedInitialData(): void {
       'Singapore · Germany · US',
       JSON.stringify(['Sharded Discord / Telegram Ready', 'Dedicated PostgreSQL / Redis Cache', 'Zero-Downtime Rollouts', 'Encrypted Secret Injection']),
       1,
-      19,
+      34,
     ],
     [
       'plan_storage_vault_500',
@@ -713,7 +703,7 @@ function seedInitialData(): void {
       'Singapore · Frankfurt',
       JSON.stringify(['S3-Compatible Object Endpoint', 'Automated Restic & Borg Backups', 'RAID-Z2 Parity Protection', 'Immutable Snapshot Lock']),
       1,
-      20,
+      35,
     ],
     [
       'plan_storage_vault_2tb',
@@ -728,7 +718,7 @@ function seedInitialData(): void {
       'Singapore · Frankfurt',
       JSON.stringify(['Multi-Region Offsite Replication', 'Cross-Node ZFS Send/Receive', 'AES-256 Encryption at Rest', 'Zero Egress Within HelzerX']),
       1,
-      21,
+      36,
     ],
     [
       'plan_managed_ops',
@@ -743,7 +733,7 @@ function seedInitialData(): void {
       'Singapore · Frankfurt · US-East',
       JSON.stringify(['24/7 Infrastructure Engineering', 'Zero-Downtime Patching & Hardening', 'Custom CI/CD & Container Orchestration', 'Dedicated Security Telemetry']),
       1,
-      22,
+      37,
     ],
     [
       'plan_early_access_8gb',
@@ -758,7 +748,7 @@ function seedInitialData(): void {
       'Singapore · sn1.helzerx.cyou',
       JSON.stringify(['Reserved for First 50 Eligible Users', 'Pre-Launch 01.01.2027 Allocation', 'Paper / Modded Ready', 'Verified Account Required']),
       1,
-      23,
+      38,
     ],
   ];
 
@@ -784,8 +774,8 @@ function seedInitialData(): void {
     upsertPlan.run(...p);
   }
 
-  // Safely retire legacy sample Minecraft plans if unreferenced
-  for (const legacyId of ['plan_mc_core', 'plan_mc_titan']) {
+  // Safely retire legacy sample plans if unreferenced
+  for (const legacyId of ['plan_mc_core', 'plan_mc_titan', 'plan_rust_wipe', 'plan_rust_zerg']) {
     const refCount = (
       db.prepare('SELECT COUNT(*) as c FROM cloud_servers WHERE plan_id = ?').get(legacyId) as { c: number }
     ).c;

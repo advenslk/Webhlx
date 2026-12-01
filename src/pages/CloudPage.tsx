@@ -65,7 +65,7 @@ const GLOBAL_LOCATIONS = [
   { code: 'AU', name: 'Australia' },
 ] as const;
 
-const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Game Servers']);
+const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Rust', 'Game Servers']);
 
 const MINECRAFT_PLAN_BANNERS: Record<string, string> = {
   plan_hxc_m02: '/assets/aistudio/IMG_20260927_175937_67d13984.JPG',
@@ -280,15 +280,15 @@ const CLOUD_SERVICE_CATEGORIES: CloudServiceCategoryCard[] = [
       {
         id: 'rust',
         title: 'Rust',
-        subtitle: 'Oxide · uMod · Carbon',
+        subtitle: 'Oxide · uMod · Custom Maps',
         description:
-          'High-frequency single-thread Ryzen EPYC cores engineered for large procedural maps, 300+ players, and scheduled wipes.',
-        specLine: 'Anycast Anti-Flood · Auto Wipe',
+          'Dedicated HXR tiers built for Rust communities with high-frequency CPU resources, NVMe storage, and 7 global server locations.',
+        specLine: '200%–1200% CPU · Instant Setup',
         imageSrc: gameBannerRustImg,
         imageAlt: 'Rust industrial dome monument survival server hosting banner',
         imagePosition: 'object-center',
         icon: <Flame className="w-5 h-5" />,
-        matchesPlan: (p) => p.id.startsWith('plan_rust_') || p.id === 'plan_game_apex',
+        matchesPlan: (p) => p.category === 'Rust' || p.id.startsWith('plan_hxr_r'),
       },
       {
         id: 'cs2',
@@ -625,6 +625,9 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
     activeServiceCategory === 'all' ||
     (activeServiceCategory === 'game' &&
       (activeSubServiceId === 'minecraft' || activeSubServiceId === 'all'));
+
+  const showRustSpecs =
+    activeServiceCategory === 'game' && activeSubServiceId === 'rust';
 
   return (
     <div className="bg-[#F4F4F5] dark:bg-[#09090B] text-[#0A0A0B] dark:text-[#F4F4F5]">
@@ -1259,10 +1262,14 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                       features = [];
                     }
                     const isMinecraftPlan = plan.category === 'Minecraft';
+                    const isRustPlan = plan.category === 'Rust';
                     const bannerSrc =
                       MINECRAFT_PLAN_BANNERS[plan.id] || MINECRAFT_PLAN_BANNERS[plan.name];
-                    const displayCategory =
-                      isMinecraftPlan ? 'Game Servers · Minecraft' : plan.category;
+                    const displayCategory = isMinecraftPlan
+                      ? 'Game Servers · Minecraft'
+                      : isRustPlan
+                        ? 'Game Servers · Rust'
+                        : plan.category;
                     return (
                       <div key={plan.id} className="relative group/mc-card h-full">
                         {isMinecraftPlan && <HangingSaleTag />}
@@ -1523,6 +1530,225 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           Before purchasing, please review our published service policies:
                         </p>
                         <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs font-semibold">
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('terms')}
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
+                          >
+                            Terms of Service →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('privacy')}
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
+                          >
+                            Privacy Policy →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('sla')}
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
+                          >
+                            Refund Policy →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('terms')}
+                            className="text-left text-[#0A0A0B] dark:text-white hover:underline cursor-pointer"
+                          >
+                            Service Agreement →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </Surface3D>
+              </div>
+            </div>
+          )}
+
+          {showRustSpecs && (
+            <div className="mt-12 space-y-6">
+              <Surface3D intensity={6}>
+                <div className="p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                      Included With Every Rust Plan
+                    </div>
+                    <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                      Instant setup, high-speed NVMe storage, DDoS protection, Rust Dedicated Server
+                      support, Oxide / uMod plugin support, automated backups, full server control,
+                      and 24/7 monitoring &amp; support.
+                    </p>
+                  </div>
+                  <div className="text-xs font-semibold text-[#0A0A0B] dark:text-white whitespace-nowrap shrink-0">
+                    © 2026 HelzerX Cloud (Pvt) Ltd.
+                  </div>
+                </div>
+              </Surface3D>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
+                        Reliable Rust Infrastructure
+                      </h3>
+                      <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                        Built for Rust communities with high-performance infrastructure, optimized
+                        server resources, and reliable network connectivity.
+                      </p>
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4 text-xs text-neutral-700 dark:text-neutral-300">
+                        {[
+                          'High-Performance NVMe Storage',
+                          'High-Frequency CPU Resources',
+                          'Multiple Global Locations',
+                          'Network Monitoring',
+                          'Resource Isolation',
+                          'Rust Server Optimization',
+                        ].map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
+                        Global Server Locations
+                      </h3>
+                      <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                        Choose the location closest to your players for better latency. Click a
+                        region below to set your preferred deployment node.
+                      </p>
+                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4">
+                        {GLOBAL_LOCATIONS.map((loc) => {
+                          const active = selectedLocation === loc.name;
+                          return (
+                            <button
+                              key={loc.code}
+                              type="button"
+                              onClick={() => setSelectedLocation(loc.name)}
+                              className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] border-[#0A0A0B] dark:border-white'
+                                  : 'bg-[#F8F8FA] dark:bg-[#1A1A22] text-[#0A0A0B] dark:text-[#F4F4F5] border-black/[0.08] dark:border-white/[0.1] hover:border-black/25 dark:hover:border-white/30'
+                              }`}
+                            >
+                              <span className="truncate">{loc.name}</span>
+                              <span
+                                className={`tabular-nums font-semibold ml-2 ${
+                                  active ? 'text-neutral-300 dark:text-neutral-600' : 'text-neutral-500 dark:text-neutral-400'
+                                }`}
+                              >
+                                {loc.code}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
+                        Transparent Resources
+                      </h3>
+                      <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                        Know exactly what you&apos;re getting before you purchase.
+                      </p>
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4 text-xs text-neutral-700 dark:text-neutral-300">
+                        {[
+                          'Clearly Listed RAM & CPU Resources',
+                          'Clearly Listed NVMe Storage',
+                          'Transparent Resource Allocation',
+                          'Processor-Based Pricing',
+                          'No Hidden Setup Fees',
+                          'Clear Pricing Before Purchase',
+                        ].map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8}>
+                  <article className="p-7 h-full flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Customer Protection</h3>
+                      <ul className="mt-4 space-y-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4 text-xs text-neutral-700 dark:text-neutral-300">
+                        {[
+                          'Secure Payment Processing',
+                          'Clear Pricing',
+                          'No Hidden Fees',
+                          'Easy Plan Upgrades',
+                          'Clearly Defined Refund Policy',
+                          'Transparent Renewal Pricing',
+                          'Dedicated Customer Support',
+                        ].map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Surface3D>
+
+                <Surface3D intensity={8} className="lg:col-span-2">
+                  <article className="p-7 h-full flex flex-col justify-between gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
+                          Built for Rust Communities
+                        </h3>
+                        <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                          HelzerX Cloud provides reliable Rust game server hosting for survival
+                          communities, competitive players, and server owners.
+                        </p>
+                        <ul className="mt-4 space-y-2 border-t border-black/[0.06] dark:border-white/[0.08] pt-4 text-xs text-neutral-700 dark:text-neutral-300">
+                          {[
+                            'Vanilla & Modded Rust Servers',
+                            'Custom Maps & World Sizes',
+                            'Oxide / uMod Plugin Support',
+                            'Flexible Server Configuration',
+                            'Reliable Performance for Growing Communities',
+                          ].map((item) => (
+                            <li key={item} className="flex items-center gap-2">
+                              <Check className="w-3.5 h-3.5 text-[#0A0A0B] dark:text-white shrink-0" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="border-t md:border-t-0 md:border-l border-black/[0.08] dark:border-white/[0.1] pt-4 md:pt-0 md:pl-6">
+                        <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">
+                          Important Information
+                        </h3>
+                        <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                          Rust servers require significant CPU and memory resources. The 4GB plan
+                          is intended for small or lightweight servers. For larger maps, more
+                          players, or modded servers, we recommend 8GB RAM or higher.
+                        </p>
+                        <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+                          Before purchasing, please review our published service policies:
+                        </p>
+                        <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs font-semibold">
                           <button
                             type="button"
                             onClick={() => onNavigate('terms')}

@@ -23,7 +23,7 @@ interface PricingPageProps {
   onNavigate: (route: PageRoute) => void;
 }
 
-const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Game Servers']);
+const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Rust', 'Game Servers']);
 
 export function PricingPage({ onNavigate }: PricingPageProps) {
   const { formatPrice } = useAppContext();
@@ -31,7 +31,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   const [loading, setLoading] = useState(true);
   const [billing, setBilling] = useState<'monthly' | 'annual'>('monthly');
   const [categoryFilter, setCategoryFilter] = useState<string>('Game Servers');
-  const [gameSubFilter, setGameSubFilter] = useState<'Minecraft' | 'Multi-Engine' | 'All'>('Minecraft');
+  const [gameSubFilter, setGameSubFilter] = useState<'Minecraft' | 'Rust' | 'Multi-Engine' | 'All'>('Minecraft');
 
   useEffect(() => {
     let active = true;
@@ -57,6 +57,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
     if (categoryFilter === 'All') return true;
     if (categoryFilter === 'Game Servers') {
       if (gameSubFilter === 'Minecraft') return p.category === 'Minecraft';
+      if (gameSubFilter === 'Rust') return p.category === 'Rust';
       if (gameSubFilter === 'Multi-Engine') return p.category === 'Game Servers';
       return GAME_SERVER_CATEGORIES.has(p.category);
     }
@@ -149,7 +150,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               <h2 className="mt-1.5 text-2xl md:text-3xl font-extrabold text-[#0A0A0B] dark:text-[#F4F4F5] tracking-tight">
                 {categoryFilter === 'Game Servers' && gameSubFilter === 'Minecraft'
                   ? 'Minecraft Server Hosting Plans'
-                  : 'Infrastructure & Game Hosting Tiers'}
+                  : categoryFilter === 'Game Servers' && gameSubFilter === 'Rust'
+                    ? 'Rust Game Server Hosting Plans'
+                    : 'Infrastructure & Game Hosting Tiers'}
               </h2>
             </div>
             <div className="flex flex-col sm:items-end gap-2">
@@ -174,6 +177,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   {(
                     [
                       ['Minecraft', 'Minecraft'],
+                      ['Rust', 'Rust'],
                       ['Multi-Engine', 'Multi-Engine'],
                       ['All', 'All Game Servers'],
                     ] as const
@@ -223,7 +227,11 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     ? Math.round(plan.price_monthly_usd * 0.85 * 100) / 100
                     : plan.price_monthly_usd;
                 const displayCategory =
-                  plan.category === 'Minecraft' ? 'Game Servers · Minecraft' : plan.category;
+                  plan.category === 'Minecraft'
+                    ? 'Game Servers · Minecraft'
+                    : plan.category === 'Rust'
+                      ? 'Game Servers · Rust'
+                      : plan.category;
 
                 return (
                   <Surface3D key={plan.id} intensity={12} delay={Math.min(idx, 6) * 0.04}>
