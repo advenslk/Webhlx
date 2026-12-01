@@ -67,7 +67,7 @@ const GLOBAL_LOCATIONS = [
 
 const GAME_SERVER_CATEGORIES = new Set(['Minecraft', 'Rust', 'Game Servers']);
 
-const MINECRAFT_PLAN_BANNERS: Record<string, string> = {
+const PLAN_BANNERS: Record<string, string> = {
   plan_hxc_m02: '/assets/aistudio/IMG_20260927_175937_67d13984.JPG',
   'HXC-M02': '/assets/aistudio/IMG_20260927_175937_67d13984.JPG',
   plan_hxc_s04: '/assets/aistudio/HXC-S04_8802cc84.png',
@@ -88,6 +88,24 @@ const MINECRAFT_PLAN_BANNERS: Record<string, string> = {
   'HXC-S48': '/assets/aistudio/IMG_20260927_175744_1c09e9c8.JPG',
   plan_hxc_s64: '/assets/aistudio/IMG_20260927_175918_5ab55b42.JPG',
   'HXC-S64': '/assets/aistudio/IMG_20260927_175918_5ab55b42.JPG',
+  plan_hxr_r04: '/assets/aistudio/HXR-R04_e44ac6a5.png',
+  'HXR-R04': '/assets/aistudio/HXR-R04_e44ac6a5.png',
+  plan_hxr_r06: '/assets/aistudio/HXR-R06_add43c84.png',
+  'HXR-R06': '/assets/aistudio/HXR-R06_add43c84.png',
+  plan_hxr_r08: '/assets/aistudio/HXR-R08_2de2aefd.png',
+  'HXR-R08': '/assets/aistudio/HXR-R08_2de2aefd.png',
+  plan_hxr_r12: '/assets/aistudio/HXR-R12_62e02296.png',
+  'HXR-R12': '/assets/aistudio/HXR-R12_62e02296.png',
+  plan_hxr_r16: '/assets/aistudio/HXR-R16_43a56393.png',
+  'HXR-R16': '/assets/aistudio/HXR-R16_43a56393.png',
+  plan_hxr_r24: '/assets/aistudio/HXR-R24_8faaafd2.png',
+  'HXR-R24': '/assets/aistudio/HXR-R24_8faaafd2.png',
+  plan_hxr_r32: '/assets/aistudio/HXR-R32_74c73e39.png',
+  'HXR-R32': '/assets/aistudio/HXR-R32_74c73e39.png',
+  plan_hxr_r48: '/assets/aistudio/HXR-R48_84ae3d32.png',
+  'HXR-R48': '/assets/aistudio/HXR-R48_84ae3d32.png',
+  plan_hxr_r64: '/assets/aistudio/HXR-R64_c8ae423a.png',
+  'HXR-R64': '/assets/aistudio/HXR-R64_c8ae423a.png',
 };
 
 function HangingSaleTag() {
@@ -1263,8 +1281,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                     }
                     const isMinecraftPlan = plan.category === 'Minecraft';
                     const isRustPlan = plan.category === 'Rust';
-                    const bannerSrc =
-                      MINECRAFT_PLAN_BANNERS[plan.id] || MINECRAFT_PLAN_BANNERS[plan.name];
+                    const bannerSrc = PLAN_BANNERS[plan.id] || PLAN_BANNERS[plan.name];
                     const displayCategory = isMinecraftPlan
                       ? 'Game Servers · Minecraft'
                       : isRustPlan
@@ -1281,10 +1298,14 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                         >
                           <article className="h-full flex flex-col">
                             {bannerSrc && (
-                              <div className="relative h-44 sm:h-48 w-full overflow-hidden border-b border-black/[0.08] dark:border-white/[0.1] bg-[#141418] shrink-0">
+                              <div
+                                className={`relative w-full overflow-hidden border-b border-black/[0.08] dark:border-white/[0.1] bg-[#141418] shrink-0 ${
+                                  isRustPlan ? 'aspect-[12/5]' : 'h-44 sm:h-48'
+                                }`}
+                              >
                                 <img
                                   src={bannerSrc}
-                                  alt={`${plan.name} Minecraft Server Hosting Banner`}
+                                  alt={`${plan.name} ${isRustPlan ? 'Rust' : 'Minecraft'} Server Hosting Banner`}
                                   loading="lazy"
                                   decoding="async"
                                   referrerPolicy="no-referrer"
