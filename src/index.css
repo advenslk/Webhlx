@@ -299,6 +299,25 @@
   }
 }
 
+@keyframes helzerxTagSway {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.helzerx-hanging-tag {
+  transform-origin: 50% 8%;
+  animation: helzerxTagSway 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.group\/mc-card:hover .helzerx-hanging-tag {
+  animation-duration: 2.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .helzerx-perspective-frame,
   .helzerx-perspective-frame:hover,
@@ -308,7 +327,8 @@
   }
   .helzerx-shimmer,
   .helzerx-marquee-track-right,
-  .helzerx-marquee-track-left {
+  .helzerx-marquee-track-left,
+  .helzerx-hanging-tag {
     animation: none;
   }
 }
