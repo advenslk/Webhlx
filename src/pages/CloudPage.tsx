@@ -763,9 +763,13 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
           {/* Infrastructure Pillars + Regions (Elevated 3D Staggered Cards) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             <Surface3D intensity={12} delay={0}>
-              <article className="p-6 h-full flex flex-col justify-between">
+              <button
+                type="button"
+                onClick={() => selectServiceCategory('game', 'minecraft')}
+                className="group w-full p-6 h-full text-left flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white rounded-[22px]"
+              >
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15 transition-transform duration-300 group-hover:scale-105">
                     <Server className="w-5 h-5 text-white" />
                   </div>
                   <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Minecraft Hosting</h3>
@@ -773,12 +777,16 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Paper, Purpur, Forge, and Velocity proxy nodes tuned for stable 20.0 TPS under load.
                 </p>
-              </article>
+              </button>
             </Surface3D>
             <Surface3D intensity={12} delay={0.05}>
-              <article className="p-6 h-full flex flex-col justify-between">
+              <button
+                type="button"
+                onClick={() => selectServiceCategory('vps')}
+                className="group w-full p-6 h-full text-left flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white rounded-[22px]"
+              >
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15 transition-transform duration-300 group-hover:scale-105">
                     <Cloud className="w-5 h-5 text-white" />
                   </div>
                   <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Proxmox LXC &amp; VPS</h3>
@@ -786,12 +794,16 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Root SSH Debian &amp; Ubuntu containers backed by ECC DDR5 and mirrored ZFS NVMe pools.
                 </p>
-              </article>
+              </button>
             </Surface3D>
             <Surface3D intensity={12} delay={0.1}>
-              <article className="p-6 h-full flex flex-col justify-between">
+              <button
+                type="button"
+                onClick={() => selectServiceCategory('managed')}
+                className="group w-full p-6 h-full text-left flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white rounded-[22px]"
+              >
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15 transition-transform duration-300 group-hover:scale-105">
                     <Shield className="w-5 h-5 text-white" />
                   </div>
                   <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Server Management</h3>
@@ -799,12 +811,16 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Automated snapshot scheduling, firewall hardening, and 24/7 engineering escalation.
                 </p>
-              </article>
+              </button>
             </Surface3D>
             <Surface3D intensity={12} delay={0.15}>
-              <article className="p-6 h-full flex flex-col justify-between">
+              <button
+                type="button"
+                onClick={() => selectServiceCategory('all')}
+                className="group w-full p-6 h-full text-left flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white rounded-[22px]"
+              >
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15">
+                  <div className="w-11 h-11 rounded-2xl bg-[#111114] flex items-center justify-center shadow-[0_12px_24px_rgba(10,10,14,0.28)] border border-white/10 dark:border-white/15 transition-transform duration-300 group-hover:scale-105">
                     <Globe className="w-5 h-5 text-white" />
                   </div>
                   <h3 className="mt-5 text-base font-bold text-[#0A0A0B] dark:text-[#F4F4F5]">Global Server Locations</h3>
@@ -812,7 +828,7 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                 <p className="mt-2.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Singapore (sn1.helzerx.cyou), Frankfurt EU, and US-East anycast routing.
                 </p>
-              </article>
+              </button>
             </Surface3D>
           </div>
         </div>
@@ -856,10 +872,17 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                       : null;
 
                   return (
-                    <button
+                    <article
                       key={category.key}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       onClick={() => selectServiceCategory(category.key)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          selectServiceCategory(category.key);
+                        }
+                      }}
                       className="group relative aspect-[4/3] min-h-[290px] w-full rounded-[22px] overflow-hidden text-left bg-[#111114] border border-black/[0.1] dark:border-white/[0.12] shadow-[0_20px_48px_-18px_rgba(10,10,14,0.34)] dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.8)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-black/30 dark:hover:border-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white cursor-pointer"
                     >
                       <img
@@ -918,18 +941,25 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                             {category.description}
                           </p>
 
-                          <div className="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3 text-xs font-semibold text-white">
-                            <span className="text-neutral-300 font-medium truncate">
+                          <div className="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3">
+                            <span className="text-xs text-neutral-300 font-medium truncate">
                               {category.specLine}
                             </span>
-                            <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                selectServiceCategory(category.key);
+                              }}
+                              className="helzerx-btn-3d-light mb-0.5 px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
+                            >
                               <span>Explore Plans</span>
                               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                            </span>
+                            </button>
                           </div>
                         </div>
                       </div>
-                    </button>
+                    </article>
                   );
                 })}
               </div>
@@ -990,10 +1020,17 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
 
                   if (sub.imageSrc) {
                     return (
-                      <button
+                      <article
                         key={sub.id}
-                        type="button"
+                        role="button"
+                        tabIndex={0}
                         onClick={() => selectSubService(sub.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectSubService(sub.id);
+                          }
+                        }}
                         className="group relative aspect-[4/3] min-h-[290px] w-full rounded-[22px] overflow-hidden text-left bg-[#111114] border border-black/[0.1] dark:border-white/[0.12] shadow-[0_20px_48px_-18px_rgba(10,10,14,0.34)] dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.8)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-black/30 dark:hover:border-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white cursor-pointer"
                       >
                         <div
@@ -1056,26 +1093,40 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                               {sub.description}
                             </p>
 
-                            <div className="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3 text-xs font-semibold text-white">
-                              <span className="text-neutral-300 font-medium truncate">
+                            <div className="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-3">
+                              <span className="text-xs text-neutral-300 font-medium truncate">
                                 {sub.specLine}
                               </span>
-                              <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  selectSubService(sub.id);
+                                }}
+                                className="helzerx-btn-3d-light mb-0.5 px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
+                              >
                                 <span>View Plans</span>
                                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                              </span>
+                              </button>
                             </div>
                           </div>
                         </div>
-                      </button>
+                      </article>
                     );
                   }
 
                   return (
                     <Surface3D key={sub.id} intensity={14} delay={idx * 0.05}>
-                      <button
-                        type="button"
+                      <article
+                        role="button"
+                        tabIndex={0}
                         onClick={() => selectSubService(sub.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectSubService(sub.id);
+                          }
+                        }}
                         className="group w-full h-full p-7 text-left flex flex-col justify-between cursor-pointer focus-visible:outline-none"
                       >
                         <div>
@@ -1117,16 +1168,23 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                           </p>
                         </div>
 
-                        <div className="mt-6 pt-4 border-t border-black/[0.08] dark:border-white/[0.1] flex items-center justify-between gap-3 text-xs font-semibold text-[#0A0A0B] dark:text-white">
-                          <span className="text-neutral-500 dark:text-neutral-400 font-medium truncate">
+                        <div className="mt-6 pt-4 border-t border-black/[0.08] dark:border-white/[0.1] flex items-center justify-between gap-3">
+                          <span className="text-xs text-neutral-500 dark:text-neutral-400 font-medium truncate">
                             {sub.specLine}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              selectSubService(sub.id);
+                            }}
+                            className="helzerx-btn-3d mb-0.5 px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
+                          >
                             <span>View Plans</span>
                             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                          </span>
+                          </button>
                         </div>
-                      </button>
+                      </article>
                     </Surface3D>
                   );
                 })}
@@ -1280,9 +1338,10 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                                   setSelectedPlanId(plan.id);
                                   onNavigate(user ? 'dashboard' : 'auth');
                                 }}
-                                className="mt-6 w-full py-2.5 px-4 text-xs font-bold rounded-xl transition-colors cursor-pointer bg-[#0A0A0B] dark:bg-white text-white dark:text-[#0A0A0B] hover:bg-neutral-800 dark:hover:bg-neutral-200"
+                                className="group/buy helzerx-btn-3d mt-7 mb-1.5 w-full py-3 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-xs font-extrabold tracking-wide cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0A0A0B] dark:focus-visible:ring-white"
                               >
-                                {`Buy ${plan.name}`}
+                                <span>{`Buy ${plan.name}`}</span>
+                                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/buy:translate-x-1" />
                               </button>
                             </div>
                           </article>
