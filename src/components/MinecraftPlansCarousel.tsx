@@ -102,9 +102,9 @@ export function MinecraftPlansCarousel({
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-50 scale-[1.03]"
+          className="w-full h-full object-cover object-center opacity-80 scale-[1.02]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07090B]/82 via-[#090B0E]/68 to-[#060709]/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07090B]/68 via-[#090B0E]/34 to-[#060709]/82" />
         <div
           className="absolute inset-0"
           style={{
@@ -115,18 +115,18 @@ export function MinecraftPlansCarousel({
       </div>
 
       {/* Showcase top bar */}
-      <div className="relative z-20 px-6 pt-7 sm:px-9 sm:pt-9 flex flex-col md:flex-row md:items-start justify-between gap-6">
+      <div className="relative z-20 px-6 pt-7 sm:px-9 sm:pt-9 flex flex-col md:flex-row md:items-start justify-between gap-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
         <div className="space-y-1.5 max-w-xl">
           <div className="text-xs font-semibold tracking-wide text-amber-300">
             Minecraft hosting
           </div>
           <h3 className="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold tracking-tight leading-[1.08] text-white">
-            Dive into <span className="text-amber-300">Minecraft.</span>
+            Power Your <span className="text-amber-300">Minecraft.</span>
           </h3>
-          <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-            Dedicated HXC plans from 2 GB to 64 GB RAM. Swipe or click arrows to browse.
+          <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
+            High-clock HXC servers from 2 GB to 64 GB RAM, tuned for lag-free survival and modpacks.
           </p>
-          <div className="pt-2 text-xs font-semibold tabular-nums text-neutral-400">
+          <div className="pt-2 text-xs font-semibold tabular-nums text-neutral-300">
             <span className="text-white font-bold">{activeIndex + 1}</span>
             <span className="mx-1">/</span>
             <span>{plans.length}</span>
@@ -136,12 +136,12 @@ export function MinecraftPlansCarousel({
         <div className="flex md:flex-col items-center md:items-end justify-between gap-4 shrink-0">
           {lowestPrice > 0 && (
             <div className="text-left md:text-right">
-              <div className="text-[11px] font-medium text-neutral-300">Starting at</div>
+              <div className="text-[11px] font-medium text-neutral-200">Starting at</div>
               <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
                 <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                   {formatPrice(lowestPrice)}
                 </span>
-                <span className="text-xs text-neutral-300">/ month</span>
+                <span className="text-xs text-neutral-200">/ month</span>
               </div>
             </div>
           )}
