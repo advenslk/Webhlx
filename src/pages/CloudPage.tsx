@@ -25,7 +25,11 @@ import { ReactNode, useEffect, useId, useState } from 'react';
 import gameBannerRustImg from '../assets/images/game_banner_rust_1795968779349.jpg';
 import managedServicesImg from '../assets/images/cloud_managed_services_1795952760500.jpg';
 import { DivisionBanner3D } from '../components/DivisionBanner3D';
-import { MinecraftPlansCarousel } from '../components/MinecraftPlansCarousel';
+import {
+  DEFAULT_GAME_SHOWCASE_THEME,
+  GamePlansCarousel,
+  GameShowcaseTheme,
+} from '../components/MinecraftPlansCarousel';
 import { Surface3D } from '../components/Surface3D';
 import { useAppContext } from '../context/AppContext';
 import { apiRequest } from '../lib/api';
@@ -107,6 +111,130 @@ const PLAN_BANNERS: Record<string, string> = {
   'HXR-R48': '/assets/aistudio/HXR-R48_84ae3d32.png',
   plan_hxr_r64: '/assets/aistudio/HXR-R64_c8ae423a.png',
   'HXR-R64': '/assets/aistudio/HXR-R64_c8ae423a.png',
+};
+
+const GAME_SHOWCASE_THEMES: Record<string, GameShowcaseTheme> = {
+  minecraft: DEFAULT_GAME_SHOWCASE_THEME,
+  rust: {
+    ariaLabel: 'Rust game server hosting plan showcase',
+    eyebrow: 'Rust hosting',
+    headlinePrefix: 'Dominate Every',
+    headlineHighlight: 'Rust Wipe.',
+    subtitle:
+      'High-frequency HXR tiers from 4 GB to 64 GB RAM with Oxide, uMod, and 7 global server locations.',
+    backdropSrc: gameBannerRustImg,
+    backdropPosition: 'object-center',
+    fallbackGradient: 'from-[#2A140B] via-[#120C0A] to-[#08080A]',
+    radialGlow:
+      'radial-gradient(62% 52% at 22% 18%, rgba(249, 115, 22, 0.16) 0%, transparent 72%)',
+    accentTextClass: 'text-orange-300',
+    accentBgClass: 'bg-orange-400',
+    accentHoverTextClass: 'hover:text-orange-200',
+    ringFocusClass: 'focus-visible:ring-orange-300',
+    prevAriaLabel: 'Previous Rust plan',
+    nextAriaLabel: 'Next Rust plan',
+    tablistAriaLabel: 'Select Rust tier',
+  },
+  cs2: {
+    ariaLabel: 'Counter-Strike 2 server hosting plan showcase',
+    eyebrow: 'Counter-Strike 2 hosting',
+    headlinePrefix: 'Sub-Tick Ready',
+    headlineHighlight: 'CS2 Nodes.',
+    subtitle:
+      'Low-jitter Source 2 match and community servers with Workshop sync, Metamod, and Valve Anti-DDoS.',
+    backdropSrc: '/assets/aistudio/378f6a0e-200b-42fa-ae04-c44d14e87e3e_b5939610.jpeg',
+    backdropPosition: 'object-[center_18%]',
+    fallbackGradient: 'from-[#0E1B2A] via-[#0B1017] to-[#08090C]',
+    radialGlow:
+      'radial-gradient(62% 52% at 22% 18%, rgba(56, 189, 248, 0.15) 0%, transparent 72%)',
+    accentTextClass: 'text-sky-300',
+    accentBgClass: 'bg-sky-300',
+    accentHoverTextClass: 'hover:text-sky-200',
+    ringFocusClass: 'focus-visible:ring-sky-300',
+    prevAriaLabel: 'Previous Counter-Strike 2 plan',
+    nextAriaLabel: 'Next Counter-Strike 2 plan',
+    tablistAriaLabel: 'Select Counter-Strike 2 tier',
+  },
+  palworld: {
+    ariaLabel: 'Palworld server hosting plan showcase',
+    eyebrow: 'Palworld hosting',
+    headlinePrefix: 'Co-Op Worlds for',
+    headlineHighlight: 'Palworld.',
+    subtitle:
+      'Crash-safe dedicated guild worlds up to 32 players with automated save loops and smooth base tick rates.',
+    backdropSrc: '/assets/aistudio/87d2213d-fd17-472f-a460-cd5be05b5fc7_2d22cc80.jpeg',
+    backdropPosition: 'object-[center_28%]',
+    fallbackGradient: 'from-[#0D211B] via-[#0A1110] to-[#070909]',
+    radialGlow:
+      'radial-gradient(62% 52% at 22% 18%, rgba(52, 211, 153, 0.15) 0%, transparent 72%)',
+    accentTextClass: 'text-emerald-300',
+    accentBgClass: 'bg-emerald-300',
+    accentHoverTextClass: 'hover:text-emerald-200',
+    ringFocusClass: 'focus-visible:ring-emerald-300',
+    prevAriaLabel: 'Previous Palworld plan',
+    nextAriaLabel: 'Next Palworld plan',
+    tablistAriaLabel: 'Select Palworld tier',
+  },
+  ark: {
+    ariaLabel: 'ARK Survival Ascended server hosting plan showcase',
+    eyebrow: 'ARK: Survival Ascended',
+    headlinePrefix: 'Cluster Worlds for',
+    headlineHighlight: 'ARK.',
+    subtitle:
+      'High-IOPS NVMe game clusters built for Cross-ARK travel, CurseForge mod sync, and fast world saves.',
+    backdropSrc: '/assets/aistudio/e6c3e645-60c9-46e2-a762-c2a7f909743d_bc7e4667.jpeg',
+    backdropPosition: 'object-[center_35%]',
+    fallbackGradient: 'from-[#0E2226] via-[#0B1114] to-[#07090B]',
+    radialGlow:
+      'radial-gradient(62% 52% at 22% 18%, rgba(45, 212, 191, 0.15) 0%, transparent 72%)',
+    accentTextClass: 'text-teal-300',
+    accentBgClass: 'bg-teal-300',
+    accentHoverTextClass: 'hover:text-teal-200',
+    ringFocusClass: 'focus-visible:ring-teal-300',
+    prevAriaLabel: 'Previous ARK plan',
+    nextAriaLabel: 'Next ARK plan',
+    tablistAriaLabel: 'Select ARK tier',
+  },
+  fivem: {
+    ariaLabel: 'FiveM GTA V server hosting plan showcase',
+    eyebrow: 'FiveM / GTA V hosting',
+    headlinePrefix: 'Roleplay Cities on',
+    headlineHighlight: 'FiveM.',
+    subtitle:
+      'Dedicated RP servers with txAdmin built in, MariaDB databases, and specialized Layer-7 shielding.',
+    backdropSrc: '/assets/aistudio/IMG_20261201_072848_14058af2.JPG',
+    backdropPosition: 'object-[center_18%]',
+    fallbackGradient: 'from-[#26111B] via-[#110B10] to-[#080709]',
+    radialGlow:
+      'radial-gradient(62% 52% at 22% 18%, rgba(251, 113, 133, 0.16) 0%, transparent 72%)',
+    accentTextClass: 'text-rose-300',
+    accentBgClass: 'bg-rose-300',
+    accentHoverTextClass: 'hover:text-rose-200',
+    ringFocusClass: 'focus-visible:ring-rose-300',
+    prevAriaLabel: 'Previous FiveM plan',
+    nextAriaLabel: 'Next FiveM plan',
+    tablistAriaLabel: 'Select FiveM tier',
+  },
+  all: {
+    ariaLabel: 'All game server hosting plan showcase',
+    eyebrow: 'Game server hosting',
+    headlinePrefix: 'Explore All',
+    headlineHighlight: 'Game Tiers.',
+    subtitle:
+      'Browse Minecraft, Rust, Counter-Strike 2, Palworld, ARK, and FiveM server tiers with instant setup.',
+    backdropSrc: '/assets/aistudio/images__8__c06d2807.jpeg',
+    backdropPosition: 'object-center',
+    fallbackGradient: 'from-[#172116] via-[#0B0E11] to-[#080A0C]',
+    radialGlow:
+      'radial-gradient(62% 52% at 22% 18%, rgba(245, 180, 62, 0.14) 0%, transparent 72%)',
+    accentTextClass: 'text-amber-300',
+    accentBgClass: 'bg-amber-300',
+    accentHoverTextClass: 'hover:text-amber-200',
+    ringFocusClass: 'focus-visible:ring-amber-300',
+    prevAriaLabel: 'Previous game plan',
+    nextAriaLabel: 'Next game plan',
+    tablistAriaLabel: 'Select game server tier',
+  },
 };
 
 function HangingSaleTag() {
@@ -1271,11 +1399,16 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                   <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
                   <span>Loading compute tiers...</span>
                 </div>
-              ) : activeServiceCategory === 'game' && activeSubServiceId === 'minecraft' ? (
-                <MinecraftPlansCarousel
+              ) : activeServiceCategory === 'game' ? (
+                <GamePlansCarousel
+                  key={activeSubServiceId || 'all'}
                   plans={visiblePlans}
                   planBanners={PLAN_BANNERS}
                   formatPrice={formatPrice}
+                  theme={
+                    GAME_SHOWCASE_THEMES[activeSubServiceId || 'all'] ||
+                    GAME_SHOWCASE_THEMES.all
+                  }
                   onBuyPlan={(planId) => {
                     setSelectedPlanId(planId);
                     onNavigate(user ? 'dashboard' : 'auth');

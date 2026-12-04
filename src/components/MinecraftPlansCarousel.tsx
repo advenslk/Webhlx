@@ -17,23 +17,65 @@ export interface ShowcasePlanItem {
   features_json: string;
 }
 
-interface MinecraftPlansCarouselProps {
+export interface GameShowcaseTheme {
+  ariaLabel: string;
+  eyebrow: string;
+  headlinePrefix: string;
+  headlineHighlight: string;
+  subtitle: string;
+  backdropSrc: string;
+  backdropPosition?: string;
+  fallbackGradient: string;
+  radialGlow: string;
+  accentTextClass: string;
+  accentBgClass: string;
+  accentHoverTextClass: string;
+  ringFocusClass: string;
+  prevAriaLabel: string;
+  nextAriaLabel: string;
+  tablistAriaLabel: string;
+}
+
+export const DEFAULT_GAME_SHOWCASE_THEME: GameShowcaseTheme = {
+  ariaLabel: 'Minecraft server hosting plan showcase',
+  eyebrow: 'Minecraft hosting',
+  headlinePrefix: 'Power Your',
+  headlineHighlight: 'Minecraft.',
+  subtitle:
+    'High-clock HXC servers from 2 GB to 64 GB RAM, tuned for lag-free survival and modpacks.',
+  backdropSrc: gameBannerMinecraftImg,
+  backdropPosition: 'object-center',
+  fallbackGradient: 'from-[#172116] via-[#0B0E11] to-[#080A0C]',
+  radialGlow:
+    'radial-gradient(62% 52% at 22% 18%, rgba(245, 180, 62, 0.14) 0%, transparent 72%)',
+  accentTextClass: 'text-amber-300',
+  accentBgClass: 'bg-amber-300',
+  accentHoverTextClass: 'hover:text-amber-200',
+  ringFocusClass: 'focus-visible:ring-amber-300',
+  prevAriaLabel: 'Previous Minecraft plan',
+  nextAriaLabel: 'Next Minecraft plan',
+  tablistAriaLabel: 'Select Minecraft tier',
+};
+
+interface GamePlansCarouselProps {
   plans: ShowcasePlanItem[];
   planBanners: Record<string, string>;
   formatPrice: (usd: number) => string;
   onBuyPlan: (planId: string) => void;
   onAskAdvice: () => void;
   renderSaleTag?: () => ReactNode;
+  theme?: GameShowcaseTheme;
 }
 
-export function MinecraftPlansCarousel({
+export function GamePlansCarousel({
   plans,
   planBanners,
   formatPrice,
   onBuyPlan,
   onAskAdvice,
   renderSaleTag,
-}: MinecraftPlansCarouselProps) {
+  theme = DEFAULT_GAME_SHOWCASE_THEME,
+}: GamePlansCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const swipeOriginRef = useRef<{ x: number; y: number } | null>(null);
   const suppressClickRef = useRef(false);
@@ -88,28 +130,27 @@ export function MinecraftPlansCarousel({
 
   return (
     <section
-      aria-label="Minecraft server hosting plan showcase"
+      aria-label={theme.ariaLabel}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="relative rounded-[28px] overflow-hidden border border-black/15 dark:border-white/[0.12] bg-[#0B0D0F] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.68)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70"
+      className={`relative rounded-[28px] overflow-hidden border border-black/15 dark:border-white/[0.12] bg-[#0B0D0F] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.68)] focus-visible:outline-none focus-visible:ring-2 ${theme.ringFocusClass}`}
     >
-      {/* Full-bleed atmospheric Minecraft backdrop */}
+      {/* Full-bleed atmospheric game backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#172116] via-[#0B0E11] to-[#080A0C]" />
+        <div className={`absolute inset-0 bg-gradient-to-br ${theme.fallbackGradient}`} />
         <img
-          src={gameBannerMinecraftImg}
+          src={theme.backdropSrc}
           alt=""
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-80 scale-[1.02]"
+          className={`w-full h-full object-cover ${theme.backdropPosition || 'object-center'} opacity-80 scale-[1.02]`}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07090B]/68 via-[#090B0E]/34 to-[#060709]/82" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07090B]/74 via-[#090B0E]/42 to-[#060709]/88" />
         <div
           className="absolute inset-0"
           style={{
-            background:
-              'radial-gradient(62% 52% at 22% 18%, rgba(245, 180, 62, 0.14) 0%, transparent 72%)',
+            background: theme.radialGlow,
           }}
         />
       </div>
@@ -117,14 +158,15 @@ export function MinecraftPlansCarousel({
       {/* Showcase top bar */}
       <div className="relative z-20 px-6 pt-7 sm:px-9 sm:pt-9 flex flex-col md:flex-row md:items-start justify-between gap-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
         <div className="space-y-1.5 max-w-xl">
-          <div className="text-xs font-semibold tracking-wide text-amber-300">
-            Minecraft hosting
+          <div className={`text-xs font-semibold tracking-wide ${theme.accentTextClass}`}>
+            {theme.eyebrow}
           </div>
           <h3 className="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold tracking-tight leading-[1.08] text-white">
-            Power Your <span className="text-amber-300">Minecraft.</span>
+            {theme.headlinePrefix}{' '}
+            <span className={theme.accentTextClass}>{theme.headlineHighlight}</span>
           </h3>
           <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
-            High-clock HXC servers from 2 GB to 64 GB RAM, tuned for lag-free survival and modpacks.
+            {theme.subtitle}
           </p>
           <div className="pt-2 text-xs font-semibold tabular-nums text-neutral-300">
             <span className="text-white font-bold">{activeIndex + 1}</span>
@@ -151,8 +193,8 @@ export function MinecraftPlansCarousel({
               type="button"
               onClick={goPrev}
               disabled={activeIndex === 0}
-              aria-label="Previous Minecraft plan"
-              className="w-10 h-10 rounded-full border border-white/20 bg-white/[0.08] text-white flex items-center justify-center backdrop-blur-md transition-all duration-150 hover:bg-white/[0.18] hover:border-white/40 active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              aria-label={theme.prevAriaLabel}
+              className={`w-10 h-10 rounded-full border border-white/20 bg-white/[0.08] text-white flex items-center justify-center backdrop-blur-md transition-all duration-150 hover:bg-white/[0.18] hover:border-white/40 active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${theme.ringFocusClass}`}
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -160,8 +202,8 @@ export function MinecraftPlansCarousel({
               type="button"
               onClick={goNext}
               disabled={activeIndex === plans.length - 1}
-              aria-label="Next Minecraft plan"
-              className="w-10 h-10 rounded-full border border-white/20 bg-white/[0.08] text-white flex items-center justify-center backdrop-blur-md transition-all duration-150 hover:bg-white/[0.18] hover:border-white/40 active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              aria-label={theme.nextAriaLabel}
+              className={`w-10 h-10 rounded-full border border-white/20 bg-white/[0.08] text-white flex items-center justify-center backdrop-blur-md transition-all duration-150 hover:bg-white/[0.18] hover:border-white/40 active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${theme.ringFocusClass}`}
             >
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -169,7 +211,7 @@ export function MinecraftPlansCarousel({
         </div>
       </div>
 
-      {/* Horizontal center-focus card stage keeping our existing HelzerX card design intact */}
+      {/* Horizontal center-focus card stage keeping existing HelzerX cards intact */}
       <div
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
@@ -193,8 +235,13 @@ export function MinecraftPlansCarousel({
             }
 
             const isMinecraftPlan = plan.category === 'Minecraft';
+            const isRustPlan = plan.category === 'Rust';
             const bannerSrc = planBanners[plan.id] || planBanners[plan.name];
-            const displayCategory = isMinecraftPlan ? 'Game Servers · Minecraft' : plan.category;
+            const displayCategory = isMinecraftPlan
+              ? 'Game Servers · Minecraft'
+              : isRustPlan
+                ? 'Game Servers · Rust'
+                : plan.category;
             const absOffset = Math.abs(idx - activeIndex);
             const isActive = absOffset === 0;
             const isAdjacent = absOffset === 1;
@@ -228,16 +275,18 @@ export function MinecraftPlansCarousel({
                   intensity={14}
                   variant="light"
                   animateEntrance={false}
-                  className={`h-full ${
-                    isActive ? 'ring-1 ring-white/25' : ''
-                  }`}
+                  className={`h-full ${isActive ? 'ring-1 ring-white/25' : ''}`}
                 >
                   <article className="h-full flex flex-col">
                     {bannerSrc && (
-                      <div className="relative h-44 sm:h-48 w-full overflow-hidden border-b border-black/[0.08] dark:border-white/[0.1] bg-[#141418] shrink-0">
+                      <div
+                        className={`relative w-full overflow-hidden border-b border-black/[0.08] dark:border-white/[0.1] bg-[#141418] shrink-0 ${
+                          isRustPlan ? 'aspect-[12/5]' : 'h-44 sm:h-48'
+                        }`}
+                      >
                         <img
                           src={bannerSrc}
-                          alt={`${plan.name} Minecraft Server Hosting Banner`}
+                          alt={`${plan.name} ${isRustPlan ? 'Rust' : isMinecraftPlan ? 'Minecraft' : 'Game'} Server Hosting Banner`}
                           loading="lazy"
                           decoding="async"
                           draggable={false}
@@ -315,7 +364,7 @@ export function MinecraftPlansCarousel({
       <div className="relative z-20 px-6 pb-7 pt-1 sm:px-9 sm:pb-8 flex flex-col items-center gap-4">
         <div
           role="tablist"
-          aria-label="Select Minecraft tier"
+          aria-label={theme.tablistAriaLabel}
           className="flex items-center justify-center flex-wrap gap-2"
         >
           {plans.map((plan, idx) => {
@@ -329,22 +378,20 @@ export function MinecraftPlansCarousel({
                 aria-label={`View ${plan.name}`}
                 title={plan.name}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2 rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
-                  active
-                    ? 'w-7 bg-amber-300'
-                    : 'w-2 bg-white/30 hover:bg-white/60'
+                className={`h-2 rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${theme.ringFocusClass} ${
+                  active ? `w-7 ${theme.accentBgClass}` : 'w-2 bg-white/30 hover:bg-white/60'
                 }`}
               />
             );
           })}
         </div>
 
-        <div className="text-center text-xs text-neutral-400">
+        <div className="text-center text-xs text-neutral-300">
           <span>Don&apos;t know what to choose? </span>
           <button
             type="button"
             onClick={onAskAdvice}
-            className="font-semibold text-amber-300 hover:text-amber-200 transition-colors cursor-pointer"
+            className={`font-semibold ${theme.accentTextClass} ${theme.accentHoverTextClass} transition-colors cursor-pointer`}
           >
             Ask us →
           </button>
@@ -353,3 +400,5 @@ export function MinecraftPlansCarousel({
     </section>
   );
 }
+
+export { GamePlansCarousel as MinecraftPlansCarousel };

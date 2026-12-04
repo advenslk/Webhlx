@@ -5,6 +5,10 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
+import {
+  DivisionPageLoader,
+  type DivisionRouteKey,
+} from './components/DivisionPageLoader';
 import { Footer } from './components/Footer';
 import { LaunchGateway } from './components/LaunchGateway';
 import { Navbar } from './components/Navbar';
@@ -66,6 +70,28 @@ function AppShell() {
   });
   const { siteData } = useAppContext();
   const shouldReduceMotion = useReducedMotion();
+  const [loadingDivision, setLoadingDivision] = useState<DivisionRouteKey | null>(null);
+
+  useEffect(() => {
+    if (landingPhase === 'waiting') {
+      setLoadingDivision(null);
+      return;
+    }
+
+    if (route === 'cloud' || route === 'shop' || route === 'studio') {
+      setLoadingDivision(route);
+      const timer = window.setTimeout(
+        () => {
+          setLoadingDivision((prev) => (prev === route ? null : prev));
+        },
+        shouldReduceMotion ? 160 : 680,
+      );
+      return () => window.clearTimeout(timer);
+    }
+
+    setLoadingDivision(null);
+    return undefined;
+  }, [route, landingPhase, shouldReduceMotion]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -183,6 +209,7 @@ function AppShell() {
         visible={landingPhase === 'waiting'}
         onEnterSite={handleEnterFromGateway}
       />
+      <DivisionPageLoader division={loadingDivision} />
 
       {landingPhase === 'settled' ? (
         <div className="flex flex-col min-h-screen">{siteContent}</div>
