@@ -25,6 +25,7 @@ import { ReactNode, useEffect, useId, useState } from 'react';
 import gameBannerRustImg from '../assets/images/game_banner_rust_1795968779349.jpg';
 import managedServicesImg from '../assets/images/cloud_managed_services_1795952760500.jpg';
 import { DivisionBanner3D } from '../components/DivisionBanner3D';
+import { MinecraftPlansCarousel } from '../components/MinecraftPlansCarousel';
 import { Surface3D } from '../components/Surface3D';
 import { useAppContext } from '../context/AppContext';
 import { apiRequest } from '../lib/api';
@@ -1270,6 +1271,18 @@ export function CloudPage({ onNavigate }: CloudPageProps) {
                   <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0B] dark:text-white" />
                   <span>Loading compute tiers...</span>
                 </div>
+              ) : activeServiceCategory === 'game' && activeSubServiceId === 'minecraft' ? (
+                <MinecraftPlansCarousel
+                  plans={visiblePlans}
+                  planBanners={PLAN_BANNERS}
+                  formatPrice={formatPrice}
+                  onBuyPlan={(planId) => {
+                    setSelectedPlanId(planId);
+                    onNavigate(user ? 'dashboard' : 'auth');
+                  }}
+                  onAskAdvice={() => onNavigate('contact')}
+                  renderSaleTag={() => <HangingSaleTag />}
+                />
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {visiblePlans.map((plan, idx) => {

@@ -318,6 +318,25 @@
   animation-duration: 2.2s;
 }
 
+.helzerx-mc-carousel-stage {
+  --mc-card-w: 288px;
+  --mc-card-gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .helzerx-mc-carousel-stage {
+    --mc-card-w: 356px;
+    --mc-card-gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .helzerx-mc-carousel-stage {
+    --mc-card-w: 372px;
+    --mc-card-gap: 28px;
+  }
+}
+
 .helzerx-btn-3d {
   position: relative;
   overflow: hidden;
