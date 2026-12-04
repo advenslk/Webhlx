@@ -4,11 +4,8 @@
  */
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
-import {
-  DivisionPageLoader,
-  type DivisionRouteKey,
-} from './components/DivisionPageLoader';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
+import { DivisionPageLoader } from './components/DivisionPageLoader';
 import { Footer } from './components/Footer';
 import { LaunchGateway } from './components/LaunchGateway';
 import { Navbar } from './components/Navbar';
@@ -70,32 +67,44 @@ function AppShell() {
   });
   const { siteData } = useAppContext();
   const shouldReduceMotion = useReducedMotion();
-  const [loadingDivision, setLoadingDivision] = useState<DivisionRouteKey | null>(null);
+  const [isDivisionPreloading, setIsDivisionPreloading] = useState(false);
+  const [loadSeq, setLoadSeq] = useState(0);
+  const landingPhaseRef = useRef(landingPhase);
+  landingPhaseRef.current = landingPhase;
+  const routeRef = useRef(route);
+  routeRef.current = route;
+
+  const isTimedLoadRoute = (r: PageRoute) => r === 'cloud' || r === 'shop' || r === 'studio';
 
   useEffect(() => {
-    if (landingPhase === 'waiting') {
-      setLoadingDivision(null);
-      return;
-    }
+    if (!isDivisionPreloading) return undefined;
 
-    if (route === 'cloud' || route === 'shop' || route === 'studio') {
-      setLoadingDivision(route);
-      const timer = window.setTimeout(
-        () => {
-          setLoadingDivision((prev) => (prev === route ? null : prev));
-        },
-        shouldReduceMotion ? 160 : 680,
-      );
-      return () => window.clearTimeout(timer);
-    }
+    if (route === 'cloud') void import('./pages/CloudPage');
+    else if (route === 'shop') void import('./pages/ShopPage');
+    else if (route === 'studio') void import('./pages/StudioPage');
 
-    setLoadingDivision(null);
-    return undefined;
-  }, [route, landingPhase, shouldReduceMotion]);
+    const timer = window.setTimeout(
+      () => {
+        setIsDivisionPreloading(false);
+      },
+      shouldReduceMotion ? 140 : 540,
+    );
+    return () => window.clearTimeout(timer);
+  }, [isDivisionPreloading, route, loadSeq, shouldReduceMotion]);
 
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(parseRouteFromHash(window.location.hash));
+      const nextRoute = parseRouteFromHash(window.location.hash);
+      if (nextRoute !== routeRef.current) {
+        routeRef.current = nextRoute;
+        if (isTimedLoadRoute(nextRoute) && landingPhaseRef.current !== 'waiting') {
+          setIsDivisionPreloading(true);
+          setLoadSeq((n) => n + 1);
+        } else {
+          setIsDivisionPreloading(false);
+        }
+        setRoute(nextRoute);
+      }
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -117,11 +126,17 @@ function AppShell() {
     if (division) {
       setContactDivision(division);
     }
+    routeRef.current = nextRoute;
+    if (isTimedLoadRoute(nextRoute) && landingPhaseRef.current !== 'waiting') {
+      setIsDivisionPreloading(true);
+      setLoadSeq((n) => n + 1);
+    } else if (!isTimedLoadRoute(nextRoute)) {
+      setIsDivisionPreloading(false);
+    }
+    setRoute(nextRoute);
     const targetHash = ROUTE_PATHS[nextRoute];
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
-    } else {
-      setRoute(nextRoute);
     }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
@@ -183,19 +198,48 @@ function AppShell() {
     }
   };
 
+  const isDivisionSlowReveal = isTimedLoadRoute(route);
+  const showChromeSkeleton = isDivisionSlowReveal && isDivisionPreloading;
+
   const siteContent = (
     <>
       <Navbar currentRoute={route} onNavigate={(r) => navigateTo(r)} />
       <main className="flex-1">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={route}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            key={showChromeSkeleton ? `chrome-load-${route}-${loadSeq}` : route}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : showChromeSkeleton
+                  ? { opacity: 0.4 }
+                  : isDivisionSlowReveal
+                    ? { opacity: 0, y: 18 }
+                    : { opacity: 0, y: 10 }
+            }
             animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : showChromeSkeleton
+                  ? { opacity: 0, transition: { duration: 0.16 } }
+                  : { opacity: 0, y: -8 }
+            }
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.16 }
+                : showChromeSkeleton
+                  ? { duration: 0.16, ease: 'easeOut' }
+                  : isDivisionSlowReveal
+                    ? { duration: 0.85, ease: [0.16, 1, 0.3, 1] }
+                    : { duration: 0.26, ease: [0.16, 1, 0.3, 1] }
+            }
           >
-            <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
+            {showChromeSkeleton ? (
+              <PageFallback />
+            ) : (
+              <Suspense fallback={<PageFallback />}>{renderPage()}</Suspense>
+            )}
           </motion.div>
         </AnimatePresence>
       </main>
@@ -209,7 +253,10 @@ function AppShell() {
         visible={landingPhase === 'waiting'}
         onEnterSite={handleEnterFromGateway}
       />
-      <DivisionPageLoader division={loadingDivision} />
+      <DivisionPageLoader
+        loading={isDivisionPreloading && landingPhase !== 'waiting'}
+        transitionKey={`chrome-bar-${route}-${loadSeq}`}
+      />
 
       {landingPhase === 'settled' ? (
         <div className="flex flex-col min-h-screen">{siteContent}</div>
